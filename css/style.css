@@ -11,7 +11,7 @@
 	--line: #E3D6BF;
 	--field: #857454;
 	--accent: #8A3F14;
-	--toggl: #000;
+	--toggle: #000;
 	--on-accent: #FFF;
 	--eyebrow: #6B4A12;
 	--pine: #2F5D46;
@@ -287,7 +287,7 @@ input:checked + .slider:before {
     width: 2.5em;
     height: 2.5em;
 }
-.user-icon{ color: var(--text);}
+.user-icon, .nav-icon{ color: var(--text);}
 
 .dropdown-menu {
     position: absolute;
