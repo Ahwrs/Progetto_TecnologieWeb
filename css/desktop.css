@@ -1,0 +1,566 @@
+
+    /*
+        BASE
+    */
+
+    /* su mobile tutti gli elementi usano border-box, il design desktop è pensato con content-box */
+    * {
+        box-sizing: content-box;
+    }
+
+    body {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-height: 100vh;
+        padding-bottom: 0; /* su desktop non c'è la barra dei pulsanti in basso */
+    }
+
+    img {
+        width: auto;
+    }
+
+    /* nel design desktop tutti gli ul e i p usano il testo piccolo */
+    ul, p {
+        font-family: 'Lexend', system-ui, sans-serif;
+        font-size: var(--font-sm);
+        line-height: 1.6;
+        font-style: normal;
+    }
+
+    /*
+        HEADER
+        barra fluttuante su tre colonne: logo | menu | pulsanti
+    */
+
+    header {
+        position: fixed;
+        top: auto;
+        justify-self: center;
+        z-index: 1000;
+        padding: 1em 2em;
+        max-width: 75em;
+        margin: 1em;
+        gap: 2em;
+        border-radius: 1em;
+        border-bottom: none;
+
+        background-color: color-mix(in srgb, var(--header) 80%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+    }
+
+    .logo {
+        gap: 2em;
+        padding: 0;
+    }
+
+    .logo a {
+        gap: 2em;
+    }
+
+    /* i pulsanti tornano dentro l'header, nella terza colonna:
+       nell'HTML vengono prima del menu, order li sposta dopo */
+    .header-buttons {
+        order: 1;
+        position: static;
+        transform: none;
+        z-index: auto;
+        width: auto;
+        height: auto;
+        padding: 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 2em;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* su desktop il menu di navigazione è sempre visibile: niente hamburger */
+    #nav-button {
+        display: none;
+    }
+
+    #user-button {
+        width: auto;
+        height: auto;
+        padding: 0.4em;
+    }
+
+    #user-button .user-icon {
+        width: 2.5em;
+        height: 2.5em;
+    }
+
+    /* menu di navigazione: in riga, al centro dell'header */
+    #nav-menu {
+        position: static;
+        z-index: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background-color: transparent;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    #nav-menu ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5em;
+    }
+
+    #nav-menu li {
+        display: list-item;
+        height: auto;
+    }
+
+    #nav-menu li > a {
+        padding: 1em 0;
+    }
+
+    /* menu utente: tendina che scende sotto il pulsante utente.
+       Si posiziona nella cella dei pulsanti (colonna 3, riga 1; vanno indicate
+       inizio e fine, altrimenti la cella arriva fino al bordo dell'header):
+       50% è il centro del pulsante, 24px metà della sua altezza (48px) */
+    #user-menu {
+        position: absolute;
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+        top: calc(50% + 24px + 0.5em);
+        right: 0;
+        bottom: auto;
+        left: auto;
+        width: min-content;
+        min-width: 12em;
+        font-size: var(--font-sm);
+        transform: translateY(-10px);
+    }
+
+    #user-menu.active {
+        transform: translateY(0);
+    }
+
+    /*
+        BREADCRUMB
+        sospeso al centro, sotto l'header fluttuante
+    */
+
+    #breadcrumb { top: 8.5em; }
+
+    /*
+        HERO
+    */
+
+    .hero-section {
+        height: 100vh;
+        min-height: 650px;
+        padding: 0 2em;
+    }
+
+    /* il testo sta a sinistra: gradiente scuro da sinistra a destra */
+    .hero-section::before {
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(30, 23, 13, 0.7) 60%, rgba(30, 23, 13, 0) 100%);
+    }
+
+    .hero-content {
+        max-width: 75em;
+        margin: 6em auto 0;
+        display: grid;
+        grid-template-columns: minmax(0, 42em);
+    }
+
+    /*
+        SEZIONE SCOPRI E CARD
+        testo e immagine affiancati
+    */
+
+    #sezScopri {
+        max-width: 60em;
+        margin: auto;
+        padding: 4em 2em;
+    }
+
+    .card {
+        flex-direction: row;
+    }
+
+    .card img {
+        order: 0;
+        width: 50%;
+        aspect-ratio: auto;
+        flex-shrink: 0;
+    }
+
+    /* come nel design originale le card si alternano:
+       nella seconda (e in ogni card pari) l'immagine sta a sinistra */
+    .card:nth-of-type(even) img {
+        order: -1;
+    }
+
+    .card .cardText {
+        flex: 1;
+        padding: 2em;
+    }
+
+    /*
+        SEZIONE PIANIFICA
+        testo e immagine affiancati
+    */
+
+    #sezPianifica {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding: 4em 2em;
+        gap: 1em;
+    }
+
+    #sezPianifica .content {
+        flex: 1;
+        max-width: 35em;
+    }
+
+    #sezPianifica img {
+        width: 30%;
+    }
+
+    /*
+        FOOTER
+    */
+
+    /* i tre blocchi su tre colonne */
+    .nav-footer {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        justify-items: center;
+        gap: 0;
+        margin: 3em;
+        padding: 0 2em;
+        text-align: start;
+    }
+
+    #newsletter {
+        padding: 0;
+    }
+
+    /* copyright a sinistra, link a destra */
+    .disclaimers {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: stretch;
+        gap: 0;
+        text-align: start;
+        font-size: inherit;
+        padding: 2em;
+    }
+
+    .disclaimers > nav > ul {
+        display: block;
+    }
+
+    .disclaimers > nav > ul > li {
+        display: inline;
+        margin: 0 2em;
+    }
+
+    /*-----------------------------------------------------------------------------------------------------------------*/
+
+/*
+    PAGINA RISTORANTE
+*/
+
+#news-section h2,
+#menu-intro h2,
+#prenotazione h2 {
+    font-size: var(--font-md);
+}
+
+.hero-section .prenotation-skip,
+#prenotazione button[type="submit"] {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--font-sm);
+    padding: 0.5em 2em;
+    border-radius: var(--radius);
+}
+
+.hero-section .prenotation-skip:hover,
+#prenotazione button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+.hero-section .prenotation-skip {
+    text-decoration: none;
+    margin-top: 1em;
+    width: fit-content;
+}
+
+/*
+    NEWS
+*/
+
+#news-section {
+    padding: 2.5em 1em;
+}
+
+#news-section > p {
+    color: var(--secondary);
+    margin-bottom: 2em;
+}
+
+#news-section .card {
+    border-left-width: 0.4em;
+}
+
+#news-section .news-date {
+    color: var(--eyebrow);
+    font-weight: 600;
+    margin-bottom: 0.3em;
+}
+
+/*
+    MENU
+*/
+
+#menu-ristorante {
+    padding: 2.5em 1em;
+    background-image: url("../resources/img/MenuRistorante.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#menu-intro {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1em;
+    margin-bottom: 2em;
+}
+
+.menu-categorie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, (100% - 4em) / 3), 100%), 1fr));
+    gap: 2em;
+}
+
+.categoria {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.5em;
+}
+
+.categoria h3 {
+    font-size: var(--font-md);
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+    border-bottom: 2px solid var(--accent);
+}
+
+.categoria ul {
+    list-style-type: none;
+}
+
+.categoria li {
+    margin-bottom: 1em;
+}
+
+.piatto {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    font-weight: 600;
+}
+
+.piatto .prezzo {
+    color: var(--accent);
+    white-space: nowrap; /* il prezzo non va a capo, a capo va il nome del piatto */
+}
+
+.categoria .descrizione {
+    color: var(--secondary);
+    font-size: var(--font-sm);
+}
+
+.menu-note {
+    color: var(--secondary);
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1em;
+    margin: 2em auto 0 auto;
+    text-align: center;
+    width: fit-content;
+}
+
+/*
+    PRENOTAZIONE
+*/
+
+#prenotazione {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding: 2.5em 1em;
+    gap: 2em;
+    scroll-margin-top: 6em;
+}
+
+#prenotazione .content {
+    flex: 1;
+}
+
+#prenotazione img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+#prenotazione .pre-title {
+    font-family: 'Lexend', system-ui, sans-serif;
+    text-transform: uppercase;
+    font-size: 0.7em;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    color: var(--eyebrow);
+}
+
+#prenotazione .description {
+    color: var(--secondary);
+    margin-bottom: 1em;
+}
+
+#prenotazione .hint {
+    color: var(--secondary);
+    font-size: var(--font-sm);
+}
+
+#prenotazione form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    margin-top: 1em;
+}
+
+#prenotazione fieldset {
+    border: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em 1.5em;
+    min-width: 0;
+}
+
+#prenotazione legend {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+}
+
+#prenotazione .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    min-width: 0;
+}
+
+#prenotazione .campo-largo {
+    grid-column: 1 / -1;
+}
+
+#prenotazione label {
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+#prenotazione .optional-field {
+    color: var(--accent);
+    margin-left: 0.2em;
+}
+
+#prenotazione input,
+#prenotazione textarea {
+    box-sizing: border-box;
+    font: inherit;
+    font-size: var(--font-base);
+    color: var(--text);
+    background-color: var(--bg);
+    border: 2px solid var(--field);
+    border-radius: 0.5em;
+    padding: 0.6em 0.8em;
+}
+
+#prenotazione .campo input,
+#prenotazione .campo textarea {
+    width: 100%;
+}
+
+#prenotazione input::placeholder {
+    color: var(--text);
+    opacity: 0.7;
+}
+
+#prenotazione textarea {
+    resize: vertical;
+}
+
+#prenotazione input:focus-visible,
+#prenotazione textarea:focus-visible,
+#prenotazione button:focus-visible,
+.hero-section .prenotation-skip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#prenotazione input,
+#prenotazione textarea,
+#prenotazione button {
+    scroll-margin-top: 6em;
+    scroll-margin-bottom: calc(var(--bar-h) + 2 * var(--bar-gap) + 1em);
+}
+
+#prenotazione .opzioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+}
+
+#prenotazione .opzioni label {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75em;          
+    font-weight: 400;
+}
+
+#prenotazione .opzioni input {
+    width: 1.5em;                
+    height: 1.5em;
+    accent-color: var(--accent);
+}
+
+#prenotazione button[type="submit"] {
+    align-self: stretch;         
+    font: inherit;
+    font-size: var(--font-sm);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
