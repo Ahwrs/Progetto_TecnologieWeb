@@ -85,6 +85,7 @@ html {
 	font-family: 'Lexend', system-ui, sans-serif;
 	font-size: var(--font-base);
 	line-height: 1.6;
+    scroll-padding-top: 4rem;
 }
 
 body {
@@ -112,10 +113,12 @@ h1,h2,h3,h4,h5,h6 {
 .jump-to-content:focus {
 	width: auto;
 	height: auto;
-	z-index: 1000;
+	z-index: 1100;
 	color: var(--text);
-	margin: 1em;
-	padding: 0.5em;
+	margin: 0;
+	padding: 0.75em 1em;
+    top: 0.5em;
+    right: 0.5em;
 	outline-color: var(--accent);
 	border-radius: var(--radius);
 	text-decoration: none;
@@ -220,8 +223,12 @@ header {
 }
 
 #theme-button input:focus-visible + .slider {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: none;
+}
+
+#theme-button:has(input:focus-visible) {
+    border: 2px solid black;
+    outline: 1px solid white;
 }
 
 #theme-button .slider {
@@ -384,23 +391,27 @@ header {
     text-decoration-color: var(--accent);
 }
 
-/*
-    BREADCRUMB
-    (su desktop era sospeso sotto l'header fluttuante, qui è nel flusso normale)
-*/
-
 #breadcrumb {
-    padding: 0.5em 1em;
+    position: absolute;
+    top: 7em;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    padding: 0;
+    background-color: var(--surface);
     font-size: var(--font-sm);
+    text-align: center;
+    border-radius: 1em;
 }
 
 #breadcrumb > ol {
-    list-style: none;
+    
+    list-style-type: none;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    padding: 0.2em;
+    margin-inline: 1em;
 }
-
-#breadcrumb > ol > li { list-style-type: none; }
 #breadcrumb > ol > li:last-child { font-weight: bold; }
 #breadcrumb > ol > li + li::before {
     content: '/' / '';
@@ -508,6 +519,7 @@ header {
 
 #sezScopri {
     padding: 2.5em 1em;
+    outline: none;
 }
 
 #sezScopri h2 { font-size: var(--font-md); }
@@ -809,7 +821,7 @@ footer a:hover {
 
     body {
         display: grid;
-        grid-template-rows: auto auto 1fr auto;
+        grid-template-rows: 1fr auto;
         min-height: 100vh;
         padding-bottom: 0; /* su desktop non c'è la barra dei pulsanti in basso */
     }
@@ -956,23 +968,7 @@ footer a:hover {
         sospeso al centro, sotto l'header fluttuante
     */
 
-    #breadcrumb {
-        position: absolute;
-        top: 8.5em;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 999;
-        padding: 0;
-        background-color: var(--surface);
-        text-align: center;
-        border-radius: 1em;
-    }
-
-    #breadcrumb > ol {
-        flex-wrap: nowrap;
-        padding: 0.2em;
-        margin-inline: 1em;
-    }
+    #breadcrumb { top: 8.5em; }
 
     /*
         HERO
