@@ -21,7 +21,7 @@
     </head>
 
     <body>
-        <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
+        <a class="jump-to-content" href="#sezScopri">Salta al contenuto</a>
         
         <header>
             <div class="logo">
@@ -58,6 +58,15 @@
                 <span lang="it">La Locanda di Montagna</span>
             </div>
 
+            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
+                <ul>
+                    <li class="currentLink" aria-label="Pagina corrente"><span lang="en">Home</span></li>
+                    <li><a href="camere.html">Camere</a></li>
+                    <li><a href="ristorante.html">Ristorante</a></li>
+                    <li><a href="attivita.html">Attività</a></li>
+                </ul>
+            </nav>
+
             <div class="header-buttons">
                     
                 <label class="header-button" id="theme-button">
@@ -79,15 +88,6 @@
                     </svg>
                 </button>
             </div>
-                
-            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
-                <ul>
-                    <li class="currentLink" aria-label="Pagina corrente"><span lang="en">Home</span></li>
-                    <li><a href="camere.html">Camere</a></li>
-                    <li><a href="ristorante.html">Ristorante</a></li>
-                    <li><a href="attivita.html">Attività</a></li>
-                </ul>
-            </nav>
 
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
@@ -108,7 +108,7 @@
             </ol>
 		</nav>
 
-        <main id="contenuto" tabindex="-1">
+        <main>
 
             <section class="hero-section">
                 <div class="hero-content">
@@ -125,7 +125,7 @@
                 </div>
             </section>
 
-            <section id="sezScopri">
+            <section id="sezScopri" tabindex="-1">
 
                 <h2>Scopri la nostra locanda</h2>
                 <p>Un luogo speciale, dove ogni dettaglio è pensato per farti sentire a casa.</p>
@@ -260,7 +260,7 @@
                 <p>Iscriviti alla nostra newsletter.</p>
                 
                 <form class="newsletter-form" action="" method="POST">
-                    <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
+                    <label for="email" class="sr-only" aria-label="email"><span lang="en">Email</span>:</label>
                     <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
                     <button type="submit" aria-label="Iscriviti">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
