@@ -35,7 +35,7 @@ function setupThemeToggle() {
 /*
     MENU UTENTE E MENU DI NAVIGAZIONE
     Ogni pulsante indica con aria-controls l'id del menu che apre.
-    Il menu si mostra aggiungendo la classe .active (vedi style.css),
+    Il menu si mostra aggiungendo la classe .active (vedi mobile-first.css),
     mentre aria-expanded comunica agli screen reader se è aperto o chiuso.
 */
 

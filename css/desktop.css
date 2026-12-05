@@ -1,0 +1,283 @@
+/*
+    DESKTOP (schermi da 1024px in su)
+    Si carica DOPO mobile-first.css e solo su desktop, grazie all'attributo
+    media del <link> nelle pagine. Contiene solo ciò che su desktop cambia
+    rispetto a mobile-first.css: molte regole hanno la stessa specificità
+    di quelle mobile e vincono solo perché vengono dopo.
+*/
+
+/*
+    BASE
+*/
+
+/* su mobile tutti gli elementi usano border-box, il design desktop è pensato con content-box */
+* {
+    box-sizing: content-box;
+}
+
+body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+    padding-bottom: 0; /* su desktop non c'è la barra dei pulsanti in basso */
+}
+
+img {
+    width: auto;
+}
+
+/* nel design desktop tutti gli ul e i p usano il testo piccolo */
+ul, p {
+    font-family: 'Lexend', system-ui, sans-serif;
+    font-size: var(--font-sm);
+    line-height: 1.6;
+    font-style: normal;
+}
+
+/*
+    HEADER
+    barra fluttuante su tre colonne: logo | menu | pulsanti
+*/
+
+header {
+    position: fixed;
+    top: auto;
+    justify-self: center;
+    z-index: 1000;
+    padding: 1em 2em;
+    max-width: 75em;
+    margin: 1em;
+    gap: 2em;
+    border-radius: 1em;
+    border-bottom: none;
+
+    background-color: color-mix(in srgb, var(--header) 80%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+}
+
+.logo {
+    gap: 2em;
+    padding: 0;
+}
+
+.logo a {
+    gap: 2em;
+}
+
+/* i pulsanti tornano dentro l'header, nella terza colonna:
+   nell'HTML vengono prima del menu, order li sposta dopo */
+.header-buttons {
+    order: 1;
+    position: static;
+    transform: none;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2em;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* su desktop il menu di navigazione è sempre visibile: niente hamburger */
+#nav-button {
+    display: none;
+}
+
+#user-button {
+    width: auto;
+    height: auto;
+    padding: 0.4em;
+}
+
+#user-button .user-icon {
+    width: 2.5em;
+    height: 2.5em;
+}
+
+/* menu di navigazione: in riga, al centro dell'header */
+#nav-menu {
+    position: static;
+    z-index: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: transparent;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+#nav-menu ul {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5em;
+}
+
+#nav-menu li {
+    display: list-item;
+    height: auto;
+}
+
+#nav-menu li > a {
+    padding: 1em 0;
+}
+
+/* menu utente: tendina che scende sotto il pulsante utente.
+   Si posiziona nella cella dei pulsanti (colonna 3, riga 1; vanno indicate
+   inizio e fine, altrimenti la cella arriva fino al bordo dell'header):
+   50% è il centro del pulsante, 24px metà della sua altezza (48px) */
+#user-menu {
+    position: absolute;
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+    top: calc(50% + 24px + 0.5em);
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: min-content;
+    min-width: 12em;
+    font-size: var(--font-sm);
+    transform: translateY(-10px);
+}
+
+#user-menu.active {
+    transform: translateY(0);
+}
+
+/*
+    BREADCRUMB
+    sospeso al centro, sotto l'header fluttuante
+*/
+
+#breadcrumb { top: 8.5em; }
+
+/*
+    HERO
+*/
+
+.hero-section {
+    height: 100vh;
+    min-height: 650px;
+    padding: 0 2em;
+}
+
+/* il testo sta a sinistra: gradiente scuro da sinistra a destra */
+.hero-section::before {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(30, 23, 13, 0.7) 60%, rgba(30, 23, 13, 0) 100%);
+}
+
+.hero-content {
+    max-width: 75em;
+    margin: 6em auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 42em);
+}
+
+/*
+    SEZIONE SCOPRI E CARD
+    testo e immagine affiancati
+*/
+
+#sezScopri {
+    max-width: 60em;
+    margin: auto;
+    padding: 4em 2em;
+}
+
+.card {
+    flex-direction: row;
+}
+
+.card img {
+    order: 0;
+    width: 50%;
+    aspect-ratio: auto;
+    flex-shrink: 0;
+}
+
+/* come nel design originale le card si alternano:
+   nella seconda (e in ogni card pari) l'immagine sta a sinistra */
+.card:nth-of-type(even) img {
+    order: -1;
+}
+
+.card .cardText {
+    flex: 1;
+    padding: 2em;
+}
+
+/*
+    SEZIONE PIANIFICA
+    testo e immagine affiancati
+*/
+
+#sezPianifica {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 4em 2em;
+    gap: 1em;
+}
+
+#sezPianifica .content {
+    flex: 1;
+    max-width: 35em;
+}
+
+#sezPianifica img {
+    width: 30%;
+}
+
+/*
+    FOOTER
+*/
+
+/* i tre blocchi su tre colonne */
+.nav-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    gap: 0;
+    margin: 3em;
+    padding: 0 2em;
+    text-align: start;
+}
+
+#newsletter {
+    padding: 0;
+}
+
+/* copyright a sinistra, link a destra */
+.disclaimers {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 0;
+    text-align: start;
+    font-size: inherit;
+    padding: 2em;
+}
+
+.disclaimers > nav > ul {
+    display: block;
+}
+
+.disclaimers > nav > ul > li {
+    display: inline;
+    margin: 0 2em;
+}
