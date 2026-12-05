@@ -649,6 +649,298 @@ header {
     opacity: 0.7;
 }
 
+/*-----------------------------------------------------------------------------------------------------------------*/
+
+/*
+    PAGINA RISTORANTE
+*/
+
+#news-section h2,
+#menu-intro h2,
+#prenotazione h2 {
+    font-size: var(--font-md);
+}
+
+.hero-section .prenotation-skip,
+#prenotazione button[type="submit"] {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--font-sm);
+    padding: 0.5em 2em;
+    border-radius: var(--radius);
+}
+
+.hero-section .prenotation-skip:hover,
+#prenotazione button[type="submit"]:hover {
+    opacity: 0.85;
+}
+
+.hero-section .prenotation-skip {
+    text-decoration: none;
+    margin-top: 1em;
+    width: fit-content;
+}
+
+/*
+    NEWS
+*/
+
+#news-section {
+    padding: 2.5em 1em;
+}
+
+#news-section > p {
+    color: var(--secondary);
+    margin-bottom: 2em;
+}
+
+#news-section .card {
+    border-left-width: 0.4em;
+}
+
+#news-section .news-date {
+    color: var(--eyebrow);
+    font-weight: 600;
+    margin-bottom: 0.3em;
+}
+
+/*
+    MENU
+*/
+
+#menu-ristorante {
+    padding: 2.5em 1em;
+    background-image: url("../resources/img/MenuRistorante.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#menu-intro {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1em;
+    margin-bottom: 2em;
+}
+
+.menu-categorie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, (100% - 4em) / 3), 100%), 1fr));
+    gap: 2em;
+}
+
+.categoria {
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1.5em;
+}
+
+.categoria h3 {
+    font-size: var(--font-md);
+    padding-bottom: 0.3em;
+    margin-bottom: 0.8em;
+    border-bottom: 2px solid var(--accent);
+}
+
+.categoria ul {
+    list-style-type: none;
+}
+
+.categoria li {
+    margin-bottom: 1em;
+}
+
+.piatto {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    font-weight: 600;
+}
+
+.piatto .prezzo {
+    color: var(--accent);
+    white-space: nowrap; /* il prezzo non va a capo, a capo va il nome del piatto */
+}
+
+.categoria .descrizione {
+    color: var(--secondary);
+    font-size: var(--font-sm);
+}
+
+.menu-note {
+    color: var(--secondary);
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 1em;
+    margin: 2em auto 0 auto;
+    text-align: center;
+    width: fit-content;
+}
+
+/*
+    PRENOTAZIONE
+*/
+
+#prenotazione {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border-top: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding: 2.5em 1em;
+    gap: 2em;
+    scroll-margin-top: 6em;
+}
+
+#prenotazione .content {
+    flex: 1;
+}
+
+#prenotazione img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+#prenotazione .pre-title {
+    font-family: 'Lexend', system-ui, sans-serif;
+    text-transform: uppercase;
+    font-size: 0.7em;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    color: var(--eyebrow);
+}
+
+#prenotazione .description {
+    color: var(--secondary);
+    margin-bottom: 1em;
+}
+
+#prenotazione .hint {
+    color: var(--secondary);
+    font-size: var(--font-sm);
+}
+
+#prenotazione form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    margin-top: 1em;
+}
+
+#prenotazione fieldset {
+    border: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1em 1.5em;
+    min-width: 0;
+}
+
+#prenotazione legend {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    margin-bottom: 0.5em;
+}
+
+#prenotazione .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    min-width: 0;
+}
+
+#prenotazione .campo-largo {
+    grid-column: 1 / -1;
+}
+
+#prenotazione label {
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+#prenotazione .optional-field {
+    color: var(--accent);
+    margin-left: 0.2em;
+}
+
+#prenotazione input,
+#prenotazione textarea {
+    box-sizing: border-box;
+    font: inherit;
+    font-size: var(--font-base);
+    color: var(--text);
+    background-color: var(--bg);
+    border: 2px solid var(--field);
+    border-radius: 0.5em;
+    padding: 0.6em 0.8em;
+}
+
+#prenotazione .campo input,
+#prenotazione .campo textarea {
+    width: 100%;
+}
+
+#prenotazione input::placeholder {
+    color: var(--text);
+    opacity: 0.7;
+}
+
+#prenotazione textarea {
+    resize: vertical;
+}
+
+#prenotazione input:focus-visible,
+#prenotazione textarea:focus-visible,
+#prenotazione button:focus-visible,
+.hero-section .prenotation-skip:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+#prenotazione input,
+#prenotazione textarea,
+#prenotazione button {
+    scroll-margin-top: 6em;
+    scroll-margin-bottom: calc(var(--bar-h) + 2 * var(--bar-gap) + 1em);
+}
+
+#prenotazione .opzioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+}
+
+#prenotazione .opzioni label {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75em;          
+    font-weight: 400;
+}
+
+#prenotazione .opzioni input {
+    width: 1.5em;                
+    height: 1.5em;
+    accent-color: var(--accent);
+}
+
+#prenotazione button[type="submit"] {
+    align-self: stretch;         
+    font: inherit;
+    font-size: var(--font-sm);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+/*-----------------------------------------------------------------------------------------------------------------*/
+
 /*
     FOOTER
 */
@@ -1050,6 +1342,67 @@ footer a:hover {
     #sezPianifica img {
         width: 30%;
     }
+
+    /*-----------------------------------------------------------------------------------------------------------------*/
+
+    /*
+        PAGINA RISTORANTE
+    */
+
+    #news-section {
+        max-width: 60em;
+        padding: 4em 2em;
+        margin: auto;
+    }
+
+    #menu-ristorante {
+        max-width: 75em;
+        padding: 4em;
+        margin: auto;
+    }
+
+    .menu-note {
+        padding: 1em 2em;
+    }
+
+    #prenotazione {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        padding: 4em 2em;
+        scroll-margin-top: 8em;
+    }
+
+    #prenotazione .content {
+        max-width: 35em;
+    }
+
+    #prenotazione img {
+        width: 30%;
+        aspect-ratio: 3 / 4;
+    }
+
+    #prenotazione fieldset {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #prenotazione input,
+    #prenotazione textarea {
+        font-size: var(--font-sm);
+    }
+
+    #prenotazione input,
+    #prenotazione textarea,
+    #prenotazione button {
+        scroll-margin-top: 8em;
+        scroll-margin-bottom: 1em;
+    }
+
+    #prenotazione button[type="submit"] {
+        align-self: flex-start;
+    }
+
+    /*-----------------------------------------------------------------------------------------------------------------*/
 
     /*
         FOOTER
