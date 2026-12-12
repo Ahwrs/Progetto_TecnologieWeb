@@ -1,146 +1,316 @@
+/* ==========================================================================
+   LA LOCANDA DI MONTAGNA - stili base (mobile-first)
+
+   Indice
+   1. Reset e variabili
+   2. Base: tipografia, accessibilità, link, immagini
+   3. Componenti comuni a più pagine: sezioni, titoli, card
+   4. Header: logo, barra pulsanti, menu, breadcrumb
+   5. Hero
+   6. Home: scopri, pianifica
+   7. Pagina ristorante: news, menu, prenotazione tavolo
+   8. Footer, newsletter, disclaimers
+   9. Pagina camere
+
+   Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. RESET E VARIABILI
+   ========================================================================== */
+
 * {
-	margin: 0;
-	padding: 0;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 :root {
     --radius: 12px;
-    --bar-h: 3.5rem;   /* altezza della barra pulsanti */
-    --bar-gap: 1rem;   /* distanza della barra dal fondo dello schermo */
+    --bottom-bar-height: 3.5rem; /* altezza della barra pulsanti */
+    --bottom-bar-gap: 1rem; /* distanza della barra dal fondo dello schermo */
+    --font-family-body: 'Lexend', system-ui, sans-serif;
+    --font-family-heading: 'Lora', Georgia, serif;
 }
 
 [data-theme='light'] {
-	--bg: #F1DFBC;
-	--surface: #FFF;
-	--header: #F8EFDE;
-	--text: #2A2016;
-	--secondary: #5B4E3C;
-	--line: #E3D6BF;
-	--field: #857454;
-	--accent: #8A3F14;
-	--toggle: #000;
-	--on-accent: #FFF;
-	--eyebrow: #6B4A12;
-	--pine: #2F5D46;
-	--plan: #F1E6D0;
-	--footer: #3A2E1B;
-	--hero-bg: #2A2016;
+    --color-bg: #F1DFBC;
+    --color-surface: #FFF;
+    --color-header-bg: #F8EFDE;
+    --color-section-alt-bg: #F1E6D0;
+    --color-footer-bg: #3A2E1B;
+    --color-hero-bg: #2A2016;
+    --color-text: #2A2016;
+    --color-text-secondary: #5B4E3C;
+    --color-eyebrow: #C4A8E8;
+    --color-border: #E3D6BF;
+    --color-field-border: #857454;
+    --color-accent: #8A3F14;
+    --color-on-accent: #FFF;
+    --color-toggle-knob: #000;
+    --color-pine: #2F5D46;
 }
 
 [data-theme='dark'] {
-	--bg: #2E2415;
-	--surface: #4A3C28;
-	--header: #3C301F;
-	--text: #F6EEDD;
-	--secondary: #D2C5AA;
-	--line: #5A4A30;
-	--field: #A39070;
-	--accent: #F2B25C;
-	--toggle: #FFF;
-	--on-accent: #2A2016;
-	--eyebrow: #E6C98A;
-	--pine: #9CCFB0;
-	--plan: #362B1B;
-	--footer: #241C10;
-	--hero-bg: #1E170D;
+    --color-bg: #2E2415;
+    --color-surface: #4A3C28;
+    --color-header-bg: #3C301F;
+    --color-section-alt-bg: #362B1B;
+    --color-footer-bg: #241C10;
+    --color-hero-bg: #1E170D;
+    --color-text: #F6EEDD;
+    --color-text-secondary: #D2C5AA;
+    --color-eyebrow: #E6C98A;
+    --color-border: #5A4A30;
+    --color-field-border: #A39070;
+    --color-accent: #F2B25C;
+    --color-on-accent: #2A2016;
+    --color-toggle-knob: #FFF;
+    --color-pine: #9CCFB0;
 }
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
-	:root {
-		--font-sm: clamp(0.8rem, 0.17vi + 0.76rem, 0.89rem);
-		--font-base: clamp(1rem, 0.34vi + 0.91rem, 1.19rem);
-		--font-md: clamp(1.25rem, 0.61vi + 1.1rem, 1.58rem);
-		--font-lg: clamp(1.56rem, 1vi + 1.31rem, 2.11rem);
-		--font-xl: clamp(1.95rem, 1.56vi + 1.56rem, 2.81rem);
-		--font-xxl: clamp(2.44rem, 2.38vi + 1.85rem, 3.75rem);
-		--font-xxxl: clamp(3.05rem, 3.54vi + 2.17rem, 5rem);
-	}
+    :root {
+        --font-size-sm: clamp(0.8rem, 0.17vi + 0.76rem, 0.89rem);
+        --font-size-base: clamp(1rem, 0.34vi + 0.91rem, 1.19rem);
+        --font-size-md: clamp(1.25rem, 0.61vi + 1.1rem, 1.58rem);
+        --font-size-lg: clamp(1.56rem, 1vi + 1.31rem, 2.11rem);
+        --font-size-xl: clamp(1.95rem, 1.56vi + 1.56rem, 2.81rem);
+        --font-size-xxl: clamp(2.44rem, 2.38vi + 1.85rem, 3.75rem);
+        --font-size-xxxl: clamp(3.05rem, 3.54vi + 2.17rem, 5rem);
+    }
 }
 
 @supports not (font-size: clamp(1rem, 1vi, 1rem)) {
-	:root {
-		--font-sm: 0.8rem;
-		--font-base: 1rem;
-		--font-md: 1.25rem;
-		--font-lg: 1.56rem;
-		--font-xl: 1.95rem;
-		--font-xxl: 2.44rem;
-		--font-xxxl: 3.05rem;
-	}
-	@media screen and (min-width: 1280px) {
-		:root {
-			--font-sm: 0.89rem;
-			--font-base: 1.19rem;
-			--font-md: 1.58rem;
-			--font-lg: 2.11rem;
-			--font-xl: 2.81rem;
-			--font-xxl: 3.75rem;
-			--font-xxxl: 5rem;
-		}
-	}
+    :root {
+        --font-size-sm: 0.8rem;
+        --font-size-base: 1rem;
+        --font-size-md: 1.25rem;
+        --font-size-lg: 1.56rem;
+        --font-size-xl: 1.95rem;
+        --font-size-xxl: 2.44rem;
+        --font-size-xxxl: 3.05rem;
+    }
+
+    @media screen and (min-width: 1280px) {
+        :root {
+            --font-size-sm: 0.89rem;
+            --font-size-base: 1.19rem;
+            --font-size-md: 1.58rem;
+            --font-size-lg: 2.11rem;
+            --font-size-xl: 2.81rem;
+            --font-size-xxl: 3.75rem;
+            --font-size-xxxl: 5rem;
+        }
+    }
 }
 
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
 html {
-	font-family: 'Lexend', system-ui, sans-serif;
-	font-size: var(--font-base);
-	line-height: 1.6;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
     scroll-padding-top: 4rem;
 }
 
 body {
-    background-color: var(--bg);
-    color: var(--text);
     /* spazio per la barra pulsanti fissa in fondo */
-    padding-bottom: calc(var(--bar-h) + 2 * var(--bar-gap) + env(safe-area-inset-bottom, 0));
+    padding-bottom: calc(var(--bottom-bar-height) + 2 * var(--bottom-bar-gap) + env(safe-area-inset-bottom, 0));
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
-h1,h2,h3,h4,h5,h6 {
-	font-family: 'Lora', Georgia, serif;
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
 }
 
-.sr-only, .jump-to-content {
+img {
+    width: 100%;
+}
+
+a:visited {
+    color: var(--color-eyebrow);
+}
+
+/* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */
+.sr-only,
+.jump-to-content {
     position: absolute;
     width: 1px;
     height: 1px;
-    padding: 0;
     margin: -1px;
+    padding: 0;
     overflow: hidden;
     white-space: nowrap;
     border-width: 0;
 }
 
 .jump-to-content:focus {
-	width: auto;
-	height: auto;
-	z-index: 1100;
-	color: var(--text);
-	margin: 0;
-	padding: 0.75em 1em;
     top: 0.5em;
     right: 0.5em;
-	outline-color: var(--accent);
-	border-radius: var(--radius);
-	text-decoration: none;
+    z-index: 1100;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0.75em 1em;
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    border-radius: var(--radius);
+    outline-color: var(--color-accent);
 }
 
-a:visited{ color: var(--eyebrow);}
+/* ==========================================================================
+   3. COMPONENTI COMUNI A PIÙ PAGINE
+   ========================================================================== */
 
-img {
+/* ----- Sezioni di contenuto: spaziatura comune ----- */
+#sezScopri,
+#sezPrenota,
+#sezPianifica,
+#news-section,
+#menu-ristorante,
+#prenotazione,
+#prenota {
+    padding: 2.5em 1em;
+}
+
+#sezScopri,
+#sezPrenota {
+    outline: none;
+}
+
+/* ----- Sezioni a tutta larghezza con testo e immagine (pianifica, prenotazione tavolo) ----- */
+#sezPianifica,
+#prenotazione {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    background-color: var(--color-surface);
+    border-top: 2px solid var(--color-accent);
+    border-bottom: 2px solid var(--color-accent);
+}
+
+#sezPianifica img,
+#prenotazione img {
     width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    object-fit: cover;
 }
 
-/*
-    HEADER
-*/
+/* ----- Titoli ----- */
+#sezScopri h2,
+#sezPrenota h2,
+#news-section h2,
+#menu-intro h2,
+#prenotazione h2,
+#prenota h2,
+.card-text h3,
+.categoria h3,
+.room-card .card-text h3,
+#summary h3 {
+    font-size: var(--font-size-md);
+}
+
+/* etichetta in maiuscolo sopra il titolo (eyebrow di sezione) */
+#sezPianifica h4,
+#prenotazione .pre-title {
+    font-family: var(--font-family-body);
+    font-size: 0.7em;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-eyebrow);
+}
+
+/* ----- Testi secondari ----- */
+#sezScopri p,
+#sezPrenota p,
+#sezPianifica .description,
+#news-section > p,
+#prenota > p {
+    margin-bottom: 2em;
+    color: var(--color-text-secondary);
+}
+
+#sezPianifica ol li p,
+.categoria .descrizione,
+#prenotazione .hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ----- Riquadri con superficie, bordo accento e angoli arrotondati ----- */
+.card,
+#menu-intro,
+.categoria,
+.menu-note {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+/* su mobile immagine sopra e testo sotto, invece che affiancati */
+.card {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2em;
+    overflow: hidden;
+}
+
+/* immagine decorativa (alt=""): spostarla sopra non cambia l'ordine di lettura */
+.card img {
+    order: -1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.card .card-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5em;
+}
+
+.card a {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-accent);
+}
+
+.card a:hover,
+.card a:focus {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 15%;
+    text-underline-offset: 0.8em;
+}
+
+/* ----- Pulsanti: stato hover comune ----- */
+.hero-section .hero-booking-link:hover,
+#prenotazione button[type="submit"]:hover,
+#aggiorna-disponibilita:hover,
+#prenota-button:hover {
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   4. HEADER
+   ========================================================================== */
 
 /* logo fissato in cima allo schermo */
 header {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background-color: var(--header);
-    border-bottom: 1px solid var(--line);
+    z-index: 999;
+    background-color: var(--color-header-bg);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .logo {
@@ -156,70 +326,70 @@ header {
     align-items: center;
     gap: 0.5em;
     text-decoration: none;
-    color: var(--text);
+    color: var(--color-text);
 }
 
 .logo span {
-    font-size: var(--font-base);
-    font-family: 'Lora', Georgia, serif;
-    width: 7em;
+    width: 6em;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-base);
 }
 
-/* barra pulsanti "a pillola" sospesa in fondo allo schermo, centrata */
+/* ----- Barra pulsanti "a pillola" sospesa in fondo allo schermo, centrata ----- */
 .header-buttons {
+
     position: fixed;
+    bottom: calc(var(--bottom-bar-gap) + env(safe-area-inset-bottom, 0));
     left: 50%;
-    bottom: calc(var(--bar-gap) + env(safe-area-inset-bottom, 0));
-    transform: translateX(-50%);
     z-index: 10;
-    width: 80%;
+
     /* 3 colonne uguali: ogni pulsante è centrato nella sua,
-       indipendentemente dalla sua larghezza (pillola o tondo) */
+    indipendentemente dalla sua larghezza (pillola o tondo) */
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    justify-items: center;
     align-items: center;
-    height: var(--bar-h);
+    justify-items: center;
+    width: 80%;
+    height: var(--bottom-bar-height);
     padding: 0 1.25em;
-    border-radius: 999px; /* bordo completamente arrotondato */
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 
     /* semitrasparente con sfocatura di ciò che passa sotto */
-    background-color: var(--header); /* fallback senza color-mix */
-    background-color: color-mix(in srgb, var(--header) 70%, transparent);
+    background-color: var(--color-header-bg); /* fallback senza color-mix */
+    background-color: color-mix(in srgb, var(--color-header-bg) 70%, transparent);
+    border: 1px solid var(--color-border);
+    border-radius: 999px; /* bordo completamente arrotondato */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    transform: translateX(-50%);
 }
 
-/*
-    PULSANTE TEMA CHIARO/SCURO
-*/
-
+/* ----- Pulsante tema chiaro/scuro ----- */
 #theme-button {
-    /* le misure del cerchio contano su un interno di 4em x 2.25em:
-       con border-box il bordo lo ridurrebbe e il cerchio si sposterebbe */
-    box-sizing: content-box;
     position: relative;
     display: inline-block;
-    font-size: 1rem;
+    
+    /* le misure del cerchio contano su un interno di 4em x 2.25em:
+    con border-box il bordo lo ridurrebbe e il cerchio si sposterebbe */
+    box-sizing: content-box;
     width: 4em;
     height: 2.25em;
-    border: 2px solid var(--accent);
-    border-radius: 2.25em;
     overflow: hidden;
+    font-size: 1rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 2.25em;
 }
 
 #theme-button input {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 3;
     width: 100%;
     height: 100%;
-    opacity: 0;
     margin: 0;
+    opacity: 0;
     cursor: pointer;
-    z-index: 3;
 }
 
 #theme-button input:focus-visible + .slider {
@@ -233,148 +403,146 @@ header {
 
 #theme-button .slider {
     position: absolute;
-    cursor: pointer;
     top: 0;
-    left: 0;
     right: 0;
     bottom: 0;
+    left: 0;
+    cursor: pointer;
     transition: 0.4s;
 }
 
-#theme-button .slider:before {
-    position: absolute;
+#theme-button .slider::before {
     content: "";
-    height: 1.75em;
-    width: 1.75em;
-    left: 0.25em;
+    position: absolute;
     bottom: 0.25em;
-    background-color: var(--toggle);
-    transition: 0.4s;
-    border-radius: 50%;
-    background-image: url("../resources/moon.svg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 1.1em;
+    left: 0.25em;
     z-index: 2;
+    width: 1.75em;
+    height: 1.75em;
+    background-color: var(--color-toggle-knob);
+    background-image: url("../resources/moon.svg");
+    background-size: 1.1em;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+    transition: 0.4s;
 }
 
-#theme-button input:checked + .slider:before {
-    transform: translateX(1.75em);
+#theme-button input:checked + .slider::before {
     background-color: #222;
     background-image: url("../resources/sun.svg");
+    transform: translateX(1.75em);
 }
 
-/*
-    PULSANTI MENU UTENTE E HAMBURGER
-*/
-
+/* ----- Pulsanti menu utente e hamburger ----- */
 /* stessa altezza del toggle tema (2.25rem + bordo da 2px), forma tonda */
 #user-button,
 #nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     box-sizing: content-box;
     width: 2.25rem;
     height: 2.25rem;
     padding: 0;
+    color: var(--color-text);
     background: none;
-    color: var(--text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    border: 2px solid var(--color-accent);
     border-radius: 50%;
-    border: 2px solid var(--accent);
+    cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
-#user-button:hover, #user-button:focus-visible,
-#nav-button:hover, #nav-button:focus-visible {
-    background-color: var(--line);
+#user-button:hover,
+#user-button:focus-visible,
+#nav-button:hover,
+#nav-button:focus-visible {
+    background-color: var(--color-border);
 }
 
 #user-button .user-icon,
 #nav-button .nav-icon {
     width: 1.4rem;
     height: 1.4rem;
-    color: var(--text);
+    color: var(--color-text);
 }
 
-/*
-    MENU A TENDINA (si aprono sopra la barra in basso)
-    chiusi di default, aperti con la classe .active (aggiunta da js/script.js)
-*/
-
+/* ----- Menu a tendina (si aprono sopra la barra in basso) ----- */
+/* chiusi di default, aperti con la classe .active (aggiunta da js/script.js) */
 .header-menu {
     position: fixed;
-    left: 1em;
     right: 1em;
-    bottom: calc(var(--bar-h) + var(--bar-gap) + env(safe-area-inset-bottom, 0) + 0.5em);
+    bottom: calc(var(--bottom-bar-height) + var(--bottom-bar-gap) + env(safe-area-inset-bottom, 0) + 0.5em);
+    left: 1em;
     z-index: 9;
-    background-color: var(--surface);
     padding: 0.5em 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
     border-radius: 0.5em;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    border: 1px solid var(--accent);
     opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+    transform: translateY(10px);
+    visibility: hidden;
 }
 
 .header-menu.active {
     opacity: 1;
-    visibility: visible;
     transform: translateY(0);
+    visibility: visible;
 }
 
 .header-menu ul {
     list-style: none;
 }
 
-/* menu utente: stile del .dropdown-menu di style.css */
+/* menu utente: voci a tutta larghezza */
 #user-menu li a {
     display: block;
     padding: 0.4em 1em;
-    color: var(--text);
+    font-size: var(--font-size-sm);
     text-decoration: none;
-    font-size: var(--font-sm);
+    color: var(--color-text);
     transition: background-color 0.2s ease;
 }
 
 #user-menu li a:hover,
 #user-menu li a:focus {
-    background-color: var(--line);
+    background-color: var(--color-border);
 }
 
 #user-menu li:nth-last-child(2) {
     margin-top: 3em;
-    border-top: 1px solid var(--accent);
+    border-top: 1px solid var(--color-accent);
 }
 
-/* menu di navigazione: stile del #menu di style.css, ma in colonna */
+/* menu di navigazione: voci in colonna */
 #nav-menu ul {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.25em;
-    font-size: var(--font-sm);
+    font-size: var(--font-size-sm);
 }
 
 /* altezza fissa: l'ingrandimento del link al passaggio
    del mouse non sposta le voci sotto */
 #nav-menu li {
-    height: 2.75em;
     display: flex;
     align-items: center;
+    height: 2.75em;
 }
 
 #nav-menu li > a {
     padding: 0.25em 1em;
-    color: var(--text);
     text-decoration: none;
+    color: var(--color-text);
     transition: 0.3s ease-in-out;
 }
 
-#nav-menu li > a:visited { color: var(--eyebrow); }
+#nav-menu li > a:visited {
+    color: var(--color-eyebrow);
+}
 
 #nav-menu li > a:hover,
 #nav-menu li > a:focus-visible {
@@ -383,52 +551,55 @@ header {
     text-underline-offset: 0.5em;
 }
 
-#nav-menu .currentLink {
+#nav-menu .current-link {
     font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.8em;
+    text-decoration-color: var(--color-accent);
     text-decoration-thickness: 15%;
-    text-decoration-color: var(--accent);
+    text-underline-offset: 0.8em;
 }
 
+/* ----- Breadcrumb ----- */
 #breadcrumb {
     position: absolute;
-    top: 7em;
+    top: 8.5em;
     left: 50%;
-    transform: translateX(-50%);
-    z-index: 999;
+    z-index: 10;
     padding: 0;
-    background-color: var(--surface);
-    font-size: var(--font-sm);
+    font-size: var(--font-size-sm);
     text-align: center;
+    background-color: var(--color-surface);
     border-radius: 1em;
+    transform: translateX(-50%);
 }
 
 #breadcrumb > ol {
-    
-    list-style-type: none;
     display: flex;
     flex-wrap: nowrap;
-    padding: 0.2em;
     margin-inline: 1em;
+    padding: 0.2em;
+    list-style-type: none;
 }
-#breadcrumb > ol > li:last-child { font-weight: bold; }
+
+#breadcrumb > ol > li:last-child {
+    font-weight: bold;
+}
+
 #breadcrumb > ol > li + li::before {
     content: '/' / '';
     margin-inline: 0.5em;
 }
 
-/*
-    HERO
-*/
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
 
 .hero-section {
     position: relative;
-    min-height: 70vh;
     display: flex;
     align-items: center;
+    min-height: 70vh;
     padding: 3em 1em;
-
     background-image: url("../resources/img/bg.jpg");
     background-size: cover;
     background-position: center;
@@ -442,10 +613,10 @@ header {
     position: absolute;
     top: 0;
     left: 0;
+    z-index: 1;
     width: 100%;
     height: 100%;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%);
-    z-index: 1;
 }
 
 .hero-content {
@@ -455,17 +626,17 @@ header {
 }
 
 .eyebrow {
-    color: #F2B25C;
-    font-family: 'Lexend', sans-serif;
-    font-size: var(--font-sm);
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1.5em;
     display: flex;
     align-items: center;
     gap: 1em;
+    margin-bottom: 1.5em;
+    font-family: 'Lexend', sans-serif;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    color: #F2B25C;
 }
 
 .eyebrow::before {
@@ -477,13 +648,13 @@ header {
 }
 
 .hero-content h1 {
-    font-family: 'Lora', serif;
-    font-size: var(--font-xxl);
-    line-height: 1.1;
-    color: #FFF;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     margin-bottom: 0.5em;
+    font-family: 'Lora', serif;
+    font-size: var(--font-size-xxl);
     font-weight: 500;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    color: #FFF;
 }
 
 .hero-content h1 span {
@@ -491,20 +662,20 @@ header {
 }
 
 .hero-desc {
-    font-family: 'Lexend', sans-serif;
-    font-size: var(--font-base);
-    color: #F6EEDD;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
-    line-height: 1.6;
     margin-bottom: 2.5em;
+    font-family: 'Lexend', sans-serif;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    color: #F6EEDD;
 }
 
 .hero-tagline {
-    color: #F2B25C;
     font-family: 'Lora', serif;
+    font-size: var(--font-size-base);
     font-style: italic;
-    font-size: var(--font-base);
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    color: #F2B25C;
 }
 
 .hero-tagline svg {
@@ -513,216 +684,107 @@ header {
     stroke: #F2B25C;
 }
 
-/*
-    SEZIONE SCOPRI E CARD
-*/
+/* ==========================================================================
+   6. HOME
+   ========================================================================== */
 
-#sezScopri {
-    padding: 2.5em 1em;
-    outline: none;
-}
-
-#sezScopri h2 { font-size: var(--font-md); }
-#sezScopri p, #sezPianifica .description {
-    color: var(--secondary);
-    margin-bottom: 2em;
-}
-
-/* su mobile immagine sopra e testo sotto, invece che affiancati */
-.card {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    overflow: hidden;
-    margin-bottom: 2em;
-}
-
-/* immagine decorativa (alt=""): spostarla sopra non cambia l'ordine di lettura */
-.card img {
-    order: -1;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.card .cardText {
-    padding: 1.5em;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.cardText h3 {
-    font-size: var(--font-md);
-}
-
-.card a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: var(--font-sm);
-    font-weight: 600;
-}
-
-.card a:hover,
-.card a:focus {
-    text-decoration: underline;
-    text-underline-offset: 0.8em;
-    text-decoration-thickness: 15%;
-    text-decoration-color: var(--accent);
-}
-
-/*
-    SEZIONE PIANIFICA
-*/
-
+/* ----- Pianifica il soggiorno ----- */
 /* su mobile testo sopra e immagine sotto, invece che affiancati */
 #sezPianifica {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border-top: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
     margin-top: 1.5em;
-    padding: 2.5em 1em;
-    gap: 2em;
 }
 
 #sezPianifica img {
-    width: 100%;
-    height: auto;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius);
-}
-
-#sezPianifica h4 {
-    font-family: 'Lexend', system-ui, sans-serif;
-    text-transform: uppercase;
-    font-size: 0.7em;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-    color: var(--eyebrow);
 }
 
 #sezPianifica .sub-title {
-    font-family: 'Lora', Georgia, serif;
-    font-size: var(--font-md);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-md);
 }
 
 #sezPianifica ol {
+    padding-left: 0;
     list-style-type: none;
     counter-reset: step-counter;
-    padding-left: 0;
 }
 
 #sezPianifica ol li {
-    counter-increment: step-counter;
     position: relative;
-    padding-left: 3.5em;
     margin-bottom: 1.5em;
+    padding-left: 3.5em;
+    counter-increment: step-counter;
 }
 
 #sezPianifica ol li::before {
     content: counter(step-counter);
     position: absolute;
-    left: 0;
     top: 0;
+    left: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 2em;
     height: 2em;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    color: var(--accent);
     font-weight: 600;
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
 }
 
-#sezPianifica .option { font-weight: 600; }
-#sezPianifica ol li p {
-    font-size: var(--font-sm);
-    color: var(--secondary);
+#sezPianifica .option {
+    font-weight: 600;
 }
 
 #sezPianifica .content a {
     display: inline-block;
-    color: var(--on-accent);
-    font-size: var(--font-sm);
-    text-decoration: none;
-    padding: 0.5em 2em;
     margin-top: 1em;
+    padding: 0.5em 2em;
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
     border-radius: var(--radius);
-    background-color: var(--accent);
 }
 
 #sezPianifica > .content > a:hover {
     opacity: 0.7;
 }
 
-/*-----------------------------------------------------------------------------------------------------------------*/
+/* ==========================================================================
+   7. PAGINA RISTORANTE
+   ========================================================================== */
 
-/*
-    PAGINA RISTORANTE
-*/
-
-#news-section h2,
-#menu-intro h2,
-#prenotazione h2 {
-    font-size: var(--font-md);
-}
-
-.hero-section .prenotation-skip,
+/* pulsante "Prenota un tavolo" nell'hero e pulsante di invio del modulo */
+.hero-section .hero-booking-link,
 #prenotazione button[type="submit"] {
     display: inline-block;
-    background-color: var(--accent);
-    color: var(--on-accent);
-    font-size: var(--font-sm);
     padding: 0.5em 2em;
+    font-size: var(--font-size-sm);
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
     border-radius: var(--radius);
 }
 
-.hero-section .prenotation-skip:hover,
-#prenotazione button[type="submit"]:hover {
-    opacity: 0.85;
-}
-
-.hero-section .prenotation-skip {
-    text-decoration: none;
-    margin-top: 1em;
+.hero-section .hero-booking-link {
     width: fit-content;
+    margin-top: 1em;
+    text-decoration: none;
 }
 
-/*
-    NEWS
-*/
-
-#news-section {
-    padding: 2.5em 1em;
-}
-
-#news-section > p {
-    color: var(--secondary);
-    margin-bottom: 2em;
-}
-
+/* ----- News ----- */
 #news-section .card {
     border-left-width: 0.4em;
 }
 
 #news-section .news-date {
-    color: var(--eyebrow);
-    font-weight: 600;
     margin-bottom: 0.3em;
+    font-weight: 600;
+    color: var(--color-eyebrow);
 }
 
-/*
-    MENU
-*/
-
+/* ----- Menu ----- */
 #menu-ristorante {
-    padding: 2.5em 1em;
     background-image: url("../resources/img/MenuRistorante.jpg");
     background-size: cover;
     background-position: center;
@@ -730,11 +792,8 @@ header {
 }
 
 #menu-intro {
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1em;
     margin-bottom: 2em;
+    padding: 1em;
 }
 
 .menu-categorie {
@@ -744,17 +803,13 @@ header {
 }
 
 .categoria {
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
     padding: 1.5em;
 }
 
 .categoria h3 {
-    font-size: var(--font-md);
-    padding-bottom: 0.3em;
     margin-bottom: 0.8em;
-    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid var(--color-accent);
 }
 
 .categoria ul {
@@ -773,38 +828,20 @@ header {
 }
 
 .piatto .prezzo {
-    color: var(--accent);
     white-space: nowrap; /* il prezzo non va a capo, a capo va il nome del piatto */
-}
-
-.categoria .descrizione {
-    color: var(--secondary);
-    font-size: var(--font-sm);
+    color: var(--color-accent);
 }
 
 .menu-note {
-    color: var(--secondary);
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1em;
-    margin: 2em auto 0 auto;
-    text-align: center;
     width: fit-content;
+    margin: 2em auto 0 auto;
+    padding: 1em;
+    text-align: center;
+    color: var(--color-text-secondary);
 }
 
-/*
-    PRENOTAZIONE
-*/
-
+/* ----- Prenotazione tavolo ----- */
 #prenotazione {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border-top: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
-    padding: 2.5em 1em;
-    gap: 2em;
     scroll-margin-top: 6em;
 }
 
@@ -813,30 +850,12 @@ header {
 }
 
 #prenotazione img {
-    width: 100%;
-    height: auto;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius);
-}
-
-#prenotazione .pre-title {
-    font-family: 'Lexend', system-ui, sans-serif;
-    text-transform: uppercase;
-    font-size: 0.7em;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-    color: var(--eyebrow);
 }
 
 #prenotazione .description {
-    color: var(--secondary);
     margin-bottom: 1em;
-}
-
-#prenotazione .hint {
-    color: var(--secondary);
-    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
 }
 
 #prenotazione form {
@@ -847,17 +866,17 @@ header {
 }
 
 #prenotazione fieldset {
-    border: none;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1em 1.5em;
     min-width: 0;
+    border: none;
 }
 
 #prenotazione legend {
-    font-family: 'Lora', Georgia, serif;
-    font-weight: 600;
     margin-bottom: 0.5em;
+    font-family: var(--font-family-heading);
+    font-weight: 600;
 }
 
 #prenotazione .campo {
@@ -872,25 +891,25 @@ header {
 }
 
 #prenotazione label {
-    font-size: var(--font-sm);
+    font-size: var(--font-size-sm);
     font-weight: 600;
 }
 
 #prenotazione .optional-field {
-    color: var(--accent);
     margin-left: 0.2em;
+    color: var(--color-accent);
 }
 
 #prenotazione input,
 #prenotazione textarea {
     box-sizing: border-box;
-    font: inherit;
-    font-size: var(--font-base);
-    color: var(--text);
-    background-color: var(--bg);
-    border: 2px solid var(--field);
-    border-radius: 0.5em;
     padding: 0.6em 0.8em;
+    font: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.5em;
 }
 
 #prenotazione .campo input,
@@ -899,7 +918,7 @@ header {
 }
 
 #prenotazione input::placeholder {
-    color: var(--text);
+    color: var(--color-text);
     opacity: 0.7;
 }
 
@@ -910,8 +929,8 @@ header {
 #prenotazione input:focus-visible,
 #prenotazione textarea:focus-visible,
 #prenotazione button:focus-visible,
-.hero-section .prenotation-skip:focus-visible {
-    outline: 3px solid var(--accent);
+.hero-section .hero-booking-link:focus-visible {
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
 
@@ -919,7 +938,7 @@ header {
 #prenotazione textarea,
 #prenotazione button {
     scroll-margin-top: 6em;
-    scroll-margin-bottom: calc(var(--bar-h) + 2 * var(--bar-gap) + 1em);
+    scroll-margin-bottom: calc(var(--bottom-bar-height) + 2 * var(--bottom-bar-gap) + 1em);
 }
 
 #prenotazione .opzioni {
@@ -932,42 +951,56 @@ header {
     display: flex;
     align-items: center;
     gap: 0.5em;
-    min-height: 2.75em;          
+    min-height: 2.75em;
     font-weight: 400;
 }
 
 #prenotazione .opzioni input {
-    width: 1.5em;                
+    width: 1.5em;
     height: 1.5em;
-    accent-color: var(--accent);
+    accent-color: var(--color-accent);
 }
 
 #prenotazione button[type="submit"] {
-    align-self: stretch;         
+    align-self: stretch;
     font: inherit;
-    font-size: var(--font-sm);
+    font-size: var(--font-size-sm);
     font-weight: 600;
     border: none;
     cursor: pointer;
 }
 
-/*-----------------------------------------------------------------------------------------------------------------*/
-
-/*
-    FOOTER
-*/
+/* ==========================================================================
+   8. FOOTER
+   ========================================================================== */
 
 .sez-logo {
     display: block;
-    text-align: center;
     margin-top: 2em;
+    text-align: center;
+}
+
+/* logo come maschera: prende il colore del testo (currentColor) */
+.logo-icona {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    background-color: currentColor;
+    -webkit-mask-image: url("../resources/logo.svg");
+    mask-image: url("../resources/logo.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
 }
 
 footer > span {
     display: block;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-md);
     text-align: center;
-    font-size: var(--font-md);
-    font-family: 'Lora', Georgia, serif;
 }
 
 /* su mobile i tre blocchi sono uno sotto l'altro, invece che in 3 colonne */
@@ -979,19 +1012,22 @@ footer > span {
     text-align: center;
 }
 
-.nav-footer h4 { color: var(--accent); }
+.nav-footer h4 {
+    color: var(--color-accent);
+}
 
-/* in style.css era ".nav-footer h4, ul, p", che colpiva tutti gli ul e p della pagina */
 .nav-footer h4,
 .nav-footer ul,
 .nav-footer p {
-    font-family: 'Lexend', system-ui, sans-serif;
-    font-size: var(--font-sm);
-    line-height: 1.6;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-sm);
     font-style: normal;
+    line-height: 1.6;
 }
 
-.nav-footer ul { list-style-type: none; }
+.nav-footer ul {
+    list-style-type: none;
+}
 
 .nav-footer ul > li,
 .nav-footer p {
@@ -1000,90 +1036,91 @@ footer > span {
 
 footer a {
     text-decoration: none;
-    color: var(--text);
+    color: var(--color-text);
 }
 
 footer a:hover {
     text-decoration: underline;
-    text-underline-offset: 0.5em;
     text-decoration-thickness: 10%;
+    text-underline-offset: 0.5em;
 }
 
 .nav-footer .current-footer {
     font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-accent);
     text-decoration-thickness: 15%;
-    text-decoration-color: var(--accent);
+    text-underline-offset: 0.2em;
 }
 
-/*
-    NEWSLETTER
-*/
-
+/* ----- Newsletter ----- */
 #newsletter {
-    text-align: center;
     padding: 0 1em;
+    text-align: center;
 }
 
-#newsletter p { font-size: var(--font-sm); }
+#newsletter p {
+    font-size: var(--font-size-sm);
+}
 
 .newsletter-form {
     display: flex;
     align-items: stretch;
     justify-content: center;
+    max-width: 22em;
+    margin: 1em auto;
+    overflow: hidden;
     background-color: #FFF;
     border-radius: var(--radius);
-    overflow: hidden;
-    margin: 1em auto;
-    max-width: 22em;
 }
 
 .newsletter-form input[type="email"] {
     flex: 1;
+    padding: 0.8em 1.2em;
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    color: #333;
+    background: transparent;
     border: none;
     outline: none;
-    padding: 0.8em 1.2em;
-    background: transparent;
-    color: #333;
-    font-family: inherit;
-    font-size: var(--font-sm);
 }
 
-.newsletter-form input[type="email"]::placeholder { color: #888; }
+.newsletter-form input[type="email"]::placeholder {
+    color: #888;
+}
+
 .newsletter-form button[type="submit"] {
-    background-color: var(--accent);
-    color: var(--on-accent);
-    border: none;
-    padding: 0 1.2em;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0 1.2em;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: none;
+    cursor: pointer;
     transition: opacity 0.3s ease;
 }
 
-.newsletter-form button[type="submit"]:hover { opacity: 0.8; }
+.newsletter-form button[type="submit"]:hover {
+    opacity: 0.8;
+}
+
 .newsletter-form button svg {
     width: 1.2em;
     height: 1.2em;
 }
 
-/*
-    DISCLAIMERS
-    (su mobile copyright e link uno sotto l'altro, centrati)
-*/
-
+/* ----- Disclaimers (su mobile copyright e link uno sotto l'altro, centrati) ----- */
 .disclaimers {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1em;
-    text-align: center;
-    font-size: var(--font-sm);
     margin-top: 2em;
     padding: 1.5em 1em;
-    border-top: 1px solid var(--accent);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    border-top: 1px solid var(--color-accent);
 }
 
 .disclaimers > nav > ul {
@@ -1094,292 +1131,242 @@ footer a:hover {
     list-style-type: none;
 }
 
-/*-----------------------------------------------------------------------------------------------------------------*/
+/* ==========================================================================
+   9. PAGINA CAMERE
+   ========================================================================== */
 
-/*
-    PAGINA RISTORANTE
-*/
-
-#news-section h2,
-#menu-intro h2,
-#prenotazione h2 {
-    font-size: var(--font-md);
-}
-
-.hero-section .prenotation-skip,
-#prenotazione button[type="submit"] {
-    display: inline-block;
-    background-color: var(--accent);
-    color: var(--on-accent);
-    font-size: var(--font-sm);
-    padding: 0.5em 2em;
-    border-radius: var(--radius);
-}
-
-.hero-section .prenotation-skip:hover,
-#prenotazione button[type="submit"]:hover {
-    opacity: 0.85;
-}
-
-.hero-section .prenotation-skip {
-    text-decoration: none;
-    margin-top: 1em;
-    width: fit-content;
-}
-
-/*
-    NEWS
-*/
-
-#news-section {
-    padding: 2.5em 1em;
-}
-
-#news-section > p {
-    color: var(--secondary);
-    margin-bottom: 2em;
-}
-
-#news-section .card {
-    border-left-width: 0.4em;
-}
-
-#news-section .news-date {
-    color: var(--eyebrow);
-    font-weight: 600;
-    margin-bottom: 0.3em;
-}
-
-/*
-    MENU
-*/
-
-#menu-ristorante {
-    padding: 2.5em 1em;
-    background-image: url("../resources/img/MenuRistorante.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-#menu-intro {
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1em;
-    margin-bottom: 2em;
-}
-
-.menu-categorie {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, (100% - 4em) / 3), 100%), 1fr));
-    gap: 2em;
-}
-
-.categoria {
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1.5em;
-}
-
-.categoria h3 {
-    font-size: var(--font-md);
-    padding-bottom: 0.3em;
-    margin-bottom: 0.8em;
-    border-bottom: 2px solid var(--accent);
-}
-
-.categoria ul {
-    list-style-type: none;
-}
-
-.categoria li {
-    margin-bottom: 1em;
-}
-
-.piatto {
-    display: flex;
-    justify-content: space-between;
-    gap: 1em;
-    font-weight: 600;
-}
-
-.piatto .prezzo {
-    color: var(--accent);
-    white-space: nowrap; /* il prezzo non va a capo, a capo va il nome del piatto */
-}
-
-.categoria .descrizione {
-    color: var(--secondary);
-    font-size: var(--font-sm);
-}
-
-.menu-note {
-    color: var(--secondary);
-    background-color: var(--surface);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    padding: 1em;
-    margin: 2em auto 0 auto;
-    text-align: center;
-    width: fit-content;
-}
-
-/*
-    PRENOTAZIONE
-*/
-
-#prenotazione {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--surface);
-    border-top: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
-    padding: 2.5em 1em;
-    gap: 2em;
-    scroll-margin-top: 6em;
-}
-
-#prenotazione .content {
-    flex: 1;
-}
-
-#prenotazione img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: var(--radius);
-}
-
-#prenotazione .pre-title {
-    font-family: 'Lexend', system-ui, sans-serif;
-    text-transform: uppercase;
-    font-size: 0.7em;
-    letter-spacing: 0.2em;
-    font-weight: 500;
-    color: var(--eyebrow);
-}
-
-#prenotazione .description {
-    color: var(--secondary);
-    margin-bottom: 1em;
-}
-
-#prenotazione .hint {
-    color: var(--secondary);
-    font-size: var(--font-sm);
-}
-
-#prenotazione form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    margin-top: 1em;
-}
-
-#prenotazione fieldset {
-    border: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1em 1.5em;
+/* ----- Scelta della luce ----- */
+#sezPrenota fieldset {
     min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
 }
 
-#prenotazione legend {
-    font-family: 'Lora', Georgia, serif;
-    font-weight: 600;
+fieldset .card {
+    position: relative;
+    margin: 0em auto 2em auto;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+fieldset .card .card-text {
+    align-items: center;
+    margin: auto;
+}
+
+fieldset .card input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+fieldset .card:has(input:checked) {
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+fieldset .card:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent);
+}
+
+.card .sun-icon {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    max-height: 70px;
+    margin-bottom: 1em;
+    color: var(--color-accent);
+}
+
+/* ----- Prenotazione camera ----- */
+#prenota {
+    background-color: var(--color-section-alt-bg);
+}
+
+#prenota h2 {
     margin-bottom: 0.5em;
 }
 
-#prenotazione .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3em;
-    min-width: 0;
+#prenota fieldset {
+    margin: 0 0 2em 0;
+    padding: 0;
+    border: none;
 }
 
-#prenotazione .campo-largo {
-    grid-column: 1 / -1;
-}
-
-#prenotazione label {
-    font-size: var(--font-sm);
+#prenota legend {
+    margin-bottom: 1em;
+    padding: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-md);
     font-weight: 600;
 }
 
-#prenotazione .optional-field {
-    color: var(--accent);
-    margin-left: 0.2em;
+/* Step 1 - Date e ospiti */
+.date-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin-bottom: 1em;
 }
 
-#prenotazione input,
-#prenotazione textarea {
-    box-sizing: border-box;
-    font: inherit;
-    font-size: var(--font-base);
-    color: var(--text);
-    background-color: var(--bg);
-    border: 2px solid var(--field);
-    border-radius: 0.5em;
+.date-inputs label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.date-inputs input,
+.date-inputs select {
+    width: 100%;
     padding: 0.6em 0.8em;
+    font: inherit;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.5em;
 }
 
-#prenotazione .campo input,
-#prenotazione .campo textarea {
+.date-inputs input:focus-visible,
+.date-inputs select:focus-visible {
+    outline: 2px solid var(--color-field-border);
+}
+
+[data-theme='dark'] .date-inputs input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(100%) brightness(200%);
+}
+
+[data-theme='light'] .date-inputs input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0%) brightness(0%);
+}
+
+/* pulsanti "Aggiorna" e "Prenota la camera" */
+#aggiorna-disponibilita,
+#prenota-button {
+    padding: 0.75em 2em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+#aggiorna-disponibilita {
+    display: inline-block;
+    margin-top: 0.5em;
+}
+
+#prenota-button {
     width: 100%;
 }
 
-#prenotazione input::placeholder {
-    color: var(--text);
-    opacity: 0.7;
+/* Step 2 - Scelta camera (usa .card) */
+#room-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
 }
 
-#prenotazione textarea {
-    resize: vertical;
+.room-card {
+    position: relative;
 }
 
-#prenotazione input:focus-visible,
-#prenotazione textarea:focus-visible,
-#prenotazione button:focus-visible,
-.hero-section .prenotation-skip:focus-visible {
-    outline: 3px solid var(--accent);
+.room-card input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.room-card .card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.room-card:has(input:checked) .card {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.room-card input:focus-visible + .card {
+    outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
 
-#prenotazione input,
-#prenotazione textarea,
-#prenotazione button {
-    scroll-margin-top: 6em;
-    scroll-margin-bottom: calc(var(--bar-h) + 2 * var(--bar-gap) + 1em);
+.room-card .card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
 }
 
-#prenotazione .opzioni {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5em;
+.room-card .card-text {
+    padding: 1em;
 }
 
-#prenotazione .opzioni label {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    min-height: 2.75em;          
-    font-weight: 400;
+.room-card .card-text h3 {
+    margin: 0 0 0.25em;
 }
 
-#prenotazione .opzioni input {
-    width: 1.5em;                
-    height: 1.5em;
-    accent-color: var(--accent);
+.room-card .card-text p {
+    margin: 0.25em 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
 }
 
-#prenotazione button[type="submit"] {
-    align-self: stretch;         
-    font: inherit;
-    font-size: var(--font-sm);
+.room-card .card-text p:last-of-type {
+    margin-bottom: 0;
     font-weight: 600;
-    border: none;
-    cursor: pointer;
+    color: var(--color-accent);
+}
+
+/* Step 3 - Riepilogo */
+#summary {
+    padding: 1.5em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+#summary h3 {
+    margin-bottom: 1em;
+}
+
+#summary dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5em 1em;
+    margin-bottom: 1.5em;
+}
+
+#summary dt {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+#summary dd {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    text-align: right;
+}
+
+#summary > p:last-of-type {
+    margin-top: 1em;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* Focus visibile per i pulsanti */
+#prenota button:focus-visible,
+.hero-actions .btn:focus-visible,
+#aggiorna-disponibilita:focus-visible,
+#prenota-button:focus-visible {
+    border: 3px solid var(--color-accent);
 }
