@@ -164,6 +164,8 @@ header {
     transform: translateY(0);
 }
 
+#breadcrumb {top: 9.5em;}
+
 /* ==========================================================================
    3. HERO
    ========================================================================== */
@@ -192,6 +194,7 @@ header {
 
 /* sezioni centrate (scopri, news) */
 #sezScopri,
+#sezione-luci,
 #news-section {
     max-width: 60em;
     margin: auto;
@@ -223,7 +226,7 @@ header {
 
 /* sezioni con testo e immagine affiancati (pianifica, prenotazione tavolo) */
 #sezPianifica,
-#prenotazione {
+#prenotazione{
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -248,6 +251,74 @@ header {
     width: 30%;
 }
 
+/* ==========================================================================
+   5. PAGINA CAMERE
+   ========================================================================== */
+#sezione-prenota .fieldsets {
+    display: flex;
+    gap: 3.5em;
+    align-items: stretch;     
+    justify-content: center;
+    max-width: 75em;
+    margin: 0 auto;
+}
+
+#sezione-prenota h2,
+#sezione-prenota h3,
+#sezione-prenota p{
+
+    margin: auto;
+}
+
+#sezione-prenota fieldset:first-child {  
+    flex: 1 1 15em;
+}
+
+#sezione-prenota .rooms {                 
+    flex: 2 1 0;
+    max-height: 25em; 
+    padding: 0em 0.5em;                    
+    overflow-y: auto;
+}
+
+#room-list {
+    display: flex;
+    flex-direction: column;     
+}
+
+.room-card {
+    width: 100%;
+    margin: 0;
+}
+
+.room-card .card {
+
+    flex-direction: row;
+}
+
+.room-card .card img {
+    flex: 0 0 35%;
+    align-self: stretch;        
+    width: 35%;
+    height: auto;               
+    aspect-ratio: auto;
+}
+
+#room-list .card-text {
+    flex: 1;
+    align-items: flex-start;  
+    padding: 1em 1.5em;
+    margin: 0;
+    text-align: start;
+}
+
+.fieldsets + legend {margin: 1em auto 0em;}
+#summary {
+
+    width: 60%;
+    margin: auto;
+    flex-direction: column;
+}
 /* ==========================================================================
    5. PAGINA RISTORANTE
    ========================================================================== */

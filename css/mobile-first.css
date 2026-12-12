@@ -34,6 +34,7 @@
 }
 
 [data-theme='light'] {
+    color-scheme: light;
     --color-bg: #F1DFBC;
     --color-surface: #FFF;
     --color-header-bg: #F8EFDE;
@@ -52,6 +53,7 @@
 }
 
 [data-theme='dark'] {
+    color-scheme: dark;
     --color-bg: #2E2415;
     --color-surface: #4A3C28;
     --color-header-bg: #3C301F;
@@ -169,7 +171,8 @@ a:visited {
 
 /* ----- Sezioni di contenuto: spaziatura comune ----- */
 #sezScopri,
-#sezPrenota,
+#sezione-prenota,
+#sezione-luci,
 #sezPianifica,
 #news-section,
 #menu-ristorante,
@@ -179,12 +182,14 @@ a:visited {
 }
 
 #sezScopri,
-#sezPrenota {
+#sezione-prenota,
+#sezione-luci {
     outline: none;
 }
 
 /* ----- Sezioni a tutta larghezza con testo e immagine (pianifica, prenotazione tavolo) ----- */
 #sezPianifica,
+#sezione-prenota,
 #prenotazione {
     display: flex;
     flex-direction: column;
@@ -204,7 +209,8 @@ a:visited {
 
 /* ----- Titoli ----- */
 #sezScopri h2,
-#sezPrenota h2,
+#sezione-prenota h2,
+#sezione-luci h2,
 #news-section h2,
 #menu-intro h2,
 #prenotazione h2,
@@ -229,7 +235,7 @@ a:visited {
 
 /* ----- Testi secondari ----- */
 #sezScopri p,
-#sezPrenota p,
+#sezione-luci p,
 #sezPianifica .description,
 #news-section > p,
 #prenota > p {
@@ -368,7 +374,7 @@ header {
 #theme-button {
     position: relative;
     display: inline-block;
-    
+
     /* le misure del cerchio contano su un interno di 4em x 2.25em:
     con border-box il bordo lo ridurrebbe e il cerchio si sposterebbe */
     box-sizing: content-box;
@@ -1134,13 +1140,18 @@ footer a:hover {
 /* ==========================================================================
    9. PAGINA CAMERE
    ========================================================================== */
+#sezione-prenota {
+    gap: 0.5em;
+}
 
 /* ----- Scelta della luce ----- */
-#sezPrenota fieldset {
+#sezione-prenota fieldset,
+#sezione-luci fieldset {
     min-width: 0;
     margin: 0;
     padding: 0;
     border: none;
+    margin-top: 1em;
 }
 
 fieldset .card {
@@ -1152,6 +1163,7 @@ fieldset .card {
 
 fieldset .card .card-text {
     align-items: center;
+    text-align: center;
     margin: auto;
 }
 
@@ -1184,51 +1196,42 @@ fieldset .card:has(input:focus-visible) {
 }
 
 /* ----- Prenotazione camera ----- */
-#prenota {
-    background-color: var(--color-section-alt-bg);
-}
-
-#prenota h2 {
-    margin-bottom: 0.5em;
-}
-
-#prenota fieldset {
-    margin: 0 0 2em 0;
-    padding: 0;
-    border: none;
-}
-
-#prenota legend {
-    margin-bottom: 1em;
-    padding: 0;
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-md);
-    font-weight: 600;
-}
-
 /* Step 1 - Date e ospiti */
 .date-inputs {
     display: flex;
     flex-direction: column;
     gap: 1em;
-    margin-bottom: 1em;
+    margin: 1em 0em;
+}
+
+.date-inputs .field { 
+    
+    position: relative; 
+    margin-bottom: 0.2em;
 }
 
 .date-inputs label {
     font-size: var(--font-size-sm);
     font-weight: 600;
+    position: absolute;
+    top: 0;
+    left: 1.2em;
+    padding: 0.2em;
+    line-height: 1;
+    transform: translateY(-50%);               
+    background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 50%); 
 }
 
 .date-inputs input,
 .date-inputs select {
     width: 100%;
-    padding: 0.6em 0.8em;
     font: inherit;
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
-    border-radius: 0.5em;
+    padding: 0.8em; 
+    border-radius: 0.75em;
 }
 
 .date-inputs input:focus-visible,
@@ -1236,17 +1239,10 @@ fieldset .card:has(input:focus-visible) {
     outline: 2px solid var(--color-field-border);
 }
 
-[data-theme='dark'] .date-inputs input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(100%) brightness(200%);
-}
-
-[data-theme='light'] .date-inputs input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0%) brightness(0%);
-}
-
 /* pulsanti "Aggiorna" e "Prenota la camera" */
 #aggiorna-disponibilita,
 #prenota-button {
+    
     padding: 0.75em 2em;
     font-size: var(--font-size-sm);
     font-weight: 600;
@@ -1258,23 +1254,35 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #aggiorna-disponibilita {
-    display: inline-block;
-    margin-top: 0.5em;
-}
 
-#prenota-button {
-    width: 100%;
+    display: inline-block;
+    margin: 0.5em 0em;
 }
 
 /* Step 2 - Scelta camera (usa .card) */
+.rooms{
+    max-height: 30em;
+    overflow-y: auto;
+}
+.rooms::-webkit-scrollbar {display: none;}
+
+#sezione-prenota .fieldsets{
+
+    border-bottom: 2px solid var(--color-field-border);
+
+}
+
 #room-list {
     display: flex;
     flex-direction: column;
     gap: 1em;
+    margin-top: 1em;
 }
 
 .room-card {
     position: relative;
+    width: 90%;
+    margin: auto;
 }
 
 .room-card input[type="radio"] {
@@ -1331,7 +1339,7 @@ fieldset .card:has(input:focus-visible) {
 #summary {
     padding: 1.5em;
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-field-border);
     border-radius: var(--radius);
 }
 
@@ -1363,7 +1371,6 @@ fieldset .card:has(input:focus-visible) {
     color: var(--color-text-secondary);
 }
 
-/* Focus visibile per i pulsanti */
 #prenota button:focus-visible,
 .hero-actions .btn:focus-visible,
 #aggiorna-disponibilita:focus-visible,

@@ -22,7 +22,7 @@
     </head>
 
     <body>
-        <a class="jump-to-content" href="#luci">Salta al contenuto</a>
+        <a class="jump-to-content" href="#sezione-luci">Salta al contenuto</a>
 
         <header>
             <div class="logo" aria-label="Home">
@@ -81,6 +81,7 @@
         </nav>
 
         <main>
+
             <!-- Sezione Hero -->
             <section class="hero-section">
                 <div class="hero-content">
@@ -95,7 +96,7 @@
             </section>
 
             <!-- Sezione "Scegli la luce che preferisci" -->
-            <section id="sezPrenota" tabindex="-1" aria-labelledby="luci-title">
+            <section id="sezione-luci" tabindex="-1">
                 <h2>Scegli la luce che preferisci</h2>
                 <p>Ogni camera ha la sua esposizione, quindi cambia il momento in cui il sole entra dalla finestra.</p>
                 <fieldset>
@@ -109,7 +110,7 @@
                             <h3>Alba sulle cime</h3>
                             <p>Il sole entra presto: ideale per chi si sveglia con la montagna.</p>
                         </div>
-                        <img alt="" src="../resources/img/Camere.png">
+                        <img alt="" src="../resources/img/sunrise.png">
                     </article>
                     <article class="card">
                         <input type="radio" name="light-preference" value="sud">
@@ -120,7 +121,7 @@
                             <h3>Luce tutto il giorno</h3>
                             <p>Camera luminosa, anche nelle giornate corte d'inverno.</p>
                         </div>
-                        <img alt="" src="../resources/img/Camere.png">
+                        <img alt="" src="../resources/img/midday.png">
                     </article>
                     <article class="card">
                         <input type="radio" name="light-preference" value="ovest">
@@ -131,94 +132,102 @@
                             <h3>Tramonto sui monti</h3>
                             <p>La luce arriva la sera, con i colori più caldi della giornata.</p>
                         </div>
-                        <img alt="" src="../resources/img/Camere.png">
+                        <img alt="" src="../resources/img/sunset.png">
                     </article>
                 </fieldset>
             </section>
 
             <!-- Sezione Prenotazione -->
-            <section id="prenota" aria-labelledby="booking-title">
+            <section id="sezione-prenota" aria-labelledby="booking-title">
                 <h2 id="booking-title">Scegli date e camera</h2>
                 <p>Tre passaggi: le date, la camera, il riepilogo.</p>
 
+                <div class="fieldsets">
                 <!-- Step 1: Date e ospiti -->
-                <fieldset>
-                    <legend>1. Date e ospiti</legend>
-                    <div class="date-inputs">
-                        <label for="arrivo">Arrivo</label>
-                        <input type="date" id="arrivo" name="arrivo" required>
-                        <label for="partenza">Partenza</label>
-                        <input type="date" id="partenza" name="partenza" required>
-                        <label for="ospiti">Ospiti</label>
-                        <select id="ospiti" name="ospiti">
-                            <option value="1">1 ospite</option>
-                            <option value="2" selected>2 ospiti</option>
-                            <option value="3">3 ospiti</option>
-                            <option value="4">4 ospiti</option>
-                        </select>
-                    </div>
-                    <button type="button" id="aggiorna-disponibilita">Aggiorna</button>
-                    <div id="disponibilita-message" aria-live="polite" class="sr-only"></div>
-                </fieldset>
+                    <fieldset>
+                        <legend>Date e ospiti</legend>
+                        <div class="date-inputs">
+                            <div class="field">
+                                <label for="arrivo">Arrivo</label>
+                                <input type="date" id="arrivo" name="arrivo" required>
+                            </div>
+                            <div class="field"> 
+                                <label for="partenza">Partenza</label>
+                                <input type="date" id="partenza" name="partenza" required>
+                            </div>
+                            <div class="field">
+                                <label for="ospiti">Ospiti</label>
+                                <select id="ospiti" name="ospiti">
+                                    <option value="1">1 ospite</option>
+                                    <option value="2" selected>2 ospiti</option>
+                                    <option value="3">3 ospiti</option>
+                                    <option value="4">4 ospiti</option>
+                                </select>  
+                            </div>
+                        </div>
+                        <button type="button" id="aggiorna-disponibilita">Aggiorna</button>
+                        <div id="disponibilita-message" aria-live="polite" class="sr-only"></div>
+                    </fieldset>
 
-                <!-- Step 2: Scelta della camera -->
-                <fieldset>
-                    <legend>2. Camera</legend>
-                    <div id="room-list" aria-live="polite">
-                        <article class="room-card">
-                            <input type="radio" name="camera" id="camera-doppia-comfort" value="doppia-comfort">
-                            <label class="card" for="camera-doppia-comfort">
-                                <img src="../resources/doppia-comfort.jpg" alt="Camera Doppia Comfort" width="200" height="150">
-                                <div class="card-text">
-                                    <h3>Doppia Comfort</h3>
-                                    <p>Vista sulla valle · sud</p>
-                                    <p>2 ospiti · 20 m² · Bagno privato · Balcone</p>
-                                    <p>€ [prezzo] a notte</p>
-                                </div>
-                            </label>
-                        </article>
-                        <article class="room-card">
-                            <input type="radio" name="camera" id="camera-doppia-vista-cime" value="doppia-vista-cime">
-                            <label class="card" for="camera-doppia-vista-cime">
-                                <img src="../resources/doppia-vista-cime.jpg" alt="Camera Doppia Vista Cime" width="200" height="150">
-                                <div class="card-text">
-                                    <h3>Doppia Vista Cime</h3>
-                                    <p>Cime innevate · est</p>
-                                    <p>2 ospiti · 24 m² · Balcone · Camino</p>
-                                    <p>€ [prezzo] a notte</p>
-                                </div>
-                            </label>
-                        </article>
-                        <article class="room-card">
-                            <input type="radio" name="camera" id="camera-famiglia" value="camera-famiglia">
-                            <label class="card" for="camera-famiglia">
-                                <img src="../resources/camera-famiglia.jpg" alt="Camera Famiglia" width="200" height="150">
-                                <div class="card-text">
-                                    <h3>Camera Famiglia</h3>
-                                    <p>Vista sul bosco · sud</p>
-                                    <p>Fino a 4 ospiti · 32 m² · Due ambienti</p>
-                                    <p>€ [prezzo] a notte</p>
-                                </div>
-                            </label>
-                        </article>
-                        <article class="room-card">
-                            <input type="radio" name="camera" id="camera-suite" value="suite">
-                            <label class="card" for="camera-suite">
-                                <img src="../resources/suite.jpg" alt="Suite della Locanda" width="200" height="150">
-                                <div class="card-text">
-                                    <h3>Suite della Locanda</h3>
-                                    <p>Tramonto sulle cime · ovest</p>
-                                    <p>2-3 ospiti · 40 m² · Camino · Vasca</p>
-                                    <p>€ [prezzo] a notte</p>
-                                </div>
-                            </label>
-                        </article>
-                    </div>
-                    <div id="room-availability-message" aria-live="polite" class="sr-only"></div>
-                </fieldset>
+                    <!-- Step 2: Scelta della camera -->
+                    <fieldset class="rooms">
+                        <legend>Camera</legend>
+                        <div id="room-list" aria-live="polite">
+                            <article class="room-card">
+                                <input type="radio" name="camera" id="camera-doppia-comfort" value="doppia-comfort">
+                                <label class="card" for="camera-doppia-comfort">
+                                    <img src="../resources/img/Camere.png" alt="">
+                                    <div class="card-text">
+                                        <h3>Doppia Comfort</h3>
+                                        <p>Vista sulla valle · sud</p>
+                                        <p>2 ospiti · 20 m² · Bagno privato · Balcone</p>
+                                        <p>€ [prezzo] a notte</p>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="room-card">
+                                <input type="radio" name="camera" id="camera-doppia-vista-cime" value="doppia-vista-cime">
+                                <label class="card" for="camera-doppia-vista-cime">
+                                    <img src="../resources/img/Camere.png" alt="">
+                                    <div class="card-text">
+                                        <h3>Doppia Vista Cime</h3>
+                                        <p>Cime innevate · est</p>
+                                        <p>2 ospiti · 24 m² · Balcone · Camino</p>
+                                        <p>€ [prezzo] a notte</p>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="room-card">
+                                <input type="radio" name="camera" id="camera-famiglia" value="camera-famiglia">
+                                <label class="card" for="camera-famiglia">
+                                    <img src="../resources/img/Camere.png">
+                                    <div class="card-text">
+                                        <h3>Camera Famiglia</h3>
+                                        <p>Vista sul bosco · sud</p>
+                                        <p>Fino a 4 ospiti · 32 m² · Due ambienti</p>
+                                        <p>€ [prezzo] a notte</p>
+                                    </div>
+                                </label>
+                            </article>
+                            <article class="room-card">
+                                <input type="radio" name="camera" id="camera-suite" value="suite">
+                                <label class="card" for="camera-suite">
+                                    <img src="../resources/img/Camere.png">
+                                    <div class="card-text">
+                                        <h3>Suite della Locanda</h3>
+                                        <p>Tramonto sulle cime · ovest</p>
+                                        <p>2-3 ospiti · 40 m² · Camino · Vasca</p>
+                                        <p>€ [prezzo] a notte</p>
+                                    </div>
+                                </label>
+                            </article>
+                        </div>
+                        <div id="room-availability-message" aria-live="polite" class="sr-only"></div>
+                    </fieldset>
+                </div>
 
                 <!-- Step 3: Riepilogo e prenotazione -->
-                <legend>3. Controlla e prenota</legend>
+                <legend>Controlla e prenota</legend>
                 <div id="summary" class="card" aria-live="polite">
                     <h3>La tua prenotazione</h3>
                     <dl>
