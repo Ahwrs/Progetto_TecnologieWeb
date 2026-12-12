@@ -773,14 +773,34 @@ header {
 }
 
 /* ----- News ----- */
-#news-section .card {
+#news-section {
+    margin: 2em 1em 2.5em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
     border-left-width: 0.4em;
+    border-radius: var(--radius);
+    padding: 1.5em;
+}
+
+#news-section > p {
+    color: var(--color-text-secondary);
+    margin-bottom: 1em;
+}
+
+#news-section .news-item {
+    margin-top: 1em;
+    padding-top: 1em;
+    border-top: 1px solid var(--color-border);
 }
 
 #news-section .news-date {
-    margin-bottom: 0.3em;
-    font-weight: 600;
     color: var(--color-eyebrow);
+    font-weight: 600;
+    margin-bottom: 0.3em;
+}
+
+#news-section h3 {
+    font-size: var(--font-size-base);
 }
 
 /* ----- Menu ----- */
@@ -789,6 +809,10 @@ header {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+    margin: 2.5em 1em;
+    padding: 1em;
 }
 
 #menu-intro {
@@ -926,12 +950,42 @@ header {
     resize: vertical;
 }
 
-#prenotazione input:focus-visible,
-#prenotazione textarea:focus-visible,
+/*I pulsanti rimangono con l'outline*/
 #prenotazione button:focus-visible,
 .hero-section .hero-booking-link:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
+}
+
+#prenotazione input:focus-visible,
+#prenotazione textarea:focus-visible {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+    outline: 2px solid transparent;
+}
+
+#prenotazione input:-webkit-autofill,
+#prenotazione input:-webkit-autofill:hover,
+#prenotazione input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text);
+    caret-color: var(--color-text);
+    box-shadow: 0 0 0 100em var(--color-bg) inset;
+}
+
+[data-theme='dark'] #prenotazione input,
+[data-theme='dark'] #prenotazione textarea {
+    color-scheme: dark;
+}
+
+[data-theme='light'] #prenotazione input,
+[data-theme='light'] #prenotazione textarea {
+    color-scheme: light;
+}
+
+#prenotazione input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer; /*icona del calendario con cursore manina*/
+    padding: 0.25em;
+    border-radius: 0.3em;
 }
 
 #prenotazione input,
@@ -956,9 +1010,31 @@ header {
 }
 
 #prenotazione .opzioni input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex-shrink: 0;
     width: 1.5em;
     height: 1.5em;
-    accent-color: var(--color-accent);
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--color-bg);      /* stesso sfondo degli altri campi */
+    border: 2px solid var(--color-field-border);   /* stesso bordo degli altri campi */
+    cursor: pointer;
+}
+
+#prenotazione .opzioni input:focus-visible {
+    border-color: var(--color-accent);
+}
+
+#prenotazione .opzioni input:checked {
+    background-color: var(--color-accent);
+    border-color: var(--color-field-border);
+    box-shadow: inset 0 0 0 0.25em var(--color-bg);
+}
+
+#prenotazione .opzioni input:checked:focus-visible {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 0.25em var(--color-bg), 0 0 0 1px var(--color-accent);
 }
 
 #prenotazione button[type="submit"] {
