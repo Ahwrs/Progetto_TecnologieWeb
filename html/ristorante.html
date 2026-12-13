@@ -32,6 +32,15 @@
                 </a>
             </div>
 
+            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
+                <ul>
+                    <li><a href="home.html"><span lang="en">Home</span></a></li>
+                    <li><a href="camere.html">Camere</a></li>
+                    <li class="current-link" aria-label="Pagina corrente - Ristorante">Ristorante</li>
+                    <li><a href="attivita.html">Attività</a></li>
+                </ul>
+            </nav>
+
             <div class="header-buttons">
                 <label class="header-button" id="theme-button">
                     <input type="checkbox" id="DarkLight" name="DarkLight" aria-label="Tema chiaro">
@@ -50,15 +59,6 @@
                     </svg>
                 </button>
             </div>
-
-            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
-                <ul>
-                    <li><a href="home.html"><span lang="en">Home</span></a></li>
-                    <li><a href="camere.html">Camere</a></li>
-                    <li class="current-link" aria-label="Pagina corrente - Ristorante">Ristorante</li>
-                    <li><a href="attivita.html">Attività</a></li>
-                </ul>
-            </nav>
 
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
@@ -80,7 +80,7 @@
             </ol>
         </nav>
 
-        <main class ="ristorante" id="#contenuto" tabindex="-1">
+        <main class="ristorante" tabindex="-1">
             <!-- Presentazione -->
             <section class="hero-section" id="intro-ristorante">
                 <div class="hero-content">
@@ -96,9 +96,9 @@
             </section>
 
             <!--Menu ristorante-->
-            <section id="menu-ristorante" tabindex="-1">
+            <section id="menu-ristorante" tabindex="-1" aria-labelledby="titolo-menu">
                 <div id="menu-intro">
-                    <h2>Il nostro menu</h2>
+                    <h2 id="titolo-menu">Il nostro menu</h2>
                     <p>Un menu che cambia con le stagioni, preparato con ciò che produciamo e con ciò che offre la valle.</p>
                 </div>
 
@@ -107,20 +107,20 @@
                         <h3>Antipasti</h3>
                         <ul>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto" >Tagliere di salumi e formaggi</span> <span class="prezzo">14€</span></p>
-                                <p class="descrizione" aria-hidden="true">Speck, salame, formaggio di malga, miele, pane</p>
+                                <p class="piatto"><span class="nome-piatto" >Tagliere di salumi e formaggi</span><span class="prezzo">14€</span></p>
+                                <p class="descrizione">Speck, salame, formaggio di malga, miele, pane</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Polenta e funghi</span> <span class="prezzo">10€</span></p>
-                                <p class="descrizione" aria-hidden="true">Farina di mais, funghi, burro, prezzemolo</p>
+                                <p class="piatto"><span class="nome-piatto">Polenta e funghi</span><span class="prezzo">10€</span></p>
+                                <p class="descrizione">Farina di mais, funghi, burro, prezzemolo</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Carpaccio di manzo</span> <span class="prezzo">12€</span></p>
-                                <p class="descrizione" aria-hidden="true">Manzo, rucola, grana, limone, olio d'oliva</p>
+                                <p class="piatto"><span class="nome-piatto">Carpaccio di manzo</span><span class="prezzo">12€</span></p>
+                                <p class="descrizione">Manzo, rucola, grana, limone, olio d'oliva</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Bruschette miste</span> <span class="prezzo">8€</span></p>
-                                <p class="descrizione" aria-hidden="true">Pane, pomodoro, basilico, aglio, olio d'oliva</p>
+                                <p class="piatto"><span class="nome-piatto">Bruschette miste</span><span class="prezzo">8€</span></p>
+                                <p class="descrizione">Pane, pomodoro, basilico, aglio, olio d'oliva</p>
                             </li>
                         </ul>
                     </section>
@@ -129,24 +129,24 @@
                         <h3>Primi</h3>
                         <ul>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Canederli in brodo</span> <span class="prezzo">12€</span></p>
-                                <p class="descrizione" aria-hidden="true">Pane, uova, latte, speck, cipolla, farina, prezzemolo, brodo di manzo</p>
+                                <p class="piatto"><span class="nome-piatto">Canederli in brodo</span><span class="prezzo">12€</span></p>
+                                <p class="descrizione">Pane, uova, latte, speck, cipolla, farina, prezzemolo, brodo di manzo</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Tagliatelle ai funghi porcini</span> <span class="prezzo">14€</span></p>
-                                <p class="descrizione" aria-hidden="true">Farina, uova, funghi porcini, burro, aglio, prezzemolo</p>
+                                <p class="piatto"><span class="nome-piatto">Tagliatelle ai funghi porcini</span><span class="prezzo">14€</span></p>
+                                <p class="descrizione">Farina, uova, funghi porcini, burro, aglio, prezzemolo</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Gnocchi al ragù</span> <span class="prezzo">13€</span></p>
-                                <p class="descrizione" aria-hidden="true">Patate, farina, uova, carne di manzo, pomodoro, carota, sedano, cipolla</p>
+                                <p class="piatto"><span class="nome-piatto">Gnocchi al ragù</span><span class="prezzo">13€</span></p>
+                                <p class="descrizione">Patate, farina, uova, carne di manzo, pomodoro, carota, sedano, cipolla</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Lasagne al forno</span> <span class="prezzo">13€</span></p>
-                                <p class="descrizione" aria-hidden="true">Pasta all'uovo, ragù di manzo, besciamella, grana</p>
+                                <p class="piatto"><span class="nome-piatto">Lasagne al forno</span><span class="prezzo">13€</span></p>
+                                <p class="descrizione">Pasta all'uovo, ragù di manzo, besciamella, grana</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Risotto ai funghi</span> <span class="prezzo">14€</span></p>
-                                <p class="descrizione" aria-hidden="true">Riso, funghi, burro, cipolla, brodo vegetale, grana</p>
+                                <p class="piatto"><span class="nome-piatto">Risotto ai funghi</span><span class="prezzo">14€</span></p>
+                                <p class="descrizione">Riso, funghi, burro, cipolla, brodo vegetale, grana</p>
                             </li>
                         </ul>
                     </section>
@@ -155,24 +155,24 @@
                         <h3>Secondi</h3>
                         <ul>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Tagliata di manzo</span> <span class="prezzo">20€</span></p>
-                                <p class="descrizione" aria-hidden="true">Manzo, rosmarino, sale grosso, olio d'oliva</p>
+                                <p class="piatto"><span class="nome-piatto">Tagliata di manzo</span><span class="prezzo">20€</span></p>
+                                <p class="descrizione">Manzo, rosmarino, sale grosso, olio d'oliva</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Trota alla griglia</span> <span class="prezzo">18€</span></p>
-                                <p class="descrizione" aria-hidden="true">Trota, limone, prezzemolo, olio d'oliva, sale</p>
+                                <p class="piatto"><span class="nome-piatto">Trota alla griglia</span><span class="prezzo">18€</span></p>
+                                <p class="descrizione">Trota, limone, prezzemolo, olio d'oliva, sale</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Cotoletta alla milanese</span> <span class="prezzo">16€</span></p>
-                                <p class="descrizione" aria-hidden="true">Vitello, uova, pangrattato, burro</p>
+                                <p class="piatto"><span class="nome-piatto">Cotoletta alla milanese</span><span class="prezzo">16€</span></p>
+                                <p class="descrizione">Vitello, uova, pangrattato, burro</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Costine di maiale al forno</span> <span class="prezzo">17€</span></p>
-                                <p class="descrizione" aria-hidden="true">Maiale, rosmarino, aglio, vino bianco</p>
+                                <p class="piatto"><span class="nome-piatto">Costine di maiale al forno</span><span class="prezzo">17€</span></p>
+                                <p class="descrizione">Maiale, rosmarino, aglio, vino bianco</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Spezzatino con polenta</span> <span class="prezzo">16€</span></p>
-                                <p class="descrizione" aria-hidden="true">Manzo, cipolla, carota, sedano, vino rosso, farina di mais</p>
+                                <p class="piatto"><span class="nome-piatto">Spezzatino con polenta</span><span class="prezzo">16€</span></p>
+                                <p class="descrizione">Manzo, cipolla, carota, sedano, vino rosso, farina di mais</p>
                             </li>
                         </ul>
                     </section>
@@ -181,20 +181,20 @@
                         <h3>Contorni</h3>
                         <ul>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Patate al forno</span> <span class="prezzo">5€</span></p>
-                                <p class="descrizione" aria-hidden="true">Patate, rosmarino, sale, olio d'oliva</p>
+                                <p class="piatto"><span class="nome-piatto">Patate al forno</span><span class="prezzo">5€</span></p>
+                                <p class="descrizione">Patate, rosmarino, sale, olio d'oliva</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Verdure grigliate</span> <span class="prezzo">6€</span></p>
-                                <p class="descrizione" aria-hidden="true">Zucchine, peperoni, melanzane, olio d'oliva, sale</p>
+                                <p class="piatto"><span class="nome-piatto">Verdure grigliate</span><span class="prezzo">6€</span></p>
+                                <p class="descrizione">Zucchine, peperoni, melanzane, olio d'oliva, sale</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Funghi trifolati</span> <span class="prezzo">6€</span></p>
-                                <p class="descrizione" aria-hidden="true">Funghi, aglio, prezzemolo, olio d'oliva</p>
+                                <p class="piatto"><span class="nome-piatto">Funghi trifolati</span><span class="prezzo">6€</span></p>
+                                <p class="descrizione">Funghi, aglio, prezzemolo, olio d'oliva</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Insalata mista</span> <span class="prezzo">5€</span></p>
-                                <p class="descrizione" aria-hidden="true">Lattuga, pomodoro, carote, olio d'oliva, aceto</p>
+                                <p class="piatto"><span class="nome-piatto">Insalata mista</span><span class="prezzo">5€</span></p>
+                                <p class="descrizione">Lattuga, pomodoro, carote, olio d'oliva, aceto</p>
                             </li>
                         </ul>
                     </section>
@@ -203,20 +203,20 @@
                         <h3>Dolci</h3>
                         <ul>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Strudel di mele</span> <span class="prezzo">7€</span></p>
-                                <p class="descrizione" aria-hidden="true">Mele, farina, burro, uvetta, pinoli, cannella, zucchero</p>
+                                <p class="piatto"><span class="nome-piatto">Strudel di mele</span><span class="prezzo">7€</span></p>
+                                <p class="descrizione">Mele, farina, burro, uvetta, pinoli, cannella, zucchero</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Tiramisù</span> <span class="prezzo">6€</span></p>
-                                <p class="descrizione" aria-hidden="true">Mascarpone, uova, savoiardi, caffè, zucchero, cacao</p>
+                                <p class="piatto"><span class="nome-piatto">Tiramisù</span><span class="prezzo">6€</span></p>
+                                <p class="descrizione">Mascarpone, uova, savoiardi, caffè, zucchero, cacao</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Panna cotta ai frutti di bosco</span> <span class="prezzo">6€</span></p>
-                                <p class="descrizione" aria-hidden="true">Panna, latte, zucchero, gelatina, frutti di bosco</p>
+                                <p class="piatto"><span class="nome-piatto">Panna cotta ai frutti di bosco</span><span class="prezzo">6€</span></p>
+                                <p class="descrizione">Panna, latte, zucchero, gelatina, frutti di bosco</p>
                             </li>
                             <li>
-                                <p class="piatto" aria-hidden="true"><span class="nome-piatto">Torta di mele</span> <span class="prezzo">6€</span></p>
-                                <p class="descrizione" aria-hidden="true">Mele, farina, uova, burro, zucchero</p>
+                                <p class="piatto"><span class="nome-piatto">Torta di mele</span><span class="prezzo">6€</span></p>
+                                <p class="descrizione">Mele, farina, uova, burro, zucchero</p>
                             </li>
                         </ul>
                     </section>
@@ -225,31 +225,31 @@
                         <h3>Bevande</h3>
                         <ul>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Vino rosso</span> <span class="prezzo">4€ / 18€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Vino rosso</span><span class="prezzo">4€ / 18€</span></p>
                                 <p class="descrizione">Calice / bottiglia</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Vino bianco</span> <span class="prezzo">4€ / 18€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Vino bianco</span><span class="prezzo">4€ / 18€</span></p>
                                 <p class="descrizione">Calice / bottiglia</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Birra artigianale</span> <span class="prezzo">5€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Birra artigianale</span><span class="prezzo">5€</span></p>
                                 <p class="descrizione">33 cl</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Bibite in lattina</span> <span class="prezzo">3€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Bibite in lattina</span><span class="prezzo">3€</span></p>
                                 <p class="descrizione">33 cl</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Acqua naturale o frizzante</span> <span class="prezzo">2€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Acqua naturale o frizzante</span><span class="prezzo">2€</span></p>
                                 <p class="descrizione">50 cl</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Caffè</span> <span class="prezzo">1,50€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Caffè</span><span class="prezzo">1,50€</span></p>
                                 <p class="descrizione">Espresso</p>
                             </li>
                             <li>
-                                <p class="piatto"><span class="nome-piatto">Grappa</span> <span class="prezzo">4€</span></p>
+                                <p class="piatto"><span class="nome-piatto">Grappa</span><span class="prezzo">4€</span></p>
                                 <p class="descrizione">4 cl</p>
                             </li>
                         </ul>
@@ -260,8 +260,8 @@
             </section>
 
             <!-- News -->
-            <aside id="news-section">
-                <h2>News</h2>
+            <aside id="news-section" aria-labelledby="titolo-news">
+                <h2 id="titolo-news">News</h2>
                 <p>Eventi, serate a tema e novità dalla nostra azienda agricola.</p>
 
                 <article class="news-item">
@@ -290,10 +290,10 @@
             </aside>
 
             <!-- Prenotazione -->
-            <section id="prenotazione">
+            <section id="prenotazione" aria-labelledby="titolo-prenotazione">
                 <div class="content">
                     <p class="pre-title">Prenotazione</p>
-                    <h2>Prenota il tuo tavolo</h2>
+                    <h2 id="titolo-prenotazione">Prenota il tuo tavolo</h2>
                     <p class="description">Scegli giorno, turno e numero di persone. Ti confermeremo la prenotazione il prima possibile.</p>
                     <form action="prenotazioni.php" method="post">
                         <fieldset>
@@ -319,18 +319,21 @@
                             <legend>I tuoi dati</legend>
                             <div class="campo">
                                 <label for="nome">Nome e cognome</label>
-                                <input type="text" id="nome" name="nome" maxlength="50" required autocomplete="name" placeholder="Mario Rossi">
+                                <input type="text" id="nome" name="nome" maxlength="50" aria-describedby="hint-nome" required autocomplete="name">
+                                <p class="hint" id="hint-nome">Ad esempio: Mario Rossi</p>
                             </div>
                             <div class="campo">
                                 <label for="telefono">Telefono</label>
-                                <input type="tel" id="telefono" name="telefono" maxlength="20" required autocomplete="tel" placeholder="+39 333 123 4567">
+                                <input type="tel" id="telefono" name="telefono" maxlength="20" aria-describedby="hint-telefono" required autocomplete="tel">
+                                <p class="hint" id="hint-telefono">Ad esempio +39 333 123 4567</p>
                             </div>
                             <div class="campo campo-largo">
                                 <label for="email-prenotazione"><span lang="en">Email</span></label>
-                                <input type="email" id="email-prenotazione" name="email" maxlength="50" required autocomplete="email" placeholder="tuaemail@gmail.com">
+                                <input type="email" id="email-prenotazione" name="email" maxlength="50" aria-describedby="hint-email" required autocomplete="email">
+                                <p class="hint" id="hint-email">Ad esempio tuaemail@gmail.com</p>
                             </div>
                             <div class="campo campo-largo">
-                                <label for="richieste">Richieste particolari <span class="optional-field" aria-hidden="true">(Opzionale)</span></label>
+                                <label for="richieste">Richieste particolari <span class="optional-field">(Opzionale)</span></label>
                                 <textarea id="richieste" name="richieste" rows="4" cols="40" maxlength="300" aria-describedby="hint-richieste"></textarea>
                                 <p class="hint" id="hint-richieste">Ad esempio allergie, intolleranze o seggiolone.</p>
                             </div>
