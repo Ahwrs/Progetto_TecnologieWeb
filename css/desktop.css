@@ -12,7 +12,8 @@
    4. Sezioni a due colonne e card
    5. Pagina ristorante
    6. Footer
-   7. Pagina accesso
+   7. Pagina attività
+   8. Pagina accesso
    ========================================================================== */
 
 /* ==========================================================================
@@ -42,6 +43,13 @@ p {
     font-size: var(--font-size-sm);
     font-style: normal;
     line-height: 1.6;
+}
+
+.jump-to-content:focus {
+
+    top: 0.5em;
+    left: 0.5em;
+    width: fit-content;
 }
 
 /* ==========================================================================
@@ -167,6 +175,8 @@ header {
     transform: translateY(0);
 }
 
+#breadcrumb {top: 9.5em;}
+
 /* ==========================================================================
    3. HERO
    ========================================================================== */
@@ -195,6 +205,7 @@ header {
 
 /* sezioni centrate (scopri, news) */
 #sezScopri,
+#sezione-luci,
 #news-section {
     max-width: 60em;
     margin: auto;
@@ -226,7 +237,7 @@ header {
 
 /* sezioni con testo e immagine affiancati (pianifica, prenotazione tavolo) */
 #sezPianifica,
-#prenotazione {
+#prenotazione{
     flex-direction: row;
     align-items: center;
     justify-content: center;
@@ -251,6 +262,74 @@ header {
     width: 30%;
 }
 
+/* ==========================================================================
+   5. PAGINA CAMERE
+   ========================================================================== */
+#sezione-prenota .fieldsets {
+    display: flex;
+    gap: 3.5em;
+    align-items: stretch;     
+    justify-content: center;
+    max-width: 75em;
+    margin: 0 auto;
+}
+
+#sezione-prenota h2,
+#sezione-prenota h3,
+#sezione-prenota p{
+
+    margin: auto;
+}
+
+#sezione-prenota fieldset:first-child {  
+    flex: 1 1 15em;
+}
+
+#sezione-prenota .rooms {                 
+    flex: 2 1 0;
+    max-height: 25em; 
+    padding: 0em 0.5em;                    
+    overflow-y: auto;
+}
+
+#room-list {
+    display: flex;
+    flex-direction: column;     
+}
+
+.room-card {
+    width: 100%;
+    margin: 0;
+}
+
+.room-card .card {
+
+    flex-direction: row;
+}
+
+.room-card .card img {
+    flex: 0 0 35%;
+    align-self: stretch;        
+    width: 35%;
+    height: auto;               
+    aspect-ratio: auto;
+}
+
+#room-list .card-text {
+    flex: 1;
+    align-items: flex-start;  
+    padding: 1em 1.5em;
+    margin: 0;
+    text-align: start;
+}
+
+.fieldsets + legend {margin: 1em auto 0em;}
+#summary {
+
+    width: 60%;
+    margin: auto;
+    flex-direction: column;
+}
 /* ==========================================================================
    5. PAGINA RISTORANTE
    ========================================================================== */
@@ -333,7 +412,47 @@ header {
 }
 
 /* ==========================================================================
-   7. PAGINA ACCESSO
+   7. PAGINA ATTIVITÀ
+   ========================================================================== */
+.attivita-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(18em, 1fr);
+    gap: 3em;
+    align-items: start;
+    max-width: 75em;
+    margin: auto;
+    padding: 4em 2em;
+}
+
+#catalogo,
+#itinerario {
+    padding: 0;
+}
+
+.filtri {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.filtri .field {
+    flex: 1;
+}
+
+.attivita-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attivita-grid .card img {
+    width: 100%;
+}
+
+#itinerario {
+    position: sticky;
+    top: 7em;
+}
+
+/* ==========================================================================
+   8. PAGINA ACCESSO
    ========================================================================== */
 
 /* l'header è fixed, quindi fuori dal flusso: il main parte dal bordo
