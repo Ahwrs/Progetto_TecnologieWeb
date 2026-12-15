@@ -12,6 +12,7 @@
    4. Sezioni a due colonne e card
    5. Pagina ristorante
    6. Footer
+   7. Pagina accesso
    ========================================================================== */
 
 /* ==========================================================================
@@ -327,4 +328,14 @@ header {
 .disclaimers > nav > ul > li {
     display: inline;
     margin: 0 2em;
+}
+
+/* ==========================================================================
+   7. PAGINA ACCESSO
+   ========================================================================== */
+
+/* l'header è fixed, quindi fuori dal flusso: il main parte dal bordo
+   superiore della pagina e serve più spazio */
+#contenuto-accesso {
+    padding-top: 11em;
 }
