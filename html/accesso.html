@@ -20,7 +20,7 @@
     </head>
 
     <body>
-        <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
+        <a class="jump-to-content" href="#contenuto-accesso">Salta al contenuto</a>
         
         <header>
             <div class="logo">
@@ -105,6 +105,7 @@
         <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
 			<ol>
                 <li><span lang="en">Home</span></li>
+                <li>Accesso</li>
             </ol>
 		</nav>
 
@@ -113,11 +114,11 @@
             <form action="accesso.php" method="post" class="form-accesso">
                 <div class="form-campo">
                     <label for="email-accesso">Email</label>
-                    <input type="email" id="email-accesso" name="email-accesso">
+                    <input type="email" id="email-accesso" name="email-accesso" autocomplete="email" required>
                 </div> 
                 <div class="form-campo">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password">
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
                 </div>
                 <p>Email e/o password errata</p>
                 <button type="submit">Accedi</button>
