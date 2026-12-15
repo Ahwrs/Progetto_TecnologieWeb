@@ -974,18 +974,8 @@ header {
     box-shadow: 0 0 0 100em var(--color-bg) inset;
 }
 
-[data-theme='dark'] #prenotazione input,
-[data-theme='dark'] #prenotazione textarea {
-    color-scheme: dark;
-}
-
-[data-theme='light'] #prenotazione input,
-[data-theme='light'] #prenotazione textarea {
-    color-scheme: light;
-}
-
 #prenotazione input[type="date"]::-webkit-calendar-picker-indicator {
-    cursor: pointer; /*icona del calendario con cursore manina*/
+    cursor: pointer;
     padding: 0.25em;
     border-radius: 0.3em;
 }
