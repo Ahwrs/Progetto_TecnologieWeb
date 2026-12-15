@@ -11,6 +11,7 @@
    7. Pagina ristorante: news, menu, prenotazione tavolo
    8. Footer, newsletter, disclaimers
    9. Pagina camere
+   10. Pagina accesso
 
    Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
    ========================================================================== */
@@ -49,6 +50,7 @@
     --color-on-accent: #FFF;
     --color-toggle-knob: #000;
     --color-pine: #2F5D46;
+    --color-error: #B3261E;
 }
 
 [data-theme='dark'] {
@@ -67,6 +69,7 @@
     --color-on-accent: #2A2016;
     --color-toggle-knob: #FFF;
     --color-pine: #9CCFB0;
+    --color-error: #FFB4AB;
 }
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
@@ -511,6 +514,13 @@ header {
     background-color: var(--color-border);
 }
 
+/* pagina corrente: non è un link, quindi riprende le misure delle altre voci */
+#user-menu .current-link {
+    padding: 0.4em 1em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
 #user-menu li:nth-last-child(2) {
     margin-top: 3em;
     border-top: 1px solid var(--color-accent);
@@ -579,6 +589,10 @@ header {
     margin-inline: 1em;
     padding: 0.2em;
     list-style-type: none;
+}
+
+#breadcrumb a {
+    color: inherit;
 }
 
 #breadcrumb > ol > li:last-child {
@@ -1371,9 +1385,9 @@ fieldset .card:has(input:focus-visible) {
     border: 3px solid var(--color-accent);
 }
 
-/*
-    ACCESSO
-*/
+/* ==========================================================================
+   10. PAGINA ACCESSO
+   ========================================================================== */
 
 #contenuto-accesso {
     display: flex;
@@ -1399,6 +1413,12 @@ fieldset .card:has(input:focus-visible) {
     padding: 1.5em;
     background-color: var(--color-surface);
     border-radius: var(--radius);
+}
+
+/* senza "display": altrimenti l'attributo hidden non lo nasconderebbe */
+.form-errore {
+    font-weight: 600;
+    color: var(--color-error);
 }
 
 .form-campo {

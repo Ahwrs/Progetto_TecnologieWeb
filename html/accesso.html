@@ -5,12 +5,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Accesso - Locanda di Montagna</title>
-        <meta name="description" content="Accedi">
+        <meta name="description" content="Accedi al tuo profilo della Locanda di Montagna per gestire le tue prenotazioni e i tuoi itinerari.">
         <meta name="keywords" content="[PLACEHOLDER] Locanda, Montagna">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet" data-dc-tpl="2">
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 
         <link rel="icon" type="image/svg+xml" href="../resources/icon.svg">
         <link rel="apple-touch-icon" sizes="180x180" href="../resources/icon.svg">
@@ -90,8 +90,8 @@
 
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
-                    <li class="currentLink" aria-label="Pagina corrente">Accedi</a></li>
-                    <li><a href="accesso.php">Registrati</a></li>
+                    <li class="current-link" aria-label="Pagina corrente">Accedi</li>
+                    <li><a href="registrazione.html">Registrati</a></li>
                     <li><a href="prenotazioni.php">Le mie prenotazioni</a></li>
                     <li><a href="itinerario.php">I miei itinerari</a></li>
                 </ul>
@@ -104,7 +104,7 @@
 
         <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
 			<ol>
-                <li><span lang="en">Home</span></li>
+                <li><a href="home.html"><span lang="en">Home</span></a></li>
                 <li>Accesso</li>
             </ol>
 		</nav>
@@ -112,6 +112,8 @@
         <main id="contenuto-accesso" tabindex="-1">
             <h1>Accedi al tuo profilo</h1>
             <form action="accesso.php" method="post" class="form-accesso">
+                <!-- da mostrare (senza hidden) solo dopo un accesso fallito -->
+                <p class="form-errore" hidden>Email o password non corretti</p>
                 <div class="form-campo">
                     <label for="email-accesso">Email</label>
                     <input type="email" id="email-accesso" name="email-accesso" autocomplete="email" required>
@@ -120,7 +122,6 @@
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" autocomplete="current-password" required>
                 </div>
-                <p>Email e/o password errata</p>
                 <button type="submit">Accedi</button>
             </form>
             <p>Non hai un account? <a href="registrazione.html">Registrati</a></p>
@@ -165,7 +166,7 @@
                 <nav aria-label="Menù di navigazione del footer">
                     <h4>Navigazione</h4>
                     <ul>
-                        <li class="current-footer" aria-label="Pagina corrente"><span lang="en">Home</span></li>
+                        <li><a href="home.html"><span lang="en">Home</span></a></li>
                         <li><a href="camere.html">Camere</a></li>
                         <li><a href="ristorante.html">Ristorante</a></li>
                         <li><a href="attivita.html">Attività</a></li>
@@ -175,7 +176,7 @@
                 <nav aria-label="Menù dell'area personale">
                     <h4>Area personale</h4>
                     <ul>
-                        <li><a href="accesso.html">Accedi</a></li>
+                        <li class="current-footer" aria-label="Pagina corrente">Accedi</li>
                         <li><a href="registrazione.html">Registrati</a></li>
                         <li><a href="prenotazioni.html">Le mie prenotazioni</a></li>
                         <li><a href="itinerari.html">I miei itinerari</a></li>

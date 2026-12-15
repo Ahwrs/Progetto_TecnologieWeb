@@ -50,14 +50,16 @@ p {
 
 header {
     position: fixed;
-    top: auto;
+    top: 1em;
+    left: 1em;
+    right: 1em;
     z-index: 1000;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
-    justify-self: center;
     gap: 2em;
+    width: fit-content;
     max-width: 75em;
-    margin: 1em;
+    margin: 0 auto; /* centra tra left e right: Safari ignora justify-self sugli elementi fixed */
     padding: 1em 2em;
     background-color: color-mix(in srgb, var(--color-header-bg) 80%, transparent);
     border-bottom: none;
