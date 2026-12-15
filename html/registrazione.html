@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="it" data-theme="dark">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Registrazione - Locanda di Montagna</title>
+
+        <meta name="description" content="Crea il tuo profilo della Locanda di Montagna per prenotare e conservare i tuoi itinerari.">
+        <meta name="keywords" content="Locanda, Montagna, registrazione, area personale">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+
+        <link rel="icon" type="image/svg+xml" href="../resources/logo.svg">
+        <link rel="apple-touch-icon" sizes="180x180" href="../resources/logo.svg">
+        <link rel="stylesheet" href="../css/mobile-first.css" media="screen">
+        <link rel="stylesheet" href="../css/desktop.css" media="screen and (min-width: 1024px)">
+        <script src="../js/script.js"></script>
+    </head>
+
+    <body>
+        <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
+
+        <header>
+            <div class="logo">
+                <span class="logo-icona" aria-hidden="true"></span>
+                <span lang="it">La Locanda di Montagna</span>
+            </div>
+
+            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
+                <ul>
+                    <li><a href="home.html"><span lang="en">Home</span></a></li>
+                    <li><a href="camere.html">Camere</a></li>
+                    <li><a href="ristorante.html">Ristorante</a></li>
+                    <li><a href="attivita.html">Attività</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-buttons">
+                <label class="header-button" id="theme-button">
+                    <input type="checkbox" id="DarkLight" name="DarkLight" aria-label="Tema chiaro">
+                    <span class="slider" aria-hidden="true"></span>
+                </label>
+                <button class="header-button" id="user-button" aria-label="Menu utente" aria-controls="user-menu" aria-expanded="false">
+                    <svg class="user-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor">
+                        <path d="M9.18,10.83Q8,9.65 8,8T9.18,5.18T12,4t2.83,1.18T16,8t-1.17,2.82T12,12T9.18,10.83ZM4,20V17.2q0-0.85 0.44-1.56q0.44-0.71 1.16-1.09q1.55-0.78 3.15-1.16T12,13t3.25,0.39t3.15,1.16q0.72,0.38 1.16,1.09T20,17.2V20H4Zm2-2H18V17.2q0-0.27-0.14-0.5q-0.14-0.22-0.36-0.35q-1.35-0.68-2.72-1.01T12,15T9.23,15.34T6.5,16.35Q6.28,16.48 6.14,16.7Q6,16.93 6,17.2V18Zm7.41-8.59Q14,8.82 14,8T13.41,6.59T12,6T10.59,6.59Q10,7.18 10,8t0.59,1.41T12,10t1.41-0.59ZM12,8Zm0,10Z"/>
+                    </svg>
+                </button>
+                <button class="header-button" id="nav-button" aria-label="Apri il menù di navigazione" aria-controls="nav-menu" aria-expanded="false">
+                    <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="header-menu" id="user-menu" aria-label="Menù utente">
+                <ul>
+                    <li><a href="accesso.html">Accedi</a></li>
+                    <li class="current-link" aria-label="Pagina corrente">Registrati</li>
+                    <li><a href="prenotazioni.php">Le mie prenotazioni</a></li>
+                    <li><a href="itinerario.php">I miei itinerari</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="sr-only" id="breadcrumb-label">
+            <span lang="en">breadcrumb</span>
+        </div>
+        <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
+            <ol>
+                <li><a href="home.html"><span lang="en">Home</span></a></li>
+                <li>Registrazione</li>
+            </ol>
+        </nav>
+
+        <main id="contenuto" class="pagina-form main-desktop" tabindex="-1">
+            <h1>Registrati sul sito</h1>
+            <form action="registrazione.php" method="post" class="form-accesso form-desktop">
+                <!-- da mostrare (senza hidden) solo dopo una registrazione fallita -->
+                <p class="form-errore" hidden>Le password non coincidono</p>
+                <fieldset>
+                    <legend>Informazioni personali</legend>
+                    <div class="form-campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="100" required>
+                    </div>
+                    <div class="form-campo">
+                        <label for="cognome">Cognome</label>
+                        <input type="text" id="cognome" name="cognome" autocomplete="family-name" maxlength="100" required>
+                    </div>
+                    <div class="form-campo">
+                        <label for="email-registrazione">Email</label>
+                        <input type="email" id="email-registrazione" name="email-registrazione" autocomplete="email" maxlength="255" required>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Credenziali d'accesso</legend>
+                    <div class="form-campo">
+                        <label for="username">Nome utente</label>
+                        <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" maxlength="50" required>
+                    </div>
+                    <div class="form-campo">
+                        <label for="new-password">Password</label>
+                        <input type="password" id="new-password" name="new-password" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-campo">
+                        <label for="confirm-password">Conferma password</label>
+                        <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required>
+                    </div>
+                </fieldset>    
+                <button type="submit">Registrati</button>
+            </form>
+            <p>Hai già un account? <a href="accesso.html">Accedi</a></p>
+        </main>
+
+        <footer>
+            <div class="sez-logo">
+                <span class="logo-icona logo-footer" aria-hidden="true"></span>
+            </div>
+
+            <span lang="it">La Locanda di Montagna</span>
+
+            <div class="nav-footer">
+                <nav aria-label="Menù di navigazione del footer">
+                    <h4>Navigazione</h4>
+                    <ul>
+                        <li><a href="home.html"><span lang="en">Home</span></a></li>
+                        <li><a href="camere.html">Camere</a></li>
+                        <li><a href="ristorante.html">Ristorante</a></li>
+                        <li><a href="attivita.html">Attività</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Menù dell'area personale">
+                    <h4>Area personale</h4>
+                    <ul>
+                        <li><a href="accesso.html">Accedi</a></li>
+                        <li class="current-footer" aria-label="Pagina corrente">Registrati</li>
+                        <li><a href="prenotazioni.html">Le mie prenotazioni</a></li>
+                        <li><a href="itinerari.html">I miei itinerari</a></li>
+                    </ul>
+                </nav>
+
+                <section id="contatti" aria-label="Menù dei contatti">
+                    <h4>Contatti</h4>
+                    <address>
+                        <p>Via della Montagna, 12</p>
+                        <p>Pratello (TN)</p>
+                        <p><a href="tel:+390465123456">Tel: +390465123456</a></p>
+                        <p><a href="mailto:info@lalocanda.it"><span lang="en">Email</span>: info@lalocanda.it</a></p>
+                    </address>
+                </section>
+            </div>
+
+            <div id="newsletter">
+                <h4>Resta aggiornato</h4>
+                <p>Iscriviti alla nostra newsletter.</p>
+                <form class="newsletter-form" action="" method="POST">
+                    <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
+                    <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
+                    <button type="submit" aria-label="Iscriviti">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div class="disclaimers">
+                <p>© 2026 La Locanda di Montagna - Tutti i diritti riservati</p>
+                <nav>
+                    <ul>
+                        <li><a href="privacy.html"><span lang="en">Privacy</span></a></li>
+                        <li><a href="cookies.html"><span lang="en">Cookies</span></a></li>
+                        <li><a href="accessibilita.html">Accessibilità</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </footer>
+    </body>
+</html>

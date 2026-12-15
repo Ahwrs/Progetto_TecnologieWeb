@@ -13,7 +13,7 @@
    5. Pagina ristorante
    6. Footer
    7. Pagina attività
-   8. Pagina accesso
+   8. Pagine accesso e registrazione
    ========================================================================== */
 
 /* ==========================================================================
@@ -452,11 +452,34 @@ header {
 }
 
 /* ==========================================================================
-   8. PAGINA ACCESSO
+   8. PAGINE ACCESSO E REGISTRAZIONE
    ========================================================================== */
 
 /* l'header è fixed, quindi fuori dal flusso: il main parte dal bordo
    superiore della pagina e serve più spazio */
-#contenuto-accesso {
-    padding-top: 11em;
+.pagina-form {
+    padding-top: 12em;
+}
+
+.main-desktop > * {
+    max-width: 45rem;
+}
+
+.form-desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: start center;
+}
+
+.form-desktop fieldset {
+    width: 16rem;
+}
+
+.form-desktop fieldset + fieldset {
+    margin-top: 0;
+}
+
+.form-desktop .form-errore,
+.form-desktop button {
+    grid-column: 1 / -1;
 }

@@ -12,7 +12,7 @@
    8. Footer, newsletter, disclaimers
    9. Pagina camere
    10. Pagina attività
-   11. Pagina accesso
+   11. Pagine accesso e registrazione
 
    Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
    ========================================================================== */
@@ -1732,19 +1732,49 @@ a.btn-attivita {
 }
 
 /* ==========================================================================
-   11. PAGINA ACCESSO
+   11. PAGINE ACCESSO E REGISTRAZIONE
    ========================================================================== */
 
-#contenuto-accesso {
+.pagina-form {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1em;
     padding: 4.5em 0 3em; /* in alto: spazio per la breadcrumb, che è absolute */
+    /* stessa velatura scura della hero, sopra la foto */
+    background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%),
+        url(../resources/img/bg.jpg);
+    background-size: cover;
+}
+
+/* titolo, form e link formano un unico riquadro: stessa larghezza, stesso
+   sfondo e nessuno spazio in mezzo. Padding in rem, perché il titolo ha un
+   font-size diverso e con em avrebbe margini diversi */
+.pagina-form > * {
+    box-sizing: border-box;
+    width: 85%;
+    max-width: 22rem;
+    background-color: var(--color-surface);
+}
+
+.pagina-form > h1 {
+    padding: 1.5rem 0.5rem 0; /* lati stretti: il titolo deve stare su una riga */
+    font-size: var(--font-size-lg);
+    text-align: center;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.pagina-form > p {
+    padding: 0 1.5rem 1.5rem;
+    text-align: center;
+}
+
+/* l'ultimo elemento, qualunque sia, chiude il riquadro */
+.pagina-form > :last-child {
+    border-radius: 0 0 var(--radius) var(--radius);
 }
 
 /* border-box esplicito: desktop.css reimposta content-box su tutti gli elementi */
-.form-accesso,
 .form-campo input,
 .form-accesso button {
     box-sizing: border-box;
@@ -1754,11 +1784,28 @@ a.btn-attivita {
     display: flex;
     flex-direction: column;
     gap: 1.5em;
-    width: 85%;
-    max-width: 22rem;
-    padding: 1.5em;
-    background-color: var(--color-surface);
-    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+/* gruppi di campi: il gap del form vale solo per i figli diretti,
+   quindi dentro il fieldset va ripetuto */
+.form-accesso fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    min-width: 0; /* altrimenti il fieldset non si restringe sotto il suo contenuto */
+    border: none;
+}
+
+.form-accesso fieldset + fieldset {
+    margin-top: 1.5em;
+}
+
+/* il gap non vale per legend: lo spazio sotto è un margine */
+.form-accesso legend {
+    margin-bottom: 1.25em;
+    font-family: var(--font-family-heading);
+    font-weight: 600;
 }
 
 /* senza "display": altrimenti l'attributo hidden non lo nasconderebbe */
@@ -1767,25 +1814,33 @@ a.btn-attivita {
     color: var(--color-error);
 }
 
+/* campi con l'etichetta sul bordo, come i filtri di attività */
 .form-campo {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.5em;
 }
 
 .form-campo label {
+    position: absolute;
+    top: 0;
+    left: 1.2em;
+    padding: 0.2em;
     font-size: var(--font-size-sm);
     font-weight: 600;
+    line-height: 1;
+    background-color: var(--color-surface); /* copre il bordo del campo dietro il testo */
+    transform: translateY(-50%);
 }
 
 .form-campo input {
     min-height: 2.75rem;
-    padding: 0.6em 1.2em;
+    padding: 0.8em;
     font: inherit;
     color: var(--color-text);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
     border: 2px solid var(--color-field-border);
-    border-radius: 999px;
+    border-radius: 0.75em;
 }
 
 .form-accesso button {
@@ -1796,7 +1851,7 @@ a.btn-attivita {
     color: var(--color-on-accent);
     background-color: var(--color-accent);
     border: none;
-    border-radius: 999px;
+    border-radius: var(--radius);
     cursor: pointer;
 }
 
@@ -1810,6 +1865,6 @@ a.btn-attivita {
     outline-offset: 2px;
 }
 
-#contenuto-accesso > p a {
+.pagina-form > p a {
     color: var(--color-accent);
 }
