@@ -137,7 +137,7 @@ img {
     width: 100%;
 }
 
-a:visited {
+a:visited:not(.btn-attivita) {
     color: var(--color-eyebrow);
 }
 
@@ -331,11 +331,10 @@ header {
 }
 
 /* nelle altre pagine il logo è un link alla home */
-.logo a {
+a .logo {
     display: flex;
     align-items: center;
     gap: 0.5em;
-    text-decoration: none;
     color: var(--color-text);
 }
 
@@ -344,6 +343,8 @@ header {
     font-family: var(--font-family-heading);
     font-size: var(--font-size-base);
 }
+
+a:has(> .logo) { text-decoration: none;}
 
 /* ----- Barra pulsanti "a pillola" sospesa in fondo allo schermo, centrata ----- */
 .header-buttons {
@@ -1226,19 +1227,30 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .date-inputs label {
-    font-size: var(--font-size-sm);
-    font-weight: 600;
+    
     position: absolute;
     top: 0;
     left: 1.2em;
-    padding: 0.2em;
+    z-index: 10;
+    transform: translateY(-50%);
+
+    padding: 0.2em 0.5em;
     line-height: 1;
-    transform: translateY(-50%);               
-    background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 50%); 
+
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface) 50%,
+        var(--color-bg) 50%
+    );
+
 }
 
 .date-inputs input,
 .date-inputs select {
+
     width: 100%;
     font: inherit;
     font-size: var(--font-size-sm);
@@ -1436,15 +1448,21 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .filtri label {
+
     position: absolute;
     top: 0;
     left: 1.2em;
-    padding: 0.2em;
+    padding: 0.3em;
     font-size: var(--font-size-sm);
     font-weight: 600;
     line-height: 1;
     background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 50%);
     transform: translateY(-50%);
+
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    background: var(--color-bg);
+
 }
 
 .filtri select {
