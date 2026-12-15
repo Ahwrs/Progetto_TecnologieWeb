@@ -1439,3 +1439,341 @@ fieldset .card:has(input:focus-visible) {
 #prenota-button:focus-visible {
     border: 3px solid var(--color-accent);
 }
+
+/* ==========================================================================
+   10. PAGINA ATTIVITÀ
+   ========================================================================== */
+#catalogo,
+#itinerario {
+    padding: 2.5em 1em;
+}
+
+#catalogo h2,
+#itinerario h2 {
+    font-size: var(--font-size-md);
+}
+
+#catalogo > p {
+    margin-bottom: 2em;
+    color: var(--color-text-secondary);
+}
+
+/* ----- Icone delle attività ----- */
+.icona-attivita {
+    flex-shrink: 0;
+    width: 1.4em;
+    height: 1.4em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ----- Filtri (stessi campi con etichetta sul bordo di "Date e ospiti") ----- */
+.filtri {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    margin-bottom: 2em;
+}
+
+.filtri .field {
+    position: relative;
+}
+
+.filtri label {
+    position: absolute;
+    top: 0;
+    left: 1.2em;
+    padding: 0.2em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 50%);
+    transform: translateY(-50%);
+}
+
+.filtri select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.8em;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.75em;
+}
+
+.filtri select:focus-visible {
+    outline: 2px solid var(--color-field-border);
+}
+
+.risultati {
+    margin-bottom: 1em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+/* ----- Elenco delle card ----- */
+.attivita-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5em;
+    list-style: none;
+}
+
+.attivita-grid .card {
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.attivita-grid .card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.attivita-grid .card-text {
+    align-items: flex-start;
+    gap: 0.6em;
+    justify-content: flex-start;
+}
+
+.attivita-grid .card-text p,
+.attivita-grid .card-text ul {
+    font-size: var(--font-size-sm);
+}
+
+.tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.25em 0.8em 0.25em 0.6em;
+    font-weight: 600;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.2em;
+    list-style: none;
+    color: var(--color-text-secondary);
+}
+
+.posti {
+    font-weight: 600;
+}
+
+/* ----- Pulsanti ----- */
+.btn-attivita {
+    box-sizing: border-box;
+    padding: 0.6em 1.5em;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.btn-attivita:hover {
+    opacity: 0.85;
+}
+
+.btn-attivita:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* attività già nell'itinerario: pulsante "vuoto" con segno di spunta */
+.btn-attivita[aria-pressed="true"] {
+    color: var(--color-accent);
+    background-color: transparent;
+}
+
+.btn-attivita[aria-pressed="true"]::before {
+    content: "✓ ";
+}
+
+/* ----- Itinerario ----- */
+#itinerario .riquadro {
+    padding: 1.5em;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius);
+}
+
+#itinerario .descrizione {
+    margin-bottom: 1.5em;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+#itinerario h3 {
+    margin-bottom: 0.6em;
+    font-size: var(--font-size-base);
+}
+
+.tappe {
+    margin-bottom: 1.5em;
+    list-style: none;
+}
+
+.tappe li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2em 1em;
+    padding: 0.8em 0;
+    font-size: var(--font-size-sm);
+    border-top: 1px solid var(--color-border);
+}
+
+.fascia {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.tappa-nome {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--color-accent);
+}
+
+.btn-rimuovi {
+    padding: 0.2em 0.6em;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background: none;
+    border: 1px solid var(--color-field-border);
+    border-radius: 0.5em;
+    cursor: pointer;
+}
+
+.btn-rimuovi:hover {
+    background-color: var(--color-border);
+}
+
+#itinerario .btn-attivita {
+    width: 100%;
+}
+
+#itinerario .nota {
+    margin-top: 1em;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+/* ----- Itinerario: bozza e stati ----- */
+#itinerario .stato {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 1em;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.badge-stato {
+    padding: 0.1em 0.7em;
+    font-weight: 600;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+}
+
+#itinerario .soggiorno {
+    margin-bottom: 1em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.tappe li {
+    grid-template-columns: 1fr auto;
+}
+
+.tappe .durata {
+    grid-column: 1 / -1;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.tappe .scelta {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+    margin-top: 0.8em;
+}
+
+#itinerario .field {
+    position: relative;
+}
+
+#itinerario .field label {
+    position: absolute;
+    top: 0;
+    left: 1em;
+    padding: 0.2em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1;
+    background: linear-gradient(to bottom, transparent 50%, var(--color-surface) 50%);
+    transform: translateY(-50%);
+}
+
+#itinerario .field select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6em;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.75em;
+}
+
+.avviso {
+    margin-bottom: 1em;
+    padding: 0.8em 1em;
+    font-size: var(--font-size-sm);
+    border-left: 0.3em solid var(--color-accent);
+    background-color: var(--color-bg);
+    border-radius: 0.3em;
+}
+
+a.btn-attivita {
+    display: block;
+    margin-bottom: 0.6em;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-secondario {
+    color: var(--color-accent);
+    background-color: transparent;
+}
+
+/* il pulsante di ogni card sta in un modulo: va in fondo alla card */
+.attivita-grid .card-text form {
+    margin-top: auto;
+}
+
+#itinerario .campo-soggiorno {
+    margin: 1.4em 0 1.5em;
+}
+
+#itinerario .campo-soggiorno label {
+    background: linear-gradient(to bottom, transparent 50%, var(--color-surface) 50%);
+}

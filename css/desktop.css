@@ -43,6 +43,13 @@ p {
     line-height: 1.6;
 }
 
+.jump-to-content:focus {
+
+    top: 0.5em;
+    left: 0.5em;
+    width: fit-content;
+}
+
 /* ==========================================================================
    2. HEADER (barra fluttuante su tre colonne: logo | menu | pulsanti)
    ========================================================================== */
@@ -425,4 +432,44 @@ header {
 .disclaimers > nav > ul > li {
     display: inline;
     margin: 0 2em;
+}
+
+/* ==========================================================================
+   7. PAGINA ATTIVITÀ
+   ========================================================================== */
+.attivita-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(18em, 1fr);
+    gap: 3em;
+    align-items: start;
+    max-width: 75em;
+    margin: auto;
+    padding: 4em 2em;
+}
+
+#catalogo,
+#itinerario {
+    padding: 0;
+}
+
+.filtri {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.filtri .field {
+    flex: 1;
+}
+
+.attivita-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attivita-grid .card img {
+    width: 100%;
+}
+
+#itinerario {
+    position: sticky;
+    top: 7em;
 }

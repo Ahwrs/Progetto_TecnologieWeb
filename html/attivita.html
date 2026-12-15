@@ -22,15 +22,46 @@
     </head>
 
     <body>
+        <!-- Icone delle attività (sprite): si usano con <svg class="icona-attivita"><use href="#i-bici"></use></svg> -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <symbol id="i-piedi" viewBox="0 0 24 24">
+                <circle cx="13" cy="4.5" r="1.7"/>
+                <path d="M12.5 8l-2.5 4.2 2.7 2.6-1 6.2M12.5 8l3.2 3 2.3.4M10 12.2l-3 1.6M18.5 11.5V21"/>
+            </symbol>
+            <symbol id="i-bici" viewBox="0 0 24 24">
+                <circle cx="5.5" cy="17" r="3.5"/>
+                <circle cx="18.5" cy="17" r="3.5"/>
+                <path d="M5.5 17l4-8h5.5l3.5 8M9.5 9L8 6.5H6M15 9l-3 8H5.5M14 6h3l-2 3"/>
+            </symbol>
+            <symbol id="i-moto" viewBox="0 0 24 24">
+                <circle cx="5" cy="16" r="3"/>
+                <circle cx="19" cy="16" r="3"/>
+                <path d="M5 16h5l3-6h3l3 6M13 10l-1.5-2.5H9M16 10l1.5-3.5H20"/>
+            </symbol>
+            <symbol id="i-neve" viewBox="0 0 24 24">
+                <path d="M12 2.5v19M4 7.2l16 9.6M20 7.2L4 16.8M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
+            </symbol>
+            <symbol id="i-sapori" viewBox="0 0 24 24">
+                <path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17.5 3c-2.2 1.8-3 4.5-3 8h3v10"/>
+            </symbol>
+        </svg>
+
         <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
 
         <header>
-            <div class="logo" aria-label="Home">
-                <a href="home.html">
-                    <span class="logo-icona" aria-hidden="true"></span>
-                    <span lang="it">La Locanda di Montagna</span>
-                </a>
+            <div class="logo">
+                <span class="logo-icona" aria-hidden="true"></span>
+                <span lang="it">La Locanda di Montagna</span>
             </div>
+
+            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
+                <ul>
+                    <li><a href="home.html"><span lang="en">Home</span></a></li>
+                    <li><a href="camere.html">Camere</a></li>
+                    <li><a href="ristorante.html">Ristorante</a></li>
+                    <li class="current-link" aria-label="Pagina corrente">Attività</li>
+                </ul>
+            </nav>
 
             <div class="header-buttons">
                 <label class="header-button" id="theme-button">
@@ -51,15 +82,6 @@
                 </button>
             </div>
 
-            <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
-                <ul>
-                    <li><a href="home.html"><span lang="en">Home</span></a></li>
-                    <li><a href="camere.html">Camere</a></li>
-                    <li><a href="ristorante.html">Ristorante</a></li>
-                    <li class="current-link" aria-label="Pagina corrente">Attività</li>
-                </ul>
-            </nav>
-
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
                     <li><a href="accesso.php">Accedi</a></li>
@@ -75,12 +97,232 @@
         </div>
         <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
             <ol>
-                <li><span lang="en">Home</span></li>
+                <li><a href="home.html"><span lang="en">Home</span></a></li>
                 <li>Attività</li>
             </ol>
         </nav>
 
         <main id="contenuto" tabindex="-1">
+
+            <!-- Sezione Hero -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <p class="eyebrow">LE ATTIVITÀ</p>
+                    <h1>Vivi la montagna<br><span>a modo tuo</span></h1>
+                    <p class="hero-desc">
+                        A piedi, in bici, in moto o con le ciaspole: scegli le esperienze che ti piacciono e costruisci il tuo itinerario giorno per giorno.
+                    </p>
+                    <p class="hero-tagline">Un passo alla volta, fino in cima!</p>
+                </div>
+            </section>
+
+            <div class="attivita-layout">
+
+                <!-- Catalogo -->
+                <section id="catalogo" aria-labelledby="catalogo-title">
+                    <h2 id="catalogo-title">Scegli le tue attività</h2>
+                    <p>Filtra per tipo, difficoltà e stagione, poi aggiungi le esperienze al tuo itinerario.</p>
+
+                    <form class="filtri" action="attivita.php" method="get" aria-label="Filtra le attività">
+                        <div class="field">
+                            <label for="filtro-tipo">Tipo</label>
+                            <select id="filtro-tipo" name="tipo">
+                                <option value="" selected>Tutti</option>
+                                <option value="piedi">A piedi</option>
+                                <option value="bici">In bici</option>
+                                <option value="moto">In moto</option>
+                                <option value="neve">Sulla neve</option>
+                                <option value="sapori">Sapori locali</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="filtro-difficolta">Difficoltà</label>
+                            <select id="filtro-difficolta" name="difficolta">
+                                <option value="" selected>Tutte</option>
+                                <option value="facile">Facile</option>
+                                <option value="media">Media</option>
+                                <option value="difficile">Difficile</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="filtro-stagione">Stagione</label>
+                            <select id="filtro-stagione" name="stagione">
+                                <option value="" selected>Tutto l'anno</option>
+                                <option value="primavera">Primavera</option>
+                                <option value="estate">Estate</option>
+                                <option value="autunno">Autunno</option>
+                                <option value="inverno">Inverno</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-attivita">Applica filtri</button>
+                    </form>
+
+                    <p class="risultati" aria-live="polite">6 attività trovate</p>
+
+                    <ul class="attivita-grid">
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> A piedi</p>
+                                    <h3>Sentiero dei Larici</h3>
+                                    <p>Un anello tra i boschi con vista sulle cime, ideale per chi inizia.</p>
+                                    <ul class="meta">
+                                        <li>3 ore</li>
+                                        <li>Facile</li>
+                                        <li>350 m di dislivello</li>
+                                        <li>Estate · Autunno</li>
+                                    </ul>
+                                    <p class="posti">12 posti disponibili</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="1">
+                                        <button type="submit" name="azione" value="rimuovi" class="btn-attivita" aria-pressed="true">Nell'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-bici"></use></svg> In bici</p>
+                                    <h3>Anello in MTB in Val Prutello</h3>
+                                    <p>Sterrati e single track con rifornimento in malga a metà percorso.</p>
+                                    <ul class="meta">
+                                        <li>4 ore</li>
+                                        <li>Media</li>
+                                        <li>700 m di dislivello</li>
+                                        <li>Primavera · Estate</li>
+                                    </ul>
+                                    <p class="posti">8 posti disponibili</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="2">
+                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-moto"></use></svg> In moto</p>
+                                    <h3>Tour dei passi alpini</h3>
+                                    <p>Tornanti panoramici e soste fotografiche lungo i passi più belli.</p>
+                                    <ul class="meta">
+                                        <li>5 ore</li>
+                                        <li>Media</li>
+                                        <li>90 km</li>
+                                        <li>Estate</li>
+                                    </ul>
+                                    <p class="posti">6 posti disponibili</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="3">
+                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-neve"></use></svg> Sulla neve</p>
+                                    <h3>Ciaspolata all'alba</h3>
+                                    <p>Si parte prima del sole per vedere le cime accendersi, con tè caldo finale.</p>
+                                    <ul class="meta">
+                                        <li>2 ore 30</li>
+                                        <li>Facile</li>
+                                        <li>150 m di dislivello</li>
+                                        <li>Inverno</li>
+                                    </ul>
+                                    <p class="posti">10 posti disponibili</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="4">
+                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-sapori"></use></svg> Sapori locali</p>
+                                    <h3>Degustazione in malga</h3>
+                                    <p>Formaggi, salumi e vini del territorio, raccontati da chi li produce.</p>
+                                    <ul class="meta">
+                                        <li>2 ore</li>
+                                        <li>Facile</li>
+                                        <li>Tutto l'anno</li>
+                                    </ul>
+                                    <p class="posti">Ultimi 3 posti</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="5">
+                                        <button type="submit" name="azione" value="rimuovi" class="btn-attivita" aria-pressed="true">Nell'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                        <li>
+                            <article class="card">
+                                <img alt="" src="../resources/img/Camere.png">
+                                <div class="card-text">
+                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> A piedi</p>
+                                    <h3>Trekking al lago alpino</h3>
+                                    <p>Una giornata intera fino al lago, per escursionisti allenati.</p>
+                                    <ul class="meta">
+                                        <li>6 ore</li>
+                                        <li>Difficile</li>
+                                        <li>950 m di dislivello</li>
+                                        <li>Estate</li>
+                                    </ul>
+                                    <p class="posti">9 posti disponibili</p>
+                                    <form method="post" action="itinerario-azione.php">
+                                        <!-- PHP: campo nascosto con il token CSRF -->
+                                        <input type="hidden" name="attivita" value="6">
+                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
+                                    </form>
+                                </div>
+                            </article>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Itinerario: PHP sceglie quale dei 4 stati mostrare (vedi stati-itinerario/) -->
+                <section id="itinerario" aria-labelledby="itinerario-title">
+                    <form class="riquadro" method="post" action="itinerario-azione.php">
+                        <!-- PHP: campo nascosto con il token CSRF -->
+                        <h2 id="itinerario-title">Il tuo itinerario</h2>
+                        <p class="stato"><span class="badge-stato">Bozza</span> <!-- PHP: numero --> 2 attività salvate</p>
+                        <ol class="tappe">
+                            <!-- PHP: un <li> per ogni voce della bozza -->
+                            <li>
+                                <span class="tappa-nome"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> Sentiero dei Larici</span>
+                                <button type="submit" name="rimuovi" value="1" class="btn-rimuovi" aria-label="Rimuovi Sentiero dei Larici">Rimuovi</button>
+                                <span class="durata">3 ore</span>
+                            </li>
+                            <li>
+                                <span class="tappa-nome"><svg class="icona-attivita" aria-hidden="true"><use href="#i-sapori"></use></svg> Degustazione in malga</span>
+                                <button type="submit" name="rimuovi" value="5" class="btn-rimuovi" aria-label="Rimuovi Degustazione in malga">Rimuovi</button>
+                                <span class="durata">2 ore</span>
+                            </li>
+                        </ol>
+                        <div class="avviso" role="note">
+                            <p><strong>Non hai ancora effettuato l'accesso.</strong> Accedi per conservare l'itinerario e ritrovarlo da qualsiasi dispositivo.</p>
+                        </div>
+                        <a class="btn-attivita" href="accesso.php">Accedi</a>
+                        <a class="btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
+                        <p class="nota">I posti non sono riservati: la disponibilità viene verificata quando confermi.</p>
+                    </form>
+                </section>
+
+            </div>
         </main>
 
         <footer>
