@@ -326,6 +326,12 @@ header {
     margin: auto;
     flex-direction: column;
 }
+
+#summary fieldset .field{
+
+    max-width: 80%;
+    margin: auto;
+}
 /* ==========================================================================
    5. PAGINA RISTORANTE
    ========================================================================== */
