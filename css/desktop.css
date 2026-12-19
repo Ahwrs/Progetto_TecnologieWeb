@@ -336,17 +336,87 @@ header {
    5. PAGINA RISTORANTE
    ========================================================================== */
 
+.ristorante {
+    display: grid;
+    grid-template-columns: minmax(2em, 1fr) minmax(0, 55em) 2em 18em minmax(2em, 1fr);
+}
+
+.ristorante > .hero-section {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+.ristorante > #prenotazione {
+    grid-column: 1 / -1;
+    grid-row: 3;
+}
+
+/* la sezione menù occupa le colonne di menu, spazio e news e ne eredita le tracce,
+   così le news si allineano in verticale con le categorie*/
 #menu-ristorante {
-    max-width: 75em;
-    margin: auto;
-    padding: 4em;
+    display: grid;
+    grid-column: 2 / 5;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 55em) 2em 18em;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto auto auto;
+    margin: 4em 0;
+}
+
+#menu-intro,
+.menu-nav,
+.menu-slider,
+.menu-note {
+    grid-column: 1;
+}
+
+.menu-slider,
+.menu-note {
+    align-self: start;
+}
+
+/* frecce ai lati della categoria */
+.menu-slider {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "prev card next";
+    align-items: center;
+    column-gap: 1.5em;
+}
+
+/* su desktop le frecce sono ai lati della card */
+.menu-prev,
+.menu-next {
+    position: static;
+}
+
+.menu-prev {
+    grid-area: prev;
+}
+
+.menu-next {
+    grid-area: next;
 }
 
 .menu-note {
     padding: 1em 2em;
 }
 
+#news-section {
+    box-sizing: border-box;
+    grid-column: 3;
+    grid-row: 3 / span 2;
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 1.5em 2em;
+}
+
 #prenotazione {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 4em 2em;
     scroll-margin-top: 8em;
 }
 
@@ -356,6 +426,21 @@ header {
 
 #prenotazione fieldset {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#prenotazione .campo-nome {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#prenotazione .campo-cognome {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#prenotazione .campo-telefono {
+    grid-column: 1;
+    grid-row: 2;
 }
 
 #prenotazione input,

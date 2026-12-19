@@ -105,3 +105,90 @@ document.addEventListener('DOMContentLoaded', () => {
     setupThemeToggle();
     setupMenus();
 });
+
+/*
+    MENU DEL RISTORANTE
+*/
+
+function setupMenuRistorante() {
+    const slider = document.querySelector('.menu-slider');
+    if (!slider) return;
+
+    const contenitore = slider.querySelector('.menu-categorie');
+    const categorie = Array.from(contenitore.querySelectorAll('.categoria'));
+    const pulsanti = Array.from(document.querySelectorAll('.menu-nav a'));
+    const precedente = slider.querySelector('.menu-prev');
+    const successiva = slider.querySelector('.menu-next');
+    const stato = document.getElementById('menu-stato');
+
+    if (categorie.length === 0) return;
+
+    let corrente = 0;
+
+    function mostra(indice, annuncia) {
+        corrente = (indice + categorie.length) % categorie.length; // dopo l'ultima si riparte dalla prima
+
+        categorie.forEach((categoria, i) => {
+            categoria.classList.toggle('attiva', i === corrente);
+        });
+
+        pulsanti.forEach((pulsante) => {
+            const attivo = pulsante.getAttribute('href') === '#' + categorie[corrente].id;
+            if (attivo) {
+                pulsante.setAttribute('aria-current', 'true');
+            } else {
+                pulsante.removeAttribute('aria-current');
+            }
+        });
+
+        // annuncio per gli screen reader (non alla prima visualizzazione)
+        if (annuncia && stato) {
+            const titolo = categorie[corrente].querySelector('h3').textContent;
+            stato.textContent = titolo + ', categoria ' + (corrente + 1) + ' di ' + categorie.length;
+        }
+    }
+
+    // da qui in poi il menu mostra una categoria alla volta
+    slider.classList.add('attivo');
+    precedente.hidden = false;
+    successiva.hidden = false;
+    // senza scorrimento interno il contenitore non deve più ricevere il focus
+    contenitore.removeAttribute('tabindex');
+    contenitore.removeAttribute('role');
+    contenitore.removeAttribute('aria-label');
+
+    precedente.addEventListener('click', () => mostra(corrente - 1, true));
+    successiva.addEventListener('click', () => mostra(corrente + 1, true));
+
+    // trascinando a sinistra si va alla categoria successiva, a destra alla precedente
+    let inizioX = 0;
+    let inizioY = 0;
+
+    contenitore.addEventListener('touchstart', (event) => {
+        inizioX = event.changedTouches[0].clientX;
+        inizioY = event.changedTouches[0].clientY;
+    }, { passive: true });
+
+    contenitore.addEventListener('touchend', (event) => {
+        const dx = event.changedTouches[0].clientX - inizioX;
+        const dy = event.changedTouches[0].clientY - inizioY;
+        // solo gesti chiaramente orizzontali, per non interferire con lo scorrimento della pagina
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        mostra(dx < 0 ? corrente + 1 : corrente - 1, true);
+    }, { passive: true });
+
+    pulsanti.forEach((pulsante) => {
+        pulsante.addEventListener('click', (event) => {
+            const indice = categorie.findIndex((c) => '#' + c.id === pulsante.getAttribute('href'));
+            if (indice === -1) return;
+            event.preventDefault();
+            mostra(indice, true);
+        });
+    });
+
+    // se l'indirizzo contiene già una categoria (es. ristorante.html#dolci) parte da quella
+    const iniziale = categorie.findIndex((c) => '#' + c.id === window.location.hash);
+    mostra(iniziale === -1 ? 0 : iniziale, false);
+}
+
+document.addEventListener('DOMContentLoaded', setupMenuRistorante);
