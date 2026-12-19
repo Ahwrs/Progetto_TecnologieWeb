@@ -313,10 +313,10 @@ header {
 
 #room-list .card-text {
     flex: 1;
-    align-items: flex-start;  
+    align-items: center;  
     padding: 1em 1.5em;
     margin: 0;
-    text-align: start;
+    text-align: center;
 }
 
 .fieldsets + legend {margin: 1em auto 0em;}
@@ -325,6 +325,12 @@ header {
     width: 60%;
     margin: auto;
     flex-direction: column;
+}
+
+#summary fieldset .field{
+
+    max-width: 80%;
+    margin: auto;
 }
 
 /* ==========================================================================
@@ -452,45 +458,6 @@ header {
 
 #prenotazione button[type="submit"] {
     align-self: flex-start;
-}
-
-/* ==========================================================================
-   6. FOOTER
-   ========================================================================== */
-
-/* i tre blocchi su tre colonne */
-.nav-footer {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    justify-items: center;
-    gap: 0;
-    margin: 3em;
-    padding: 0 2em;
-    text-align: start;
-}
-
-#newsletter {
-    padding: 0;
-}
-
-/* copyright a sinistra, link a destra */
-.disclaimers {
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 0;
-    padding: 2em;
-    font-size: inherit;
-    text-align: start;
-}
-
-.disclaimers > nav > ul {
-    display: block;
-}
-
-.disclaimers > nav > ul > li {
-    display: inline;
-    margin: 0 2em;
 }
 
 /* ==========================================================================
