@@ -1187,6 +1187,8 @@ fieldset .card:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
 }
 
+
+
 .card .sun-icon {
     display: block;
     width: 100%;
