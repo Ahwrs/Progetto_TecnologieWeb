@@ -12,6 +12,8 @@
    4. Sezioni a due colonne e card
    5. Pagina ristorante
    6. Footer
+   7. Pagina attività
+   8. Pagine accesso e registrazione
    ========================================================================== */
 
 /* ==========================================================================
@@ -56,14 +58,16 @@ p {
 
 header {
     position: fixed;
-    top: auto;
+    top: 1em;
+    left: 1em;
+    right: 1em;
     z-index: 1000;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
-    justify-self: center;
     gap: 2em;
+    width: fit-content;
     max-width: 75em;
-    margin: 1em;
+    margin: 0 auto; /* centra tra left e right: Safari ignora justify-self sugli elementi fixed */
     padding: 1em 2em;
     background-color: color-mix(in srgb, var(--color-header-bg) 80%, transparent);
     border-bottom: none;
@@ -451,4 +455,37 @@ header {
 #itinerario {
     position: sticky;
     top: 8em;
+}
+
+/* ==========================================================================
+   8. PAGINE ACCESSO E REGISTRAZIONE
+   ========================================================================== */
+
+/* l'header è fixed, quindi fuori dal flusso: il main parte dal bordo
+   superiore della pagina e serve più spazio */
+.pagina-form {
+    padding-top: 12em;
+}
+
+.main-desktop > * {
+    max-width: 45rem;
+}
+
+.form-desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    place-items: start center;
+}
+
+.form-desktop fieldset {
+    width: 16rem;
+}
+
+.form-desktop fieldset + fieldset {
+    margin-top: 0;
+}
+
+.form-desktop .form-errore,
+.form-desktop button {
+    grid-column: 1 / -1;
 }
