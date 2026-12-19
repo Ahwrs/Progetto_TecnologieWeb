@@ -139,7 +139,7 @@
 
             <!-- Sezione Prenotazione -->
             <section id="sezione-prenota" aria-labelledby="booking-title">
-                <h2 id="booking-title">Scegli date e camera</h2>
+                <h2>Scegli date e camera</h2>
                 <p>Tre passaggi: le date, la camera, il riepilogo.</p>
 
                 <div class="fieldsets">
@@ -174,53 +174,62 @@
                         <legend>Camera</legend>
                         <div id="room-list" aria-live="polite">
                             <article class="room-card">
-                                <input type="radio" name="camera" id="camera-doppia-comfort" value="doppia-comfort">
-                                <label class="card" for="camera-doppia-comfort">
+                                <input type="radio" name="camera" id="camera-doppia-comfort" value="doppia-comfort" aria-describedby="desc-doppia-comfort">
+                                <div class="card">
                                     <img src="../resources/img/Camere.png" alt="">
                                     <div class="card-text">
-                                        <h3>Doppia Comfort</h3>
-                                        <p>Vista sulla valle · sud</p>
-                                        <p>2 ospiti · 20 m² · Bagno privato · Balcone</p>
-                                        <p>€ [prezzo] a notte</p>
+                                        <h3><label for="camera-doppia-comfort">Doppia Comfort</label></h3>
+                                        <div id="desc-doppia-comfort">
+                                            <p>Vista sulla valle · sud</p>
+                                            <p>2 ospiti · 20 m² · Bagno privato · Balcone</p>
+                                            <p>€ [prezzo] a notte</p>
+                                        </div>
                                     </div>
-                                </label>
+                                </div>
                             </article>
                             <article class="room-card">
-                                <input type="radio" name="camera" id="camera-doppia-vista-cime" value="doppia-vista-cime">
-                                <label class="card" for="camera-doppia-vista-cime">
+                                <input type="radio" name="camera" id="camera-doppia-vista-cime" value="doppia-vista-cime" aria-describedby="desc-doppia-vista-cime">
+                                <div class="card">
                                     <img src="../resources/img/Camere.png" alt="">
                                     <div class="card-text">
-                                        <h3>Doppia Vista Cime</h3>
-                                        <p>Cime innevate · est</p>
-                                        <p>2 ospiti · 24 m² · Balcone · Camino</p>
-                                        <p>€ [prezzo] a notte</p>
+                                        <h3><label for="camera-doppia-vista-cime">Doppia Vista Cime</label></h3>
+                                        <div id="desc-doppia-vista-cime">
+                                            <p>Cime innevate · est</p>
+                                            <p>2 ospiti · 24 m² · Balcone · Camino</p>
+                                            <p>€ [prezzo] a notte</p>
+                                        </div>
                                     </div>
-                                </label>
+                                </div>
                             </article>
                             <article class="room-card">
-                                <input type="radio" name="camera" id="camera-famiglia" value="camera-famiglia">
-                                <label class="card" for="camera-famiglia">
-                                    <img src="../resources/img/Camere.png">
+                                <input type="radio" name="camera" id="camera-famiglia" value="camera-famiglia" aria-describedby="desc-camera-famiglia">
+                                <div class="card">
+                                    <img src="../resources/img/Camere.png" alt="">
                                     <div class="card-text">
-                                        <h3>Camera Famiglia</h3>
-                                        <p>Vista sul bosco · sud</p>
-                                        <p>Fino a 4 ospiti · 32 m² · Due ambienti</p>
-                                        <p>€ [prezzo] a notte</p>
+                                        <h3><label for="camera-famiglia">Camera Famiglia</label></h3>
+                                        <div id="desc-camera-famiglia">
+                                            <p>Vista sul bosco · sud</p>
+                                            <p>Fino a 4 ospiti · 32 m² · Due ambienti</p>
+                                            <p>€ [prezzo] a notte</p>
+                                        </div>
                                     </div>
-                                </label>
+                                </div>
                             </article>
                             <article class="room-card">
-                                <input type="radio" name="camera" id="camera-suite" value="suite">
-                                <label class="card" for="camera-suite">
-                                    <img src="../resources/img/Camere.png">
+                                <input type="radio" name="camera" id="camera-suite" value="suite" aria-describedby="desc-suite">
+                                <div class="card">
+                                    <img src="../resources/img/Camere.png" alt="">
                                     <div class="card-text">
-                                        <h3>Suite della Locanda</h3>
-                                        <p>Tramonto sulle cime · ovest</p>
-                                        <p>2-3 ospiti · 40 m² · Camino · Vasca</p>
-                                        <p>€ [prezzo] a notte</p>
+                                        <h3><label for="camera-suite">Suite della Locanda</label></h3>
+                                        <div id="desc-suite">
+                                            <p>Tramonto sulle cime · ovest</p>
+                                            <p>2-3 ospiti · 40 m² · Camino · Vasca</p>
+                                            <p>€ [prezzo] a notte</p>
+                                        </div>
                                     </div>
-                                </label>
+                                </div>
                             </article>
+
                         </div>
                         <div id="room-availability-message" aria-live="polite" class="sr-only"></div>
                     </fieldset>
@@ -244,6 +253,17 @@
                         <dt>Totale</dt>
                         <dd id="summary-totale">€ [totale]</dd>
                     </dl>
+                    <fieldset>
+                        <h3>Titolare della prenotazione</h3>
+                        <div class="field">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="field">
+                            <label for="cognome">Cognome</label>
+                            <input type="text" id="cognome" name="cognome" required>
+                        </div>
+                    </fieldset>
                     <button type="submit" id="prenota-button">Prenota la camera</button>
                     <p>Accedi per completare. Cancellazione gratuita secondo le condizioni.</p>
                 </div>
@@ -291,7 +311,7 @@
             <div id="newsletter">
                 <h4>Resta aggiornato</h4>
                 <p>Iscriviti alla nostra newsletter.</p>
-                <form action="" class="newsletter-form">
+                <form action="newsletter.php" class="newsletter-form">
                     <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
                     <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
                     <button type="submit" aria-label="Iscriviti">
