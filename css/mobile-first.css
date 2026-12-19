@@ -253,7 +253,6 @@ a:visited:not(.btn-attivita) {
 
 /* ----- Riquadri con superficie, bordo accento e angoli arrotondati ----- */
 .card,
-#menu-intro,
 .categoria,
 .menu-note {
     background-color: var(--color-surface);
@@ -763,8 +762,7 @@ a:has(> .logo) { text-decoration: none;}
    7. PAGINA RISTORANTE
    ========================================================================== */
 
-/* pulsante "Prenota un tavolo" nell'hero e pulsante di invio del modulo */
-.hero-section .hero-booking-link,
+/* pulsante di invio del modulo */
 #prenotazione button[type="submit"] {
     display: inline-block;
     padding: 0.5em 2em;
@@ -774,20 +772,28 @@ a:has(> .logo) { text-decoration: none;}
     border-radius: var(--radius);
 }
 
-.hero-section .hero-booking-link {
-    width: fit-content;
-    margin-top: 1em;
-    text-decoration: none;
+/* ----- News ----- */
+.news-lista {
+    overflow-y: auto;
 }
 
-/* ----- News ----- */
+.news-lista::-webkit-scrollbar {display: none;}
+
+.news-lista {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
 #news-section {
-    margin: 2em 1em 2.5em;
+    margin: 2em 0 0;
     background-color: var(--color-surface);
     border: 1px solid var(--color-accent);
     border-left-width: 0.4em;
     border-radius: var(--radius);
     padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    max-height: 30em;
 }
 
 #news-section > p {
@@ -813,19 +819,60 @@ a:has(> .logo) { text-decoration: none;}
 
 /* ----- Menu ----- */
 #menu-ristorante {
-    background-image: url("../resources/img/MenuRistorante.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius);
     margin: 2.5em 1em;
-    padding: 1em;
+    padding: 0;
 }
 
+/* titolo e paragrafo del menu: testo libero, senza riquadro */
 #menu-intro {
+    margin-bottom: 1em;
+}
+
+#menu-intro p {
+    color: var(--color-text-secondary);
+}
+
+/* pulsanti di navigazione tra le categorie del menu: piccoli, a "pillola" */
+.menu-nav {
     margin-bottom: 2em;
-    padding: 1em;
+}
+
+.menu-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    list-style-type: none;
+}
+
+.menu-nav a,
+.menu-nav a:visited {
+    display: inline-block;
+    padding: 0.3em 0.9em;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-nav a:hover,
+.menu-nav a:visited:hover,
+.menu-nav a:focus-visible {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+}
+
+.menu-nav a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* categoria attualmente mostrata */
+.menu-nav a[aria-current="true"],
+.menu-nav a[aria-current="true"]:visited {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
 }
 
 .menu-categorie {
@@ -836,6 +883,98 @@ a:has(> .logo) { text-decoration: none;}
 
 .categoria {
     padding: 1.5em;
+}
+
+/* ----- Menu a una categoria alla volta (si cambia con js/ristorante.js) ----- */
+.menu-slider {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "card";
+}
+
+.menu-slider .menu-categorie {
+    grid-area: card;
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+/* le categorie stanno tutte nella stessa cella: il contenitore ha l'altezza della più alta,
+   così passando da una all'altra la pagina non "salta" */
+.menu-slider .categoria {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.menu-slider .categoria.attiva {
+    visibility: visible;
+    opacity: 1;
+}
+
+.menu-slider .categoria ul {
+    column-width: 18em;
+    column-gap: 3em;
+}
+
+.menu-slider .categoria li {
+    break-inside: avoid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu-slider .categoria {
+        transition: opacity 0.25s ease, visibility 0.25s;
+    }
+}
+
+.menu-freccia {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5em;
+    height: 2.5em;
+    padding: 0;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-freccia svg {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.menu-freccia:hover,
+.menu-freccia:focus-visible {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+}
+
+.menu-freccia:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* su mobile le frecce stanno nell'angolo in alto a destra della card, sulla riga del titolo:
+   si raggiungono subito, senza scorrere fino in fondo alla categoria */
+.menu-prev,
+.menu-next {
+    position: absolute;
+    top: 0.9em;
+    z-index: 1;
+}
+
+.menu-next {
+    right: 1.5em;
+}
+
+.menu-prev {
+    right: 4.5em;
 }
 
 .categoria h3 {
@@ -954,8 +1093,7 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 /*I pulsanti rimangono con l'outline*/
-#prenotazione button:focus-visible,
-.hero-section .hero-booking-link:focus-visible {
+#prenotazione button:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
 }
