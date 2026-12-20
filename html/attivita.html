@@ -22,14 +22,13 @@
     </head>
 
     <body>
-
         <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
 
         <header>
             <a href="../index.html">
                 <div class="logo">
                     <span class="logo-icona" aria-hidden="true"></span>
-                    <span lang="it">La Locanda di Montagna</span>   
+                    <span lang="it">La Locanda di Montagna</span>
                 </div>
             </a>
 
@@ -82,7 +81,6 @@
         </nav>
 
         <main>
-
             <!-- Sezione Hero -->
             <section class="hero-section">
                 <div class="hero-content">
@@ -96,7 +94,6 @@
             </section>
 
             <div class="attivita-layout" id="contenuto" tabindex="-1">
-
                 <!-- Catalogo -->
                 <section id="catalogo" aria-labelledby="catalogo-title">
                     <h2 id="catalogo-title">Scegli le tue attività</h2>
@@ -300,7 +297,6 @@
                         <p class="nota">I posti non sono riservati: la disponibilità viene verificata quando confermi.</p>
                     </form>
                 </section>
-
             </div>
         </main>
 
@@ -313,16 +309,16 @@
 
             <div class="nav-footer">
                 <nav aria-label="Menù di navigazione del footer">
-                    <h4>Navigazione</h4>
+                    <h2>Navigazione</h2>
                     <ul>
-                        <li><a href="../index.html"><span lang="en">Home</span></a></li>
-                        <li><a href="camere.html">Camere</a></li>
-                        <li><a href="ristorante.html">Ristorante</a></li>
-                        <li class="current-footer">Attività</li>
+                        <li class="current-footer" aria-label="Pagina corrente"><span lang="en">Home</span></li>
+                        <li><a href="html/camere.html">Camere</a></li>
+                        <li><a href="html/ristorante.html">Ristorante</a></li>
+                        <li><a href="html/attivita.html">Attività</a></li>
                     </ul>
                 </nav>
                 <nav aria-label="Menù dell'area personale">
-                    <h4>Area personale</h4>
+                    <h2>Area personale</h2>
                     <ul>
                         <li><a href="accesso.html">Accedi</a></li>
                         <li><a href="registrazione.html">Registrati</a></li>
@@ -332,7 +328,7 @@
                 </nav>
 
                 <section id="contatti" aria-label="Menù dei contatti">
-                    <h4>Contatti</h4>
+                    <h2>Contatti</h2>
                     <address>
                         <p>Via della Montagna, 12</p>
                         <p>Pratello (TN)</p>
@@ -343,10 +339,10 @@
             </div>
 
             <div id="newsletter">
-                <h4>Resta aggiornato</h4>
+                <h2>Resta aggiornato</h2>
                 <p>Iscriviti alla nostra newsletter.</p>
-                <form action="newsletter.php" class="newsletter-form">
-                    <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
+                <form class="newsletter-form" action="newsletter.php" method="POST">
+                    <label for="email" class="sr-only" aria-label="email"><span lang="en">Email</span>:</label>
                     <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
                     <button type="submit" aria-label="Iscriviti">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -361,9 +357,9 @@
                 <p>© 2026 La Locanda di Montagna - Tutti i diritti riservati</p>
                 <nav>
                     <ul>
-                        <li><a href="privacy.html"><span lang="en">Privacy</span></a></li>
-                        <li><a href="cookies.html"><span lang="en">Cookies</span></a></li>
-                        <li><a href="accessibilita.html">Accessibilità</a></li>
+                        <li><a href="html/privacy.html"><span lang="en">Privacy</span></a></li>
+                        <li><a href="html/cookies.html"><span lang="en">Cookies</span></a></li>
+                        <li><a href="html/accessibilita.html">Accessibilità</a></li>
                     </ul>
                 </nav>
             </div>

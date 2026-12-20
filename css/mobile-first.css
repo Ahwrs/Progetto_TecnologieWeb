@@ -9,10 +9,17 @@
    5. Hero
    6. Home: scopri, pianifica
    7. Pagina ristorante: news, menu, prenotazione tavolo
-   8. Footer, newsletter, disclaimersurl(mobile-first.css)
+   8. Footer, newsletter, disclaimers
    9. Pagina camere
+   10. Pagina attività
 
    Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
+
+   Ordine delle proprietà in ogni regola:
+   posizionamento, layout (display, flex/grid), box model, tipografia e colore
+   del testo, aspetto (sfondo, bordo, ombra), interazione e animazione.
+   (Dove una forma abbreviata e le sue proprietà estese convivono, prima viene
+   la forma abbreviata; i fallback restano nell'ordine in cui devono comparire.)
    ========================================================================== */
 
 /* ==========================================================================
@@ -20,9 +27,9 @@
    ========================================================================== */
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 :root {
@@ -31,6 +38,9 @@
     --bottom-bar-gap: 1rem; /* distanza della barra dal fondo dello schermo */
     --font-family-body: 'Lexend', system-ui, sans-serif;
     --font-family-heading: 'Lora', Georgia, serif;
+
+    /* colore dell'hero: lo sfondo è sempre scuro, quindi è uguale nei due temi */
+    --color-hero-accent: #F2B25C;
 }
 
 [data-theme='light'] {
@@ -38,18 +48,14 @@
     --color-bg: #F1DFBC;
     --color-surface: #FFF;
     --color-header-bg: #F8EFDE;
-    --color-section-alt-bg: #F1E6D0;
-    --color-footer-bg: #3A2E1B;
-    --color-hero-bg: #2A2016;
     --color-text: #2A2016;
     --color-text-secondary: #5B4E3C;
-    --color-eyebrow: #6B3FA0;
+    --color-highlight: #6B3FA0;
     --color-border: #E3D6BF;
     --color-field-border: #857454;
     --color-accent: #8A3F14;
     --color-on-accent: #FFF;
     --color-toggle-knob: #000;
-    --color-pine: #2F5D46;
 }
 
 [data-theme='dark'] {
@@ -57,18 +63,14 @@
     --color-bg: #2E2415;
     --color-surface: #4A3C28;
     --color-header-bg: #3C301F;
-    --color-section-alt-bg: #362B1B;
-    --color-footer-bg: #241C10;
-    --color-hero-bg: #1E170D;
     --color-text: #F6EEDD;
     --color-text-secondary: #D2C5AA;
-    --color-eyebrow: #E6C98A;
+    --color-highlight: #E6C98A;
     --color-border: #5A4A30;
     --color-field-border: #A39070;
     --color-accent: #F2B25C;
     --color-on-accent: #2A2016;
     --color-toggle-knob: #FFF;
-    --color-pine: #9CCFB0;
 }
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
@@ -134,7 +136,7 @@ img {
 }
 
 a:visited:not(.btn-attivita) {
-    color: var(--color-eyebrow);
+    color: var(--color-highlight);
 }
 
 /* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */
@@ -170,18 +172,15 @@ a:visited:not(.btn-attivita) {
    ========================================================================== */
 
 /* ----- Sezioni di contenuto: spaziatura comune ----- */
-#sezScopri,
+#sezione-scopri,
 #sezione-prenota,
 #sezione-luci,
-#sezPianifica,
-#news-section,
-#menu-ristorante,
-#prenotazione,
-#prenota {
+#sezione-pianifica,
+#prenotazione {
     padding: 2.5em 1em;
 }
 
-#sezScopri,
+#sezione-scopri,
 #sezione-prenota,
 #sezione-luci,
 #menu-ristorante {
@@ -189,7 +188,7 @@ a:visited:not(.btn-attivita) {
 }
 
 /* ----- Sezioni a tutta larghezza con testo e immagine (pianifica, prenotazione tavolo) ----- */
-#sezPianifica,
+#sezione-pianifica,
 #sezione-prenota,
 #prenotazione {
     display: flex;
@@ -200,51 +199,52 @@ a:visited:not(.btn-attivita) {
     border-bottom: 2px solid var(--color-accent);
 }
 
-#sezPianifica img,
+#sezione-pianifica img,
 #prenotazione img {
     width: 100%;
     height: auto;
-    border-radius: var(--radius);
     object-fit: cover;
+    border-radius: var(--radius);
 }
 
 /* ----- Titoli ----- */
-#sezScopri h2,
+#sezione-scopri h2,
 #sezione-prenota h2,
 #sezione-luci h2,
 #news-section h2,
 #menu-intro h2,
 #prenotazione h2,
-#prenota h2,
 .card-text h3,
 .categoria h3,
-.room-card .card-text h3,
+.room-card .card-text span,
 #summary h3 {
     font-size: var(--font-size-md);
 }
 
+.room-card .card-text span {
+    font-family: var(--font-family-heading);
+}
+
 /* etichetta in maiuscolo sopra il titolo (eyebrow di sezione) */
-#sezPianifica h4,
+#sezione-pianifica h2,
 #prenotazione .pre-title {
     font-family: var(--font-family-body);
     font-size: 0.7em;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--color-eyebrow);
+    color: var(--color-highlight);
 }
 
 /* ----- Testi secondari ----- */
-#sezScopri p,
+#sezione-scopri p,
 #sezione-luci p,
-#sezPianifica .description,
-#news-section > p,
-#prenota > p {
+#sezione-pianifica .description {
     margin-bottom: 2em;
     color: var(--color-text-secondary);
 }
 
-#sezPianifica ol li p,
+#sezione-pianifica ol li p,
 .categoria .descrizione,
 #prenotazione .hint {
     font-size: var(--font-size-sm);
@@ -299,7 +299,6 @@ a:visited:not(.btn-attivita) {
 }
 
 /* ----- Pulsanti: stato hover comune ----- */
-.hero-section .hero-booking-link:hover,
 #prenotazione button[type="submit"]:hover,
 #aggiorna-disponibilita:hover,
 #prenota-button:hover {
@@ -326,32 +325,30 @@ header {
     padding: 0.5em 1em;
 }
 
-/* nelle altre pagine il logo è un link alla home */
-a .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    color: var(--color-text);
-}
-
 .logo span {
     width: 6em;
     font-family: var(--font-family-heading);
     font-size: var(--font-size-base);
 }
 
-a:has(> .logo) { text-decoration: none;}
+/* nelle altre pagine il logo è un link alla home */
+a .logo {
+    color: var(--color-text);
+}
+
+a:has(> .logo) {
+    text-decoration: none;
+}
 
 /* ----- Barra pulsanti "a pillola" sospesa in fondo allo schermo, centrata ----- */
 .header-buttons {
-
     position: fixed;
     bottom: calc(var(--bottom-bar-gap) + env(safe-area-inset-bottom, 0));
     left: 50%;
     z-index: 10;
 
     /* 3 colonne uguali: ogni pulsante è centrato nella sua,
-    indipendentemente dalla sua larghezza (pillola o tondo) */
+       indipendentemente dalla sua larghezza (pillola o tondo) */
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     align-items: center;
@@ -377,7 +374,7 @@ a:has(> .logo) { text-decoration: none;}
     display: inline-block;
 
     /* le misure del cerchio contano su un interno di 4em x 2.25em:
-    con border-box il bordo lo ridurrebbe e il cerchio si sposterebbe */
+       con border-box il bordo lo ridurrebbe e il cerchio si sposterebbe */
     box-sizing: content-box;
     width: 4em;
     height: 2.25em;
@@ -548,7 +545,7 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 #nav-menu li > a:visited {
-    color: var(--color-eyebrow);
+    color: var(--color-highlight);
 }
 
 #nav-menu li > a:hover,
@@ -643,7 +640,7 @@ a:has(> .logo) { text-decoration: none;}
     letter-spacing: 0.15em;
     text-transform: uppercase;
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
-    color: #F2B25C;
+    color: var(--color-hero-accent);
 }
 
 .eyebrow::before {
@@ -651,7 +648,7 @@ a:has(> .logo) { text-decoration: none;}
     display: block;
     width: 3em;
     height: 1px;
-    background-color: #F2B25C;
+    background-color: var(--color-hero-accent);
 }
 
 .hero-content h1 {
@@ -665,7 +662,7 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 .hero-content h1 span {
-    color: #F2B25C;
+    color: var(--color-hero-accent);
 }
 
 .hero-desc {
@@ -682,13 +679,7 @@ a:has(> .logo) { text-decoration: none;}
     font-size: var(--font-size-base);
     font-style: italic;
     text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
-    color: #F2B25C;
-}
-
-.hero-tagline svg {
-    width: 1.8em;
-    height: 1.8em;
-    stroke: #F2B25C;
+    color: var(--color-hero-accent);
 }
 
 /* ==========================================================================
@@ -697,33 +688,33 @@ a:has(> .logo) { text-decoration: none;}
 
 /* ----- Pianifica il soggiorno ----- */
 /* su mobile testo sopra e immagine sotto, invece che affiancati */
-#sezPianifica {
+#sezione-pianifica {
     margin-top: 1.5em;
 }
 
-#sezPianifica img {
+#sezione-pianifica img {
     aspect-ratio: 4 / 3;
 }
 
-#sezPianifica .sub-title {
+#sezione-pianifica .sub-title {
     font-family: var(--font-family-heading);
     font-size: var(--font-size-md);
 }
 
-#sezPianifica ol {
+#sezione-pianifica ol {
     padding-left: 0;
     list-style-type: none;
     counter-reset: step-counter;
 }
 
-#sezPianifica ol li {
+#sezione-pianifica ol li {
     position: relative;
     margin-bottom: 1.5em;
     padding-left: 3.5em;
     counter-increment: step-counter;
 }
 
-#sezPianifica ol li::before {
+#sezione-pianifica ol li::before {
     content: counter(step-counter);
     position: absolute;
     top: 0;
@@ -739,11 +730,11 @@ a:has(> .logo) { text-decoration: none;}
     border-radius: 50%;
 }
 
-#sezPianifica .option {
+#sezione-pianifica .option {
     font-weight: 600;
 }
 
-#sezPianifica .content a {
+#sezione-pianifica .content a {
     display: inline-block;
     margin-top: 1em;
     padding: 0.5em 2em;
@@ -754,7 +745,7 @@ a:has(> .logo) { text-decoration: none;}
     border-radius: var(--radius);
 }
 
-#sezPianifica > .content > a:hover {
+#sezione-pianifica > .content > a:hover {
     opacity: 0.7;
 }
 
@@ -762,43 +753,32 @@ a:has(> .logo) { text-decoration: none;}
    7. PAGINA RISTORANTE
    ========================================================================== */
 
-/* pulsante di invio del modulo */
-#prenotazione button[type="submit"] {
-    display: inline-block;
-    padding: 0.5em 2em;
-    font-size: var(--font-size-sm);
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
-    border-radius: var(--radius);
-}
-
 /* ----- News ----- */
-.news-lista {
-    overflow-y: auto;
-}
-
-.news-lista::-webkit-scrollbar {display: none;}
-
-.news-lista {
-    flex: 1 1 auto;
-    min-height: 0;
-}
-
 #news-section {
+    display: flex;
+    flex-direction: column;
+    max-height: 30em;
     margin: 2em 0 0;
+    padding: 1.5em;
     background-color: var(--color-surface);
     border: 1px solid var(--color-accent);
     border-left-width: 0.4em;
     border-radius: var(--radius);
-    padding: 1.5em;
-    display: flex;
-    flex-direction: column;
-    max-height: 30em;
 }
 
 #news-section > p {
-    color: var(--color-text-secondary);
     margin-bottom: 1em;
+    color: var(--color-text-secondary);
+}
+
+.news-lista {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.news-lista::-webkit-scrollbar {
+    display: none;
 }
 
 #news-section .news-item {
@@ -808,9 +788,9 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 #news-section .news-date {
-    color: var(--color-eyebrow);
-    font-weight: 600;
     margin-bottom: 0.3em;
+    font-weight: 600;
+    color: var(--color-highlight);
 }
 
 #news-section h3 {
@@ -848,9 +828,9 @@ a:has(> .logo) { text-decoration: none;}
 .menu-nav a:visited {
     display: inline-block;
     padding: 0.3em 0.9em;
-    color: var(--color-text);
     font-size: var(--font-size-sm);
     text-decoration: none;
+    color: var(--color-text);
     border: 1px solid var(--color-accent);
     border-radius: 999px;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -903,13 +883,13 @@ a:has(> .logo) { text-decoration: none;}
    così passando da una all'altra la pagina non "salta" */
 .menu-slider .categoria {
     grid-area: 1 / 1;
-    visibility: hidden;
     opacity: 0;
+    visibility: hidden;
 }
 
 .menu-slider .categoria.attiva {
-    visibility: visible;
     opacity: 1;
+    visibility: visible;
 }
 
 .menu-slider .categoria ul {
@@ -928,10 +908,10 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 .menu-freccia {
-    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 2.5em;
     height: 2.5em;
     padding: 0;
@@ -1092,7 +1072,7 @@ a:has(> .logo) { text-decoration: none;}
     resize: vertical;
 }
 
-/*I pulsanti rimangono con l'outline*/
+/* i pulsanti rimangono con l'outline */
 #prenotazione button:focus-visible {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
@@ -1114,9 +1094,9 @@ a:has(> .logo) { text-decoration: none;}
 }
 
 #prenotazione input[type="date"]::-webkit-calendar-picker-indicator {
-    cursor: pointer;
     padding: 0.25em;
     border-radius: 0.3em;
+    cursor: pointer;
 }
 
 #prenotazione input,
@@ -1147,9 +1127,9 @@ a:has(> .logo) { text-decoration: none;}
     width: 1.5em;
     height: 1.5em;
     padding: 0;
+    background-color: var(--color-bg); /* stesso sfondo degli altri campi */
+    border: 2px solid var(--color-field-border); /* stesso bordo degli altri campi */
     border-radius: 50%;
-    background-color: var(--color-bg);      /* stesso sfondo degli altri campi */
-    border: 2px solid var(--color-field-border);   /* stesso bordo degli altri campi */
     cursor: pointer;
 }
 
@@ -1168,12 +1148,18 @@ a:has(> .logo) { text-decoration: none;}
     box-shadow: inset 0 0 0 0.25em var(--color-bg), 0 0 0 1px var(--color-accent);
 }
 
+/* pulsante di invio del modulo */
 #prenotazione button[type="submit"] {
     align-self: stretch;
+    display: inline-block;
+    padding: 0.5em 2em;
     font: inherit;
     font-size: var(--font-size-sm);
     font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
     border: none;
+    border-radius: var(--radius);
     cursor: pointer;
 }
 
@@ -1219,11 +1205,11 @@ footer > span {
     text-align: center;
 }
 
-.nav-footer h4 {
+.nav-footer h2 {
     color: var(--color-accent);
 }
 
-.nav-footer h4,
+.nav-footer h2,
 .nav-footer ul,
 .nav-footer p {
     font-family: var(--font-family-body);
@@ -1341,6 +1327,8 @@ footer a:hover {
 /* ==========================================================================
    9. PAGINA CAMERE
    ========================================================================== */
+
+/* sovrascrive il gap comune alle sezioni a tutta larghezza (sezione 3) */
 #sezione-prenota {
     gap: 0.5em;
 }
@@ -1349,25 +1337,25 @@ footer a:hover {
 #sezione-prenota fieldset,
 #sezione-luci fieldset {
     min-width: 0;
-    margin: 0;
+    margin: 1em 0 0;
     padding: 0;
     border: none;
-    margin-top: 1em;
 }
 
 fieldset .card {
     position: relative;
-    margin: 0em auto 2em auto;
+    margin: 0 auto 2em auto;
     cursor: pointer;
     transition: border-color 0.3s ease;
 }
 
 fieldset .card .card-text {
     align-items: center;
-    text-align: center;
     margin: auto;
+    text-align: center;
 }
 
+/* il radio copre tutta la card, che diventa interamente cliccabile */
 fieldset .card input[type="radio"] {
     position: absolute;
     inset: 0;
@@ -1387,8 +1375,6 @@ fieldset .card:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
 }
 
-
-
 .card .sun-icon {
     display: block;
     width: 100%;
@@ -1404,48 +1390,41 @@ fieldset .card:has(input:focus-visible) {
     display: flex;
     flex-direction: column;
     gap: 1em;
-    margin: 1em 0em;
+    margin: 1em 0;
 }
 
-.date-inputs .field { 
-    
-    position: relative; 
+.date-inputs .field {
+    position: relative;
     margin-bottom: 0.2em;
 }
 
-.date-inputs label{
-    
+/* etichetta sul bordo del campo */
+.date-inputs label {
     position: absolute;
     top: 0;
     left: 1.2em;
     z-index: 10;
-    transform: translateY(-50%);
-
     padding: 0.2em 0.5em;
-    line-height: 1;
-
     font-size: var(--font-size-sm);
     font-weight: 600;
-
+    line-height: 1;
     background: linear-gradient(
         to bottom,
         var(--color-surface) 50%,
         var(--color-bg) 50%
     );
-
+    transform: translateY(-50%);
 }
 
 .date-inputs input,
-#summary > fieldset input,
 .date-inputs select {
-
     width: 100%;
+    padding: 0.8em;
     font: inherit;
     font-size: var(--font-size-sm);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
-    padding: 0.8em; 
     border-radius: 0.75em;
 }
 
@@ -1458,7 +1437,6 @@ fieldset .card:has(input:focus-visible) {
 /* pulsanti "Aggiorna" e "Prenota la camera" */
 #aggiorna-disponibilita,
 #prenota-button {
-    
     padding: 0.75em 2em;
     font-size: var(--font-size-sm);
     font-weight: 600;
@@ -1470,25 +1448,29 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #aggiorna-disponibilita {
-
     display: inline-block;
-    margin: 0.5em 0em;
+    margin: 0.5em 0;
 }
 
 /* Step 2 - Scelta camera (usa .card) */
-.rooms{
+.rooms {
     max-height: 30em;
     overflow-y: auto;
 }
-.rooms::-webkit-scrollbar {display: none;}
 
-#sezione-prenota .fieldsets{
-
-    border-bottom: 2px solid var(--color-field-border);
-
+.rooms::-webkit-scrollbar {
+    display: none;
 }
 
-.fieldsets + legend { margin: auto;}
+#sezione-prenota .fieldsets {
+    border-bottom: 2px solid var(--color-field-border);
+}
+
+/* titolo del passaggio 3 (non è dentro un fieldset, quindi non è una <legend>) */
+.fieldsets + .titolo-riepilogo {
+    margin: auto;
+}
+
 #room-list {
     display: flex;
     flex-direction: column;
@@ -1560,7 +1542,7 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #summary h3 {
-    margin: 0em auto 1em;
+    margin: 0 auto 1em;
 }
 
 #summary dl {
@@ -1588,14 +1570,14 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #summary fieldset {
-    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
     box-sizing: border-box;
+    width: 100%;
     margin: 0 auto 1.5em;
     padding: 0;
     border: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em; 
 }
 
 #summary .field {
@@ -1604,10 +1586,9 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #summary .field input {
-
-    width: 100%;
     box-sizing: border-box;
-    padding: 0.6em; /* più spazio in alto per la label */
+    width: 100%;
+    padding: 0.6em;
     font: inherit;
     font-size: var(--font-size-base);
     color: var(--color-text);
@@ -1616,23 +1597,22 @@ fieldset .card:has(input:focus-visible) {
     border-radius: 0.5em;
 }
 
+/* etichetta sul bordo del campo */
 #summary .field label {
-    
     position: absolute;
     top: 0;
     left: 1.2em;
     z-index: 10;
-    transform: translateY(-50%);
     padding: 0 0.4em;
     font-size: var(--font-size-sm);
     font-weight: 600;
     color: var(--color-text);
-   
     background: linear-gradient(
         to bottom,
         var(--color-surface) 50%,
         var(--color-bg) 50%
     );
+    transform: translateY(-50%);
     pointer-events: none;
 }
 
@@ -1642,8 +1622,7 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #prenota-button:focus-visible,
-#aggiorna-disponibilita:focus-visible{
-
+#aggiorna-disponibilita:focus-visible {
     outline: 2px solid var(--color-text);
     outline-offset: 2px;
 }
@@ -1651,6 +1630,7 @@ fieldset .card:has(input:focus-visible) {
 /* ==========================================================================
    10. PAGINA ATTIVITÀ
    ========================================================================== */
+
 #catalogo,
 #itinerario {
     padding: 2.5em 1em;
@@ -1691,7 +1671,6 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .filtri label {
-
     position: absolute;
     top: 0;
     left: 1.2em;
@@ -1699,13 +1678,8 @@ fieldset .card:has(input:focus-visible) {
     font-size: var(--font-size-sm);
     font-weight: 600;
     line-height: 1;
-    background: linear-gradient(to bottom, transparent 50%, var(--color-bg) 50%);
-    transform: translateY(-50%);
-
-    font-size: var(--font-size-sm);
-    font-weight: 600;
     background: var(--color-bg);
-
+    transform: translateY(-50%);
 }
 
 .filtri select {
@@ -1738,6 +1712,8 @@ fieldset .card:has(input:focus-visible) {
     list-style: none;
 }
 
+/* queste regole, più specifiche di quelle desktop su .card, mantengono
+   immagine sopra e testo sotto anche da 1024px in su */
 .attivita-grid .card {
     flex-direction: column;
     height: 100%;
@@ -1751,13 +1727,18 @@ fieldset .card:has(input:focus-visible) {
 
 .attivita-grid .card-text {
     align-items: flex-start;
-    gap: 0.6em;
     justify-content: flex-start;
+    gap: 0.6em;
 }
 
 .attivita-grid .card-text p,
 .attivita-grid .card-text ul {
     font-size: var(--font-size-sm);
+}
+
+/* il pulsante di ogni card sta in un modulo: va in fondo alla card */
+.attivita-grid .card-text form {
+    margin-top: auto;
 }
 
 .tipo {
@@ -1816,6 +1797,33 @@ fieldset .card:has(input:focus-visible) {
     content: "✓ ";
 }
 
+a.btn-attivita {
+    display: block;
+    margin-bottom: 0.6em;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-secondario {
+    color: var(--color-accent);
+    background-color: transparent;
+}
+
+.btn-rimuovi {
+    padding: 0.2em 0.6em;
+    font: inherit;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background: none;
+    border: 1px solid var(--color-field-border);
+    border-radius: 0.5em;
+    cursor: pointer;
+}
+
+.btn-rimuovi:hover {
+    background-color: var(--color-border);
+}
+
 /* ----- Itinerario ----- */
 #itinerario .riquadro {
     padding: 1.5em;
@@ -1833,48 +1841,6 @@ fieldset .card:has(input:focus-visible) {
 #itinerario h3 {
     margin-bottom: 0.6em;
     font-size: var(--font-size-base);
-}
-
-.tappe {
-    margin-bottom: 1.5em;
-    list-style: none;
-}
-
-.tappe li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.2em 1em;
-    padding: 0.8em 0;
-    font-size: var(--font-size-sm);
-    border-top: 1px solid var(--color-border);
-}
-
-.fascia {
-    grid-column: 1 / -1;
-    font-weight: 600;
-    color: var(--color-text-secondary);
-}
-
-.tappa-nome {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    color: var(--color-accent);
-}
-
-.btn-rimuovi {
-    padding: 0.2em 0.6em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    background: none;
-    border: 1px solid var(--color-field-border);
-    border-radius: 0.5em;
-    cursor: pointer;
-}
-
-.btn-rimuovi:hover {
-    background-color: var(--color-border);
 }
 
 #itinerario .btn-attivita {
@@ -1912,8 +1878,26 @@ fieldset .card:has(input:focus-visible) {
     font-weight: 600;
 }
 
+#itinerario .campo-soggiorno {
+    margin: 1.4em 0 1.5em;
+}
+
+#itinerario .campo-soggiorno label {
+    background: linear-gradient(to bottom, transparent 50%, var(--color-surface) 50%);
+}
+
+.tappe {
+    margin-bottom: 1.5em;
+    list-style: none;
+}
+
 .tappe li {
+    display: grid;
     grid-template-columns: 1fr auto;
+    gap: 0.2em 1em;
+    padding: 0.8em 0;
+    font-size: var(--font-size-sm);
+    border-top: 1px solid var(--color-border);
 }
 
 .tappe .durata {
@@ -1928,6 +1912,19 @@ fieldset .card:has(input:focus-visible) {
     grid-template-columns: 1fr 1fr;
     gap: 1em;
     margin-top: 0.8em;
+}
+
+.fascia {
+    grid-column: 1 / -1;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.tappa-nome {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--color-accent);
 }
 
 #itinerario .field {
@@ -1962,32 +1959,7 @@ fieldset .card:has(input:focus-visible) {
     margin-bottom: 1em;
     padding: 0.8em 1em;
     font-size: var(--font-size-sm);
-    border-left: 0.3em solid var(--color-accent);
     background-color: var(--color-bg);
+    border-left: 0.3em solid var(--color-accent);
     border-radius: 0.3em;
-}
-
-a.btn-attivita {
-    display: block;
-    margin-bottom: 0.6em;
-    text-align: center;
-    text-decoration: none;
-}
-
-.btn-secondario {
-    color: var(--color-accent);
-    background-color: transparent;
-}
-
-/* il pulsante di ogni card sta in un modulo: va in fondo alla card */
-.attivita-grid .card-text form {
-    margin-top: auto;
-}
-
-#itinerario .campo-soggiorno {
-    margin: 1.4em 0 1.5em;
-}
-
-#itinerario .campo-soggiorno label {
-    background: linear-gradient(to bottom, transparent 50%, var(--color-surface) 50%);
 }
