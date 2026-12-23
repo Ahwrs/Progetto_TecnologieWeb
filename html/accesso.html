@@ -82,10 +82,10 @@
             <h1>Accedi al tuo profilo</h1>
             <form action="accesso.php" method="post" class="form-accesso">
                 <!-- da mostrare (senza hidden) solo dopo un accesso fallito -->
-                <p class="form-errore" hidden>Nome utente o password non corretti</p>
+                <p class="form-errore" hidden>Email o password non corretti</p>
                 <div class="form-campo">
-                    <label for="username">Nome utente</label>
-                    <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" maxlength="50" required>
+                    <label for="email-accesso"><span lang="en">Email</span></label>
+                    <input type="text" id="email-accesso" name="email" inputmode="email" autocomplete="username" autocapitalize="none" maxlength="255" required>
                 </div> 
                 <div class="form-campo">
                     <label for="password">Password</label>
