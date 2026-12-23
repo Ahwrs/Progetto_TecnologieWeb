@@ -23,7 +23,7 @@
         <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
         
         <header>
-            <a href="home.html">
+            <a href="../index.html">
                 <div class="logo">
                     <span class="logo-icona" aria-hidden="true"></span>
                     <span lang="it">La Locanda di Montagna</span>
@@ -32,7 +32,7 @@
 
             <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
                 <ul>
-                    <li><a href="home.html"><span lang="en">Home</span></a></li>
+                    <li><a href="../index.html"><span lang="en">Home</span></a></li>
                     <li><a href="camere.html">Camere</a></li>
                     <li><a href="ristorante.html">Ristorante</a></li>
                     <li><a href="attivita.html">Attività</a></li>
@@ -60,7 +60,7 @@
 
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
-                    <li class="current-link" aria-label="Pagina corrente">Accedi</li>
+                    <li class="current-link" aria-current="page">Accedi</li>
                     <li><a href="registrazione.html">Registrati</a></li>
                     <li><a href="prenotazioni.php">Le mie prenotazioni</a></li>
                     <li><a href="itinerario.php">I miei itinerari</a></li>
@@ -69,15 +69,14 @@
         </header>
         
         <div class="sr-only" id="breadcrumb-label">
-			<span lang="en">breadcrumb</span>
-		</div>
-
+            <span lang="en">breadcrumb</span>
+        </div>
         <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
-			<ol>
-                <li><a href="home.html"><span lang="en">Home</span></a></li>
+            <ol>
+                <li><a href="../index.html"><span lang="en">Home</span></a></li>
                 <li>Accesso</li>
             </ol>
-		</nav>
+        </nav>
 
         <main id="contenuto" class="pagina-form" tabindex="-1">
             <h1>Accedi al tuo profilo</h1>
@@ -101,23 +100,23 @@
             <div class="sez-logo">
                 <span class="logo-icona logo-footer" aria-hidden="true"></span>
             </div>
+
             <span lang="it">La Locanda di Montagna</span>
-            
+
             <div class="nav-footer">
                 <nav aria-label="Menù di navigazione del footer">
-                    <h4>Navigazione</h4>
+                    <h2>Navigazione</h2>
                     <ul>
-                        <li><a href="home.html"><span lang="en">Home</span></a></li>
+                        <li><a href="../index.html"><span lang="en">Home</span></a></li>
                         <li><a href="camere.html">Camere</a></li>
                         <li><a href="ristorante.html">Ristorante</a></li>
                         <li><a href="attivita.html">Attività</a></li>
                     </ul>
                 </nav>
-
                 <nav aria-label="Menù dell'area personale">
-                    <h4>Area personale</h4>
+                    <h2>Area personale</h2>
                     <ul>
-                        <li class="current-footer" aria-label="Pagina corrente">Accedi</li>
+                        <li class="current-footer" aria-current="page">Accedi</li>
                         <li><a href="registrazione.html">Registrati</a></li>
                         <li><a href="prenotazioni.html">Le mie prenotazioni</a></li>
                         <li><a href="itinerari.html">I miei itinerari</a></li>
@@ -125,24 +124,21 @@
                 </nav>
 
                 <section id="contatti" aria-label="Menù dei contatti">
-                    <h4>Contatti</h4>
+                    <h2>Contatti</h2>
                     <address>
                         <p>Via della Montagna, 12</p>
                         <p>Pratello (TN)</p>
-                        
                         <p><a href="tel:+390465123456">Tel: +390465123456</a></p>
                         <p><a href="mailto:info@lalocanda.it"><span lang="en">Email</span>: info@lalocanda.it</a></p>
                     </address>
                 </section>
             </div>
-            
+
             <div id="newsletter">
-                
-                <h4>Resta aggiornato</h4>
+                <h2>Resta aggiornato</h2>
                 <p>Iscriviti alla nostra newsletter.</p>
-                
-                <form class="newsletter-form" action="" method="POST">
-                    <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
+                <form class="newsletter-form" action="newsletter.php" method="POST">
+                    <label for="email" class="sr-only" aria-label="email"><span lang="en">Email</span>:</label>
                     <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
                     <button type="submit" aria-label="Iscriviti">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -155,7 +151,6 @@
 
             <div class="disclaimers">
                 <p>© 2026 La Locanda di Montagna - Tutti i diritti riservati</p>
-
                 <nav>
                     <ul>
                         <li><a href="privacy.html"><span lang="en">Privacy</span></a></li>

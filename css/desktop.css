@@ -546,26 +546,3 @@ header {
 .pagina-form {
     padding-top: 12em;
 }
-
-.main-desktop > * {
-    max-width: 45rem;
-}
-
-.form-desktop {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    place-items: start center;
-}
-
-.form-desktop fieldset {
-    width: 16rem;
-}
-
-.form-desktop fieldset + fieldset {
-    margin-top: 0;
-}
-
-.form-desktop .form-errore,
-.form-desktop button {
-    grid-column: 1 / -1;
-}

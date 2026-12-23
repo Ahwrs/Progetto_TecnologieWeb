@@ -25,7 +25,7 @@
         <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
 
         <header>
-            <a href="home.html">
+            <a href="../index.html">
                 <div class="logo">
                     <span class="logo-icona" aria-hidden="true"></span>
                     <span lang="it">La Locanda di Montagna</span>
@@ -34,7 +34,7 @@
 
             <nav class="header-menu" id="nav-menu" aria-label="Menù di Navigazione">
                 <ul>
-                    <li><a href="home.html"><span lang="en">Home</span></a></li>
+                    <li><a href="../index.html"><span lang="en">Home</span></a></li>
                     <li><a href="camere.html">Camere</a></li>
                     <li><a href="ristorante.html">Ristorante</a></li>
                     <li><a href="attivita.html">Attività</a></li>
@@ -63,7 +63,7 @@
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
                     <li><a href="accesso.html">Accedi</a></li>
-                    <li class="current-link" aria-label="Pagina corrente">Registrati</li>
+                    <li class="current-link" aria-current="page">Registrati</li>
                     <li><a href="prenotazioni.php">Le mie prenotazioni</a></li>
                     <li><a href="itinerario.php">I miei itinerari</a></li>
                 </ul>
@@ -75,46 +75,28 @@
         </div>
         <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
             <ol>
-                <li><a href="home.html"><span lang="en">Home</span></a></li>
+                <li><a href="../index.html"><span lang="en">Home</span></a></li>
                 <li>Registrazione</li>
             </ol>
         </nav>
 
-        <main id="contenuto" class="pagina-form main-desktop" tabindex="-1">
+        <main id="contenuto" class="pagina-form" tabindex="-1">
             <h1>Registrati sul sito</h1>
-            <form action="registrazione.php" method="post" class="form-accesso form-desktop">
+            <form action="registrazione.php" method="post" class="form-accesso">
                 <!-- da mostrare (senza hidden) solo dopo una registrazione fallita -->
                 <p class="form-errore" hidden>Le password non coincidono</p>
-                <fieldset>
-                    <legend>Informazioni personali</legend>
-                    <div class="form-campo">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="100" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="cognome">Cognome</label>
-                        <input type="text" id="cognome" name="cognome" autocomplete="family-name" maxlength="100" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="email-registrazione">Email</label>
-                        <input type="email" id="email-registrazione" name="email-registrazione" autocomplete="email" maxlength="255" required>
-                    </div>
-                </fieldset>
-                <fieldset>
-                    <legend>Credenziali d'accesso</legend>
-                    <div class="form-campo">
-                        <label for="username">Nome utente</label>
-                        <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" maxlength="50" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="new-password">Password</label>
-                        <input type="password" id="new-password" name="new-password" autocomplete="new-password" required>
-                    </div>
-                    <div class="form-campo">
-                        <label for="confirm-password">Conferma password</label>
-                        <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required>
-                    </div>
-                </fieldset>    
+                <div class="form-campo">
+                    <label for="username">Nome utente</label>
+                    <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" maxlength="50" required>
+                </div>
+                <div class="form-campo">
+                    <label for="new-password">Password</label>
+                    <input type="password" id="new-password" name="new-password" autocomplete="new-password" required>
+                </div>
+                <div class="form-campo">
+                    <label for="confirm-password">Conferma password</label>
+                    <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required>
+                </div>
                 <button type="submit">Registrati</button>
             </form>
             <p>Hai già un account? <a href="accesso.html">Accedi</a></p>
@@ -129,26 +111,26 @@
 
             <div class="nav-footer">
                 <nav aria-label="Menù di navigazione del footer">
-                    <h4>Navigazione</h4>
+                    <h2>Navigazione</h2>
                     <ul>
-                        <li><a href="home.html"><span lang="en">Home</span></a></li>
+                        <li><a href="../index.html"><span lang="en">Home</span></a></li>
                         <li><a href="camere.html">Camere</a></li>
                         <li><a href="ristorante.html">Ristorante</a></li>
                         <li><a href="attivita.html">Attività</a></li>
                     </ul>
                 </nav>
                 <nav aria-label="Menù dell'area personale">
-                    <h4>Area personale</h4>
+                    <h2>Area personale</h2>
                     <ul>
                         <li><a href="accesso.html">Accedi</a></li>
-                        <li class="current-footer" aria-label="Pagina corrente">Registrati</li>
+                        <li class="current-footer" aria-current="page">Registrati</li>
                         <li><a href="prenotazioni.html">Le mie prenotazioni</a></li>
                         <li><a href="itinerari.html">I miei itinerari</a></li>
                     </ul>
                 </nav>
 
                 <section id="contatti" aria-label="Menù dei contatti">
-                    <h4>Contatti</h4>
+                    <h2>Contatti</h2>
                     <address>
                         <p>Via della Montagna, 12</p>
                         <p>Pratello (TN)</p>
@@ -159,10 +141,10 @@
             </div>
 
             <div id="newsletter">
-                <h4>Resta aggiornato</h4>
+                <h2>Resta aggiornato</h2>
                 <p>Iscriviti alla nostra newsletter.</p>
-                <form class="newsletter-form" action="" method="POST">
-                    <label for="email" class="sr-only"><span lang="en">Email</span>:</label>
+                <form class="newsletter-form" action="newsletter.php" method="POST">
+                    <label for="email" class="sr-only" aria-label="email"><span lang="en">Email</span>:</label>
                     <input type="email" id="email" name="email" placeholder="La tua email" maxlength="50">
                     <button type="submit" aria-label="Iscriviti">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

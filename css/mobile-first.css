@@ -2005,8 +2005,8 @@ a.btn-attivita {
 }
 
 .pagina-form > h1 {
-    padding: 1.5rem 0.5rem 0; /* lati stretti: il titolo deve stare su una riga */
-    font-size: var(--font-size-lg);
+    padding: 1.5rem 1.5rem 0; /* stessi margini laterali del form */
+    font-size: var(--font-size-md);
     text-align: center;
     border-radius: var(--radius) var(--radius) 0 0;
 }
@@ -2034,34 +2034,14 @@ a.btn-attivita {
     padding: 1.5rem;
 }
 
-/* gruppi di campi: il gap del form vale solo per i figli diretti,
-   quindi dentro il fieldset va ripetuto */
-.form-accesso fieldset {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    min-width: 0; /* altrimenti il fieldset non si restringe sotto il suo contenuto */
-    border: none;
-}
-
-.form-accesso fieldset + fieldset {
-    margin-top: 1.5em;
-}
-
-/* il gap non vale per legend: lo spazio sotto è un margine */
-.form-accesso legend {
-    margin-bottom: 1.25em;
-    font-family: var(--font-family-heading);
-    font-weight: 600;
-}
-
 /* senza "display": altrimenti l'attributo hidden non lo nasconderebbe */
 .form-errore {
     font-weight: 600;
     color: var(--color-error);
 }
 
-/* campi con l'etichetta sul bordo, come i filtri di attività */
+/* campi con l'etichetta sul bordo e lo sfondo più scuro del riquadro,
+   come quelli della pagina camere */
 .form-campo {
     position: relative;
     display: flex;
@@ -2076,7 +2056,13 @@ a.btn-attivita {
     font-size: var(--font-size-sm);
     font-weight: 600;
     line-height: 1;
-    background-color: var(--color-surface); /* copre il bordo del campo dietro il testo */
+    /* copre il bordo del campo dietro il testo: sopra il colore del riquadro,
+       sotto quello del campo */
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface) 50%,
+        var(--color-bg) 50%
+    );
     transform: translateY(-50%);
 }
 
@@ -2085,7 +2071,7 @@ a.btn-attivita {
     padding: 0.8em;
     font: inherit;
     color: var(--color-text);
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
     border-radius: 0.75em;
 }
@@ -2112,6 +2098,21 @@ a.btn-attivita {
     outline-offset: 2px;
 }
 
+/* link senza sottolineatura: il grassetto lo distingue dal testo anche
+   senza guardare il colore, la sottolineatura torna con mouse e tastiera */
 .pagina-form > p a {
+    font-weight: 600;
     color: var(--color-accent);
+    text-decoration: none;
+}
+
+/* già visitato: colore più spento. Più specifico della regola generale
+   a:visited, il cui colore nel tema scuro è quasi uguale all'accento */
+.pagina-form > p a:visited {
+    color: var(--color-text-secondary);
+}
+
+.pagina-form > p a:hover,
+.pagina-form > p a:focus-visible {
+    text-decoration: underline;
 }
