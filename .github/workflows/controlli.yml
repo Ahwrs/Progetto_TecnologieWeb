@@ -1,0 +1,86 @@
+# Controlli automatici sulle pull request verso main.
+# La validazione dell'HTML è in html-validate.yml.
+name: Controlli
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Pagine, immagini e ancore (#id) inesistenti. Non controlla i siti esterni.
+  # Le pagine ancora da creare sono elencate in .lycheeignore
+  link:
+    name: Link e ancore
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --include-fragments --no-progress html/*.html
+
+  # Proprietà scritte male o ripetute. Regole in .stylelintrc.json
+  css:
+    name: CSS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save stylelint@18.2.0 stylelint-config-recommended@19.1.0
+      - run: npx stylelint "css/*.css"
+
+  # Errori di sintassi, con la stessa versione di PHP del Dockerfile.
+  # Finché non ci sono file .php il controllo passa
+  php:
+    name: Sintassi PHP
+    runs-on: ubuntu-latest
+    container: php:8.4-cli
+    steps:
+      - uses: actions/checkout@v7
+      - run: find . -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+  # Crea il database da zero, con la stessa versione di MariaDB di docker-compose.yml
+  database:
+    name: Database
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:11.8.6
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tabelle (migration.sql)
+        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 < database/migration.sql
+      - name: Dati di prova (seed.sql)
+        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 < database/seed.sql
+
+  # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema predefinito.
+  # Non sostituisce le prove a mano con tastiera e screen reader
+  accessibilita:
+    name: Accessibilità
+    runs-on: ubuntu-latest
+    env:
+      # usa il Chrome già installato sul server di GitHub
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save pa11y-ci@5.0.0
+      - name: Avvia il sito e controlla ogni pagina
+        run: |
+          python3 -m http.server 8000 > /dev/null 2>&1 &
+          curl --silent --output /dev/null --retry 10 --retry-delay 1 --retry-connrefused http://localhost:8000/
+          npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8000/%s ' html/*.html)
