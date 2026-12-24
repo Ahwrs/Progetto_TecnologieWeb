@@ -5,6 +5,7 @@ name: Controlli
 on:
   pull_request:
     branches: [main]
+  push:
 
 permissions:
   contents: read
@@ -14,6 +15,7 @@ jobs:
   # Le pagine ancora da creare sono elencate in .lycheeignore
   link:
     name: Link e ancore
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

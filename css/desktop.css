@@ -323,10 +323,6 @@ header {
     text-align: center;
 }
 
-.fieldsets + .titolo-riepilogo {
-    margin: 1em auto 0;
-}
-
 #summary {
     flex-direction: column;
     width: 60%;
@@ -336,6 +332,10 @@ header {
 #summary fieldset .field {
     max-width: 80%;
     margin: auto;
+}
+
+#summary legend {
+    margin-bottom: 0;
 }
 
 /* ==========================================================================

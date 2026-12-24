@@ -1480,9 +1480,9 @@ fieldset .card:has(input:focus-visible) {
     border-bottom: 2px solid var(--color-field-border);
 }
 
-/* titolo del passaggio 3 (non è dentro un fieldset, quindi non è una <legend>) */
-.fieldsets + .titolo-riepilogo {
-    margin: auto;
+/* stacco tra la linea dei passaggi 1-2 e il riepilogo */
+.fieldsets + #summary {
+    margin-top: 1em;
 }
 
 #room-list {
@@ -1594,6 +1594,16 @@ fieldset .card:has(input:focus-visible) {
     border: none;
 }
 
+#summary legend {
+    float: left; /* così la legend segue il flex e il gap del fieldset */
+    width: 100%;
+    margin-bottom: 1em;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-md);
+    font-weight: bold;
+    text-align: center;
+}
+
 #summary .field {
     position: relative;
     width: 100%;
@@ -1604,7 +1614,7 @@ fieldset .card:has(input:focus-visible) {
     width: 100%;
     padding: 0.6em;
     font: inherit;
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
@@ -2048,7 +2058,7 @@ a.btn-attivita {
     flex-direction: column;
 }
 
-.form-campo label {
+.form-campo label{
     position: absolute;
     top: 0;
     left: 1.2em;
@@ -2068,8 +2078,8 @@ a.btn-attivita {
 
 .form-campo input {
     min-height: 2.75rem;
-    padding: 0.8em;
-    font: inherit;
+    padding: 0.4em 0.8em;
+    font-size: var(--font-size-sm);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
@@ -2094,8 +2104,9 @@ a.btn-attivita {
 
 .form-campo input:focus-visible,
 .form-accesso button:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+    
+    border-color: var(--color-accent);
+    outline: 1px solid var(--color-accent);
 }
 
 /* link senza sottolineatura: il grassetto lo distingue dal testo anche

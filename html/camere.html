@@ -99,36 +99,36 @@
                 <h2>Scegli la luce che preferisci</h2>
                 <p>Ogni camera ha la sua esposizione, quindi cambia il momento in cui il sole entra dalla finestra.</p>
                 <fieldset>
-                    <legend class="sr-only">Seleziona l'esposizione preferita</legend>
+                    <legend id="exposure" class="sr-only">Seleziona l'esposizione preferita</legend>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="est">
+                        <input type="radio" name="light-preference" value="est" aria-labelledby="sunrise">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/sunrise.svg"></use>
                             </svg>
-                            <h3>Alba sulle cime</h3>
+                            <h3 id="sunrise">Alba sulle cime</h3>
                             <p>Il sole entra presto: ideale per chi si sveglia con la montagna.</p>
                         </div>
                         <img alt="" src="../resources/img/sunrise.png">
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="sud">
+                        <input type="radio" name="light-preference" value="sud" aria-labelledby="midday">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/noon.svg"></use>
                             </svg>
-                            <h3>Luce tutto il giorno</h3>
+                            <h3 id="midday">Luce tutto il giorno</h3>
                             <p>Camera luminosa, anche nelle giornate corte d'inverno.</p>
                         </div>
                         <img alt="" src="../resources/img/midday.png">
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="ovest">
+                        <input type="radio" name="light-preference" value="ovest" aria-labelledby="sunset">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/sunset.svg"></use>
                             </svg>
-                            <h3>Tramonto sui monti</h3>
+                            <h3 id="sunset">Tramonto sui monti</h3>
                             <p>La luce arriva la sera, con i colori più caldi della giornata.</p>
                         </div>
                         <img alt="" src="../resources/img/sunset.png">
@@ -235,7 +235,6 @@
                 </div>
 
                 <!-- Step 3: Riepilogo e prenotazione -->
-                <span class="titolo-riepilogo">Controlla e prenota</span>
                 <div id="summary" class="card" aria-live="polite">
                     <h3>La tua prenotazione</h3>
                     <dl>
@@ -253,7 +252,7 @@
                         <dd id="summary-totale">€ [totale]</dd>
                     </dl>
                     <fieldset>
-                        <h3>Titolare della prenotazione</h3>
+                        <legend>Titolare della prenotazione</legend>
                         <div class="field">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome" required>
