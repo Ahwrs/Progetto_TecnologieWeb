@@ -12,6 +12,7 @@
    8. Footer, newsletter, disclaimers
    9. Pagina camere
    10. Pagina attività
+   11. Pagine accesso e registrazione
 
    Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
 
@@ -56,6 +57,7 @@
     --color-accent: #8A3F14;
     --color-on-accent: #FFF;
     --color-toggle-knob: #000;
+    --color-error: #B3261E;
 }
 
 [data-theme='dark'] {
@@ -71,6 +73,7 @@
     --color-accent: #F2B25C;
     --color-on-accent: #2A2016;
     --color-toggle-knob: #FFF;
+    --color-error: #FFB4AB;
 }
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
@@ -515,6 +518,13 @@ a:has(> .logo) {
     background-color: var(--color-border);
 }
 
+/* pagina corrente: non è un link, quindi riprende le misure delle altre voci */
+#user-menu .current-link {
+    padding: 0.4em 1em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
 #user-menu li:nth-last-child(2) {
     margin-top: 3em;
     border-top: 1px solid var(--color-accent);
@@ -583,6 +593,10 @@ a:has(> .logo) {
     margin-inline: 1em;
     padding: 0.2em;
     list-style-type: none;
+}
+
+#breadcrumb a {
+    color: inherit;
 }
 
 #breadcrumb > ol > li:last-child {
@@ -1962,4 +1976,143 @@ a.btn-attivita {
     background-color: var(--color-bg);
     border-left: 0.3em solid var(--color-accent);
     border-radius: 0.3em;
+}
+
+/* ==========================================================================
+   11. PAGINE ACCESSO E REGISTRAZIONE
+   ========================================================================== */
+
+.pagina-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4.5em 0 3em; /* in alto: spazio per la breadcrumb, che è absolute */
+    /* stessa velatura scura della hero, sopra la foto */
+    background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%),
+        url(../resources/img/bg.jpg);
+    background-size: cover;
+}
+
+/* titolo, form e link formano un unico riquadro: stessa larghezza, stesso
+   sfondo e nessuno spazio in mezzo. Padding in rem, perché il titolo ha un
+   font-size diverso e con em avrebbe margini diversi */
+.pagina-form > * {
+    box-sizing: border-box;
+    width: 85%;
+    max-width: 22rem;
+    background-color: var(--color-surface);
+}
+
+.pagina-form > h1 {
+    padding: 1.5rem 1.5rem 0; /* stessi margini laterali del form */
+    font-size: var(--font-size-md);
+    text-align: center;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.pagina-form > p {
+    padding: 0 1.5rem 1.5rem;
+    text-align: center;
+}
+
+/* l'ultimo elemento, qualunque sia, chiude il riquadro */
+.pagina-form > :last-child {
+    border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* border-box esplicito: desktop.css reimposta content-box su tutti gli elementi */
+.form-campo input,
+.form-accesso button {
+    box-sizing: border-box;
+}
+
+.form-accesso {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    padding: 1.5rem;
+}
+
+/* senza "display": altrimenti l'attributo hidden non lo nasconderebbe */
+.form-errore {
+    font-weight: 600;
+    color: var(--color-error);
+}
+
+/* campi con l'etichetta sul bordo e lo sfondo più scuro del riquadro,
+   come quelli della pagina camere */
+.form-campo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-campo label {
+    position: absolute;
+    top: 0;
+    left: 1.2em;
+    padding: 0.2em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1;
+    /* copre il bordo del campo dietro il testo: sopra il colore del riquadro,
+       sotto quello del campo */
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface) 50%,
+        var(--color-bg) 50%
+    );
+    transform: translateY(-50%);
+}
+
+.form-campo input {
+    min-height: 2.75rem;
+    padding: 0.8em;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.75em;
+}
+
+.form-accesso button {
+    min-height: 2.75rem;
+    padding: 0.6em 1.2em;
+    font: inherit;
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.form-accesso button:hover {
+    opacity: 0.85;
+}
+
+.form-campo input:focus-visible,
+.form-accesso button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* link senza sottolineatura: il grassetto lo distingue dal testo anche
+   senza guardare il colore, la sottolineatura torna con mouse e tastiera */
+.pagina-form > p a {
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+/* già visitato: colore più spento. Più specifico della regola generale
+   a:visited, il cui colore nel tema scuro è quasi uguale all'accento */
+.pagina-form > p a:visited {
+    color: var(--color-text-secondary);
+}
+
+.pagina-form > p a:hover,
+.pagina-form > p a:focus-visible {
+    text-decoration: underline;
 }
