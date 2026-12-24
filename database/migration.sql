@@ -9,6 +9,7 @@ USE locanda_montagna;
 -- ============================================================================
 
 CREATE TABLE utenti (
+  
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,
   email_in_attesa VARCHAR(255) NULL,
@@ -34,9 +35,11 @@ CREATE TABLE utenti (
 
   creato_il DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   aggiornato_il DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+
 ) ENGINE=InnoDB;
 
 CREATE TABLE codici_recupero_utente (
+
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   utente_id BIGINT UNSIGNED NOT NULL,
   hash_codice VARCHAR(255) NOT NULL,
@@ -44,6 +47,7 @@ CREATE TABLE codici_recupero_utente (
   creato_il DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_codici_recupero_utente FOREIGN KEY (utente_id) REFERENCES utenti(id) ON DELETE CASCADE,
   INDEX idx_codici_recupero_utente (utente_id)
+  
 ) ENGINE=InnoDB;
 
 CREATE TABLE token_autenticazione (
