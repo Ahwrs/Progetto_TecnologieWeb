@@ -1480,9 +1480,9 @@ fieldset .card:has(input:focus-visible) {
     border-bottom: 2px solid var(--color-field-border);
 }
 
-/* titolo del passaggio 3 (non è dentro un fieldset, quindi non è una <legend>) */
-.fieldsets + .titolo-riepilogo {
-    margin: auto;
+/* stacco tra la linea dei passaggi 1-2 e il riepilogo */
+.fieldsets + #summary {
+    margin-top: 1em;
 }
 
 #room-list {
@@ -1594,6 +1594,16 @@ fieldset .card:has(input:focus-visible) {
     border: none;
 }
 
+#summary legend {
+    float: left; /* così la legend segue il flex e il gap del fieldset */
+    width: 100%;
+    margin-bottom: 1em;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-md);
+    font-weight: bold;
+    text-align: center;
+}
+
 #summary .field {
     position: relative;
     width: 100%;
@@ -1604,7 +1614,7 @@ fieldset .card:has(input:focus-visible) {
     width: 100%;
     padding: 0.6em;
     font: inherit;
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-sm);
     color: var(--color-text);
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);

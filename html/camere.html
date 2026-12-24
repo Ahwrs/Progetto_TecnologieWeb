@@ -98,10 +98,10 @@
             <section id="sezione-luci" tabindex="-1">
                 <h2>Scegli la luce che preferisci</h2>
                 <p>Ogni camera ha la sua esposizione, quindi cambia il momento in cui il sole entra dalla finestra.</p>
-                <fieldset aria-labelledby="#exposure">
+                <fieldset>
                     <legend id="exposure" class="sr-only">Seleziona l'esposizione preferita</legend>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="est" aria-labelledby="#sunrise">
+                        <input type="radio" name="light-preference" value="est" aria-labelledby="sunrise">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/sunrise.svg"></use>
@@ -112,7 +112,7 @@
                         <img alt="" src="../resources/img/sunrise.png">
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="sud" aria-labelledby="#midday">
+                        <input type="radio" name="light-preference" value="sud" aria-labelledby="midday">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/noon.svg"></use>
@@ -123,7 +123,7 @@
                         <img alt="" src="../resources/img/midday.png">
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="ovest" aria-labelledby="#sunset">
+                        <input type="radio" name="light-preference" value="ovest" aria-labelledby="sunset">
                         <div class="card-text">
                             <svg class="sun-icon" aria-hidden="true">
                                 <use href="../resources/sunset.svg"></use>
@@ -235,7 +235,6 @@
                 </div>
 
                 <!-- Step 3: Riepilogo e prenotazione -->
-                <span class="titolo-riepilogo">Controlla e prenota</span>
                 <div id="summary" class="card" aria-live="polite">
                     <h3>La tua prenotazione</h3>
                     <dl>
@@ -252,8 +251,8 @@
                         <dt>Totale</dt>
                         <dd id="summary-totale">€ [totale]</dd>
                     </dl>
-                    <fieldset aria-labelledby="#reservation-title">
-                        <h3 id="reservation-title">Titolare della prenotazione</h3>
+                    <fieldset>
+                        <legend>Titolare della prenotazione</legend>
                         <div class="field">
                             <label for="nome">Nome</label>
                             <input type="text" id="nome" name="nome" required>
