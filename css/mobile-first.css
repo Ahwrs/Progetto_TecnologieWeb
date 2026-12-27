@@ -1506,10 +1506,19 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .room-card .card {
+    position: relative; /* già impostato da "fieldset .card": qui serve a ancorare l'etichetta estesa */
     display: flex;
     flex-direction: column;
     cursor: pointer;
     transition: border-color 0.3s ease;
+}
+
+/* l'etichetta del titolo (dentro lo span del titolo) si estende su tutta la card:
+   un clic in un punto qualsiasi seleziona la camera (il radio resta quello nascosto sopra) */
+.room-card .card-text label::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .room-card:has(input:checked) .card {
