@@ -27,7 +27,7 @@ services:
       DB_USER: studente
       DB_PASSWORD: studente_locale
     volumes:
-      - .:/var/www/html
+      - ./sito:/var/www/html:ro
     ports:
       - "127.0.0.1:8080:80"
     depends_on:

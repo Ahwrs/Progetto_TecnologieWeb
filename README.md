@@ -33,4 +33,8 @@ docker compose up -d --build
 
 ## Pubblicazione sul server universitario
 
+1. Copiare il **contenuto** di `sito/` nella cartella pubblica. Le altre cartelle non vanno pubblicate.
+2. Copiare `php/config.esempio.php` in `php/config.php` e completarlo.
+3. Creare le tabelle e controllare che `php/db.php` non si apra dal browser.
+
 La creazione delle tabelle e le regole del database sono in [db/ISTRUZIONI.md](db/ISTRUZIONI.md).
