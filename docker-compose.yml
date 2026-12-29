@@ -1,39 +1,49 @@
+# Ambiente di sviluppo LOCALE. Le password qui dentro non vanno usate altrove.
+name: locanda
+
 services:
+  db:
+    image: mariadb:11.8.6
+    environment:
+      MARIADB_ROOT_PASSWORD: root_locale
+      MARIADB_DATABASE: locanda
+      TZ: Europe/Rome # gli orari salvati sono in ora italiana
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
   web:
     build: .
-    ports:
-      - "8080:80"
-    volumes:
-      # Collega la cartella locale src al server Apache per modifiche in tempo reale
-      - ./src:/var/www/html
-    depends_on:
-      - db
-
-  db:
-    # Versione esatta di MariaDB richiesta dalle specifiche dell'esame
-    image: mariadb:11.8.6
-    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: locanda_di_montagna
-    ports:
-      - "3306:3306"
+      DB_HOST: db
+      DB_NAME: locanda
+      DB_USER: studente
+      DB_PASSWORD: studente_locale
     volumes:
-      # Volume persistente gestito da Docker per i file binari di MariaDB
-      - db_data:/var/lib/mysql
-      # Importazione automatica: esegue lo script SQL locale alla prima accensione
-      - ./database:/docker-entrypoint-initdb.d
+      - .:/var/www/html
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
 
   phpmyadmin:
-    image: phpmyadmin/phpmyadmin
-    ports:
-      - "8081:80"
+    image: phpmyadmin:5.2
     environment:
       PMA_HOST: db
-      PMA_USER: root
-      PMA_PASSWORD: root
+      UPLOAD_LIMIT: 16M
+    ports:
+      - "127.0.0.1:8081:80"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
 volumes:
   db_data:
