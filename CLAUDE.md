@@ -2,7 +2,7 @@
 
 Sito di una locanda (camere, ristorante, attività) per il corso di Tecnologie Web. Contano validità W3C e accessibilità WCAG 2 AA.
 
-Stato al 29/12/2026: pagine in PHP con header e footer comuni, database pronto, contenuti ancora fissi.
+Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
 
 ## Stack
 
@@ -30,12 +30,13 @@ sito/                 l'unica cartella visibile dal web
   php/                file inclusi, non raggiungibili dal browser
     avvio.php         errori, intestazioni HTTP, vociMenu(), immagine(); incluso per primo da ogni pagina
     db.php            configurazione(), db(), transazione()
+    dati.php          letture di camere, attività, menu e news; formati; etichette degli ENUM; campo(), scelta()
     header.php        dal doctype alla breadcrumb; vuole $pagina, $titolo, $descrizione
     footer.php        footer e chiusura della pagina
     config.esempio.php  modello di config.php per il server universitario
   css/mobile-first.css  stili base
   css/desktop.css     solo le differenze da 1024px
-  js/script.js        tema, menu, menu del ristorante
+  js/script.js        tema, menu, menu del ristorante, riepilogo della camera
   resources/          icone SVG; img/ (WebP), fonts/ (woff2)
 db/init/              script eseguiti in ordine a volume vuoto
 db/ISTRUZIONI.md      regole di prenotazione, pagamento e rimborso
@@ -111,6 +112,8 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Ogni campo ha `label`, `name` e, dove serve, `autocomplete`, `required` e un `maxlength` coerente con la colonna.
 - Percorsi relativi senza `/` iniziale: il sito può stare in una sottocartella.
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
+- In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`.
+- Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.
 - Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`.
 
 ### CSS

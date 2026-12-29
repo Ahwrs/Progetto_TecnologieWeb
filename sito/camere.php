@@ -1,6 +1,42 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/php/avvio.php';
+require __DIR__ . '/php/dati.php';
+
+// Ricerca: luce, date e ospiti arrivano dall'indirizzo e sono tutti facoltativi
+$luce = scelta(campo($_GET, 'luce'), LUCI);
+$ospiti = in_array(campo($_GET, 'ospiti'), ['1', '2', '3', '4'], true) ? (int) campo($_GET, 'ospiti') : 2;
+$arrivoCampo = campo($_GET, 'arrivo');
+$partenzaCampo = campo($_GET, 'partenza');
+
+$errori = erroriDate($arrivoCampo, $partenzaCampo);
+$conDate = $errori === [] && $arrivoCampo !== '';
+$arrivo = $conDate ? dataDaCampo($arrivoCampo) : null;
+$partenza = $conDate ? dataDaCampo($partenzaCampo) : null;
+$notti = $conDate ? $arrivo->diff($partenza)->days : 0;
+
+$tipologie = tipologieCamera($luce, $ospiti, $arrivo, $partenza);
+$trovate = count($tipologie);
+$filtrata = $_GET !== [];
+
+if ($errori !== []) {
+    $esito = 'Controlla le date: per ora vedi tutte le camere adatte, anche occupate.';
+} elseif ($trovate === 0) {
+    $esito = 'Nessuna camera libera con queste scelte. Prova con altre date o un\'altra luce.';
+} elseif ($conDate) {
+    $esito = $trovate === 1 ? '1 tipo di camera libero' : "$trovate tipi di camera liberi";
+} else {
+    $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per vedere quali sono liberi.';
+}
+
+// Attributi di un campo data, con il suo eventuale errore
+$attributiData = function (string $nome, string $valore) use ($errori): string {
+    $html = ' value="' . htmlspecialchars($valore) . '"';
+    if (isset($errori[$nome])) {
+        $html .= " aria-invalid=\"true\" aria-describedby=\"errore-$nome\"";
+    }
+    return $html;
+};
 
 $pagina = 'camere';
 $titolo = 'Camere';
@@ -21,6 +57,9 @@ require __DIR__ . '/php/header.php';
                 </div>
             </section>
 
+            <!-- I campi della ricerca stanno in due sezioni e si collegano qui con l'attributo form -->
+            <form id="ricerca-camere" action="camere.php#sezione-prenota" method="get"></form>
+
             <!-- Sezione "Scegli la luce che preferisci" -->
             <section id="sezione-luci">
                 <h2>Scegli la luce che preferisci</h2>
@@ -28,10 +67,10 @@ require __DIR__ . '/php/header.php';
                 <fieldset>
                     <legend id="exposure" class="sr-only">Seleziona l'esposizione preferita</legend>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="est" aria-labelledby="sunrise">
+                        <input type="radio" name="luce" value="est" form="ricerca-camere"<?= $luce === 'est' ? ' checked' : '' ?> aria-labelledby="sunrise">
                         <div class="card-text">
-                            <svg class="sun-icon" aria-hidden="true">
-                                <use href="resources/sunrise.svg"></use>
+                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
+                                <use href="resources/sunrise.svg#icona-alba"></use>
                             </svg>
                             <h3 id="sunrise">Alba sulle cime</h3>
                             <p>Il sole entra presto: ideale per chi si sveglia con la montagna.</p>
@@ -39,10 +78,10 @@ require __DIR__ . '/php/header.php';
                         <?= immagine('resources/img/alba.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="sud" aria-labelledby="midday">
+                        <input type="radio" name="luce" value="sud" form="ricerca-camere"<?= $luce === 'sud' ? ' checked' : '' ?> aria-labelledby="midday">
                         <div class="card-text">
-                            <svg class="sun-icon" aria-hidden="true">
-                                <use href="resources/noon.svg"></use>
+                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
+                                <use href="resources/noon.svg#icona-mezzogiorno"></use>
                             </svg>
                             <h3 id="midday">Luce tutto il giorno</h3>
                             <p>Camera luminosa, anche nelle giornate corte d'inverno.</p>
@@ -50,10 +89,10 @@ require __DIR__ . '/php/header.php';
                         <?= immagine('resources/img/mezzogiorno.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
                     </article>
                     <article class="card">
-                        <input type="radio" name="light-preference" value="ovest" aria-labelledby="sunset">
+                        <input type="radio" name="luce" value="ovest" form="ricerca-camere"<?= $luce === 'ovest' ? ' checked' : '' ?> aria-labelledby="sunset">
                         <div class="card-text">
-                            <svg class="sun-icon" aria-hidden="true">
-                                <use href="resources/sunset.svg"></use>
+                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
+                                <use href="resources/sunset.svg#icona-tramonto"></use>
                             </svg>
                             <h3 id="sunset">Tramonto sui monti</h3>
                             <p>La luce arriva la sera, con i colori più caldi della giornata.</p>
@@ -75,89 +114,57 @@ require __DIR__ . '/php/header.php';
                         <div class="date-inputs">
                             <div class="field">
                                 <label for="arrivo">Arrivo</label>
-                                <input type="date" id="arrivo" name="arrivo" required>
+                                <input type="date" id="arrivo" name="arrivo" form="ricerca-camere" min="<?= date('Y-m-d') ?>"<?= $attributiData('arrivo', $arrivoCampo) ?>>
+                                <?php if (isset($errori['arrivo'])): ?>
+                                    <p class="form-errore" id="errore-arrivo"><?= htmlspecialchars($errori['arrivo']) ?></p>
+                                <?php endif; ?>
                             </div>
                             <div class="field">
                                 <label for="partenza">Partenza</label>
-                                <input type="date" id="partenza" name="partenza" required>
+                                <input type="date" id="partenza" name="partenza" form="ricerca-camere" min="<?= date('Y-m-d', strtotime('tomorrow')) ?>"<?= $attributiData('partenza', $partenzaCampo) ?>>
+                                <?php if (isset($errori['partenza'])): ?>
+                                    <p class="form-errore" id="errore-partenza"><?= htmlspecialchars($errori['partenza']) ?></p>
+                                <?php endif; ?>
                             </div>
                             <div class="field">
                                 <label for="ospiti">Ospiti</label>
-                                <select id="ospiti" name="ospiti">
-                                    <option value="1">1 ospite</option>
-                                    <option value="2" selected>2 ospiti</option>
-                                    <option value="3">3 ospiti</option>
-                                    <option value="4">4 ospiti</option>
+                                <select id="ospiti" name="ospiti" form="ricerca-camere">
+                                    <?php foreach ([1, 2, 3, 4] as $numero): ?>
+                                        <option value="<?= $numero ?>"<?= $numero === $ospiti ? ' selected' : '' ?>><?= $numero === 1 ? '1 ospite' : "$numero ospiti" ?></option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                         </div>
-                        <button type="button" id="aggiorna-disponibilita">Aggiorna</button>
-                        <div id="disponibilita-message" aria-live="polite" class="sr-only"></div>
+                        <button type="submit" id="aggiorna-disponibilita" form="ricerca-camere">Aggiorna</button>
                     </fieldset>
 
                     <!-- Step 2: Scelta della camera -->
                     <fieldset class="rooms">
                         <legend>Camera</legend>
-                        <div id="room-list" aria-live="polite">
-                            <article class="room-card">
-                                <input type="radio" name="camera" id="camera-doppia-comfort" value="doppia-comfort" aria-describedby="desc-doppia-comfort">
-                                <div class="card">
-                                    <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                                    <div class="card-text">
-                                        <span><label for="camera-doppia-comfort">Doppia Comfort</label></span>
-                                        <div id="desc-doppia-comfort">
-                                            <p>Vista sulla valle · sud</p>
-                                            <p>2 ospiti · 20 m² · Bagno privato · Balcone</p>
-                                            <p>€ [prezzo] a notte</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="room-card">
-                                <input type="radio" name="camera" id="camera-doppia-vista-cime" value="doppia-vista-cime" aria-describedby="desc-doppia-vista-cime">
-                                <div class="card">
-                                    <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                                    <div class="card-text">
-                                        <span><label for="camera-doppia-vista-cime">Doppia Vista Cime</label></span>
-                                        <div id="desc-doppia-vista-cime">
-                                            <p>Cime innevate · est</p>
-                                            <p>2 ospiti · 24 m² · Balcone · Camino</p>
-                                            <p>€ [prezzo] a notte</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="room-card">
-                                <input type="radio" name="camera" id="camera-famiglia" value="camera-famiglia" aria-describedby="desc-camera-famiglia">
-                                <div class="card">
-                                    <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                                    <div class="card-text">
-                                        <span><label for="camera-famiglia">Camera Famiglia</label></span>
-                                        <div id="desc-camera-famiglia">
-                                            <p>Vista sul bosco · sud</p>
-                                            <p>Fino a 4 ospiti · 32 m² · Due ambienti</p>
-                                            <p>€ [prezzo] a notte</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                            <article class="room-card">
-                                <input type="radio" name="camera" id="camera-suite" value="suite" aria-describedby="desc-suite">
-                                <div class="card">
-                                    <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                                    <div class="card-text">
-                                        <span><label for="camera-suite">Suite della Locanda</label></span>
-                                        <div id="desc-suite">
-                                            <p>Tramonto sulle cime · ovest</p>
-                                            <p>2-3 ospiti · 40 m² · Camino · Vasca</p>
-                                            <p>€ [prezzo] a notte</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
+                        <p class="esito-ricerca"><?= htmlspecialchars($esito) ?><?php if ($filtrata): ?> <a href="camere.php#sezione-prenota">Togli i filtri</a><?php endif; ?></p>
+                        <div id="room-list">
+                            <?php foreach ($tipologie as $t):
+                                $id = (int) $t['id'];
+                                $prezzo = '€ ' . numeroPrezzo($t['prezzo_base']) . ' a notte';
+                                $totale = $t['totale'] === null ? null : '€ ' . numeroPrezzo($t['totale']);
+                                ?>
+                                <article class="room-card">
+                                    <input type="radio" name="tipologia" id="camera-<?= $id ?>" value="<?= $id ?>" aria-describedby="desc-camera-<?= $id ?>" data-camera="<?= htmlspecialchars($t['nome'] . ', ' . $t['esposizione']) ?>"<?= $totale === null ? '' : ' data-totale="' . htmlspecialchars($totale) . '"' ?>>
+                                    <div class="card">
+                                        <?= immagine($t['foto'] ?? 'resources/img/camere.webp', '', '(min-width: 1024px) 16em, 90vw') ?>
 
+                                        <div class="card-text">
+                                            <h3><label for="camera-<?= $id ?>"><?= htmlspecialchars($t['nome']) ?></label></h3>
+                                            <div id="desc-camera-<?= $id ?>">
+                                                <p><?= htmlspecialchars(LUCI[$t['esposizione']] . ' · ' . $t['esposizione']) ?></p>
+                                                <p>Fino a <?= (int) $t['numero_ospiti'] ?> ospiti · <?= numeroPrezzo($t['superficie_mq']) ?> m² · <?= htmlspecialchars((string) $t['servizi']) ?></p>
+                                                <p><?= $totale === null ? $prezzo : "$totale per " . ($notti === 1 ? '1 notte' : "$notti notti") ?></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
                         </div>
-                        <div id="room-availability-message" aria-live="polite" class="sr-only"></div>
                     </fieldset>
                 </div>
 
@@ -168,29 +175,18 @@ require __DIR__ . '/php/header.php';
                         <dt>Camera</dt>
                         <dd id="summary-camera">-</dd>
                         <dt>Arrivo</dt>
-                        <dd id="summary-arrivo">-</dd>
+                        <dd id="summary-arrivo"><?= $conDate ? dataItaliana($arrivo) : '-' ?></dd>
                         <dt>Partenza</dt>
-                        <dd id="summary-partenza">-</dd>
+                        <dd id="summary-partenza"><?= $conDate ? dataItaliana($partenza) : '-' ?></dd>
                         <dt>Notti</dt>
-                        <dd id="summary-notti">-</dd>
+                        <dd id="summary-notti"><?= $conDate ? $notti : '-' ?></dd>
                         <dt>Ospiti</dt>
-                        <dd id="summary-ospiti">-</dd>
+                        <dd id="summary-ospiti"><?= $ospiti ?></dd>
                         <dt>Totale</dt>
-                        <dd id="summary-totale">€ [totale]</dd>
+                        <dd id="summary-totale">-</dd>
                     </dl>
-                    <fieldset>
-                        <legend>Titolare della prenotazione</legend>
-                        <div class="field">
-                            <label for="nome">Nome</label>
-                            <input type="text" id="nome" name="nome" required>
-                        </div>
-                        <div class="field">
-                            <label for="cognome">Cognome</label>
-                            <input type="text" id="cognome" name="cognome" required>
-                        </div>
-                    </fieldset>
-                    <button type="submit" id="prenota-button">Prenota la camera</button>
-                    <p>Accedi per completare. Cancellazione gratuita secondo le condizioni.</p>
+                    <button type="button" id="prenota-button" aria-describedby="nota-prenotazione" disabled>Prenota la camera</button>
+                    <p id="nota-prenotazione">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                 </div>
             </section>
         </main>

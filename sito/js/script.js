@@ -191,4 +191,28 @@ function setupMenuRistorante() {
     mostra(iniziale === -1 ? 0 : iniziale, false);
 }
 
-document.addEventListener('DOMContentLoaded', setupMenuRistorante);
+/*
+    RIEPILOGO DELLA CAMERA SCELTA
+    Date, notti e ospiti li scrive il server dopo la ricerca. Qui si aggiungono
+    solo la camera e il totale, letti dagli attributi data- del radio.
+*/
+
+function setupRiepilogoCamera() {
+    const elenco = document.getElementById('room-list');
+    if (!elenco) return;
+
+    function aggiorna() {
+        const scelta = elenco.querySelector('input[name="tipologia"]:checked');
+        if (!scelta) return;
+        document.getElementById('summary-camera').textContent = scelta.dataset.camera;
+        document.getElementById('summary-totale').textContent = scelta.dataset.totale || 'Scegli le date';
+    }
+
+    elenco.addEventListener('change', aggiorna);
+    aggiorna(); // il browser può ripristinare la scelta tornando indietro
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setupMenuRistorante();
+    setupRiepilogoCamera();
+});

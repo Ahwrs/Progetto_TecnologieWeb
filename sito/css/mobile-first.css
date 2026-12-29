@@ -160,6 +160,15 @@ a:visited:not(.btn-attivita) {
     color: var(--color-highlight);
 }
 
+/* link dentro un testo */
+.esito-ricerca a,
+#nota-prenotazione a,
+#nota-itinerario a,
+#nota-tavolo a {
+    text-decoration: underline;
+    color: var(--color-accent);
+}
+
 /* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */
 .sr-only,
 .jump-to-content {
@@ -235,13 +244,13 @@ a:visited:not(.btn-attivita) {
 #prenotazione h2,
 .card-text h3,
 .categoria h3,
-.room-card .card-text span,
+.room-card .card-text h3,
 #summary h3 {
     font-size: var(--font-size-md);
 }
 
-.room-card .card-text span {
-    font-family: var(--font-family-heading);
+.room-card .card-text h3 {
+    font-weight: 400;
 }
 
 /* etichetta in maiuscolo sopra il titolo (eyebrow di sezione) */
@@ -317,11 +326,18 @@ a:visited:not(.btn-attivita) {
     text-underline-offset: 0.8em;
 }
 
-/* ----- Pulsanti: stato hover comune ----- */
+/* ----- Pulsanti: stati comuni ----- */
 #prenotazione button[type="submit"]:hover,
 #aggiorna-disponibilita:hover,
 #prenota-button:hover {
     opacity: 0.85;
+}
+
+#prenotazione button:disabled,
+#prenota-button:disabled,
+.btn-attivita:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* ==========================================================================
@@ -1335,6 +1351,9 @@ fieldset .card input[type="radio"] {
     z-index: 10;
     width: 100%;
     height: 100%;
+    -webkit-appearance: none;
+    appearance: none; /* il radio nativo è tondo: gli angoli della card non sarebbero cliccabili */
+    border-radius: 0;
     opacity: 0;
     cursor: pointer;
 }
@@ -1444,6 +1463,16 @@ fieldset .card:has(input:focus-visible) {
     margin-top: 1em;
 }
 
+.esito-ricerca {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.date-inputs .form-errore {
+    margin-top: 0.3em;
+    font-size: var(--font-size-sm);
+}
+
 #room-list {
     display: flex;
     flex-direction: column;
@@ -1472,7 +1501,7 @@ fieldset .card:has(input:focus-visible) {
     transition: border-color 0.3s ease;
 }
 
-/* l'etichetta del titolo (dentro lo span del titolo) si estende su tutta la card:
+/* l'etichetta del titolo si estende su tutta la card:
    un clic in un punto qualsiasi seleziona la camera (il radio resta quello nascosto sopra) */
 .room-card .card-text label::after {
     content: "";
@@ -1497,10 +1526,6 @@ fieldset .card:has(input:focus-visible) {
 
 .room-card .card-text {
     padding: 1em;
-}
-
-.room-card .card-text h3 {
-    margin: 0 0 0.25em;
 }
 
 .room-card .card-text p {
@@ -1643,11 +1668,7 @@ fieldset .card:has(input:focus-visible) {
     flex-shrink: 0;
     width: 1.4em;
     height: 1.4em;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
 }
 
 /* ----- Filtri (stessi campi con etichetta sul bordo di "Date e ospiti") ----- */
@@ -1728,8 +1749,8 @@ fieldset .card:has(input:focus-visible) {
     font-size: var(--font-size-sm);
 }
 
-/* il pulsante di ogni card sta in un modulo: va in fondo alla card */
-.attivita-grid .card-text form {
+/* il pulsante va in fondo alla card */
+.attivita-grid .card-text .azione {
     margin-top: auto;
 }
 
@@ -1770,7 +1791,8 @@ fieldset .card:has(input:focus-visible) {
     cursor: pointer;
 }
 
-.btn-attivita:hover {
+.btn-attivita:hover:enabled,
+a.btn-attivita:hover {
     opacity: 0.85;
 }
 
