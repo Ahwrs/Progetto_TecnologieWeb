@@ -2,7 +2,7 @@
 
 Sito di una locanda (camere, ristorante, attività) per il corso di Tecnologie Web. Contano validità W3C e accessibilità WCAG 2 AA.
 
-Stato al 29/12/2026: frontend statico, database pronto, backend da scrivere.
+Stato al 29/12/2026: pagine in PHP con header e footer comuni, database pronto, contenuti ancora fissi.
 
 ## Stack
 
@@ -16,23 +16,27 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 
 ## Comandi
 
-- Avvio: `docker compose up -d --build`. Il rebuild serve solo se cambiano `Dockerfile` o `docker/`; il resto è montato.
+- Avvio: `docker compose up -d --build`. Il rebuild serve solo se cambiano `Dockerfile` o `docker/`; `sito/` è montata in sola lettura.
 - Reset del DB: `docker compose down -v`, poi l'avvio. **Cancella tutti i dati locali.** L'utente `claude_reader` usato da MCP torna solo se c'è lo script locale `db/init/91_claude_reader.sql`.
 - Sintassi PHP: `docker exec locanda-web-1 php -l /var/www/html/php/db.php` (da Git Bash anteporre `MSYS_NO_PATHCONV=1`).
-- Prova dell'ambiente: http://localhost:8080/php/test.php
-- CSS: `npx stylelint "css/*.css"` (regole in `.stylelintrc.json`).
+- Errori PHP: `docker compose logs web`. Il visitatore vede solo un messaggio generico.
+- CSS: `npx stylelint "sito/css/*.css"` (regole in `.stylelintrc.json`).
 
 ## Cartelle
 
 ```
-index.html            home
-html/                 accesso, registrazione, camere, ristorante, attivita
-css/mobile-first.css  stili base
-css/desktop.css       solo le differenze da 1024px
-js/script.js          tema, menu, menu del ristorante
-resources/            icone SVG; immagini in resources/img/
-php/db.php            db() e transazione()
-php/test.php          prova dell'ambiente, da non pubblicare
+sito/                 l'unica cartella visibile dal web
+  *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione
+  php/                file inclusi, non raggiungibili dal browser
+    avvio.php         errori, intestazioni HTTP, vociMenu(), immagine(); incluso per primo da ogni pagina
+    db.php            configurazione(), db(), transazione()
+    header.php        dal doctype alla breadcrumb; vuole $pagina, $titolo, $descrizione
+    footer.php        footer e chiusura della pagina
+    config.esempio.php  modello di config.php per il server universitario
+  css/mobile-first.css  stili base
+  css/desktop.css     solo le differenze da 1024px
+  js/script.js        tema, menu, menu del ristorante
+  resources/          icone SVG; img/ (WebP), fonts/ (woff2)
 db/init/              script eseguiti in ordine a volume vuoto
 db/ISTRUZIONI.md      regole di prenotazione, pagamento e rimborso
 docker/               apache.conf, php.ini
@@ -91,7 +95,8 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 ### PHP
 - `declare(strict_types=1);` in testa, tipi su parametri e valori di ritorno, array `[]`.
 - Prima la logica, poi l'HTML. Nei template `foreach (...): ... endforeach;`.
-- Connessione solo con `require __DIR__ . '/db.php';` e `db()`.
+- Ogni pagina inizia con `require __DIR__ . '/php/avvio.php';`, che carica anche `db()`. Avvisi e notice diventano eccezioni.
+- Ogni file nuovo in `sito/` è pubblico; i file da includere vanno in `sito/php/`. Nessuno script, stile o font esterno: la CSP li blocca, come gli attributi `style`.
 - Query con dati variabili solo con prepared statement. Non ripetere lo stesso segnaposto in una query: con `EMULATE_PREPARES=false` dà errore HY093. Usare `:a1`, `:a2`.
 - Scritture multiple in `transazione(fn (PDO $pdo) => ...)`, mai annidata.
 - Output sempre con `htmlspecialchars()`; numeri con cast.
@@ -104,7 +109,9 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - `lang="it"`; parole straniere in `<span lang="en">`.
 - `alt=""` per le immagini decorative; `aria-current="page"` sulla voce di menu corrente, senza link.
 - Ogni campo ha `label`, `name` e, dove serve, `autocomplete`, `required` e un `maxlength` coerente con la colonna.
-- Header e footer sono copiati in sei pagine: finché non diventano include, ogni modifica va riportata in tutte, correggendo i percorsi relativi (la home è nella radice, le altre in `html/`).
+- Percorsi relativi senza `/` iniziale: il sito può stare in una sottocartella.
+- Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
+- Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`.
 
 ### CSS
 - Mobile-first con un solo breakpoint a 1024px, applicato con `media` sul `<link>`.

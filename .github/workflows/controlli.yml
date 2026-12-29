@@ -1,5 +1,4 @@
 # Controlli automatici sulle pull request verso main.
-# La validazione dell'HTML è in html-validate.yml.
 name: Controlli
 
 on:
@@ -11,18 +10,6 @@ permissions:
   contents: read
 
 jobs:
-  # Pagine, immagini e ancore (#id) inesistenti. Non controlla i siti esterni.
-  # Le pagine ancora da creare sono elencate in .lycheeignore
-  link:
-    name: Link e ancore
-    if: false
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: lycheeverse/lychee-action@v2
-        with:
-          args: --offline --include-fragments --no-progress html/*.html
-
   # Proprietà scritte male o ripetute. Regole in .stylelintrc.json
   css:
     name: CSS
@@ -33,10 +20,9 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save stylelint@18.2.0 stylelint-config-recommended@19.1.0
-      - run: npx stylelint "css/*.css"
+      - run: npx stylelint "sito/css/*.css"
 
   # Errori di sintassi, con la stessa versione di PHP del Dockerfile.
-  # Finché non ci sono file .php il controllo passa
   php:
     name: Sintassi PHP
     runs-on: ubuntu-latest
@@ -69,12 +55,14 @@ jobs:
       - name: Camere
         run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 locanda < db/init/03_camere.sql
 
-  # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema predefinito.
-  # Non sostituisce le prove a mano con tastiera e screen reader
-  accessibilita:
-    name: Accessibilità
+  # Avvia il sito con Docker e controlla le pagine generate da PHP
+  sito:
+    name: HTML, link e accessibilità
     runs-on: ubuntu-latest
     env:
+      PAGINE: index camere ristorante attivita accesso registrazione
+      VALIDATORE: ghcr.io/validator/validator@sha256:4bf1a4d1f44dc2cd5efc1ac7c411c701e7dc60f44d6bb36f2e05162128cddc3a
+      LYCHEE: lycheeverse/lychee@sha256:8ee9f98d9812310c5b20b14b8f805df0360acce988ea3cb50fcb3a6a8505643f
       # usa il Chrome già installato sul server di GitHub
       PUPPETEER_SKIP_DOWNLOAD: "true"
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
@@ -83,9 +71,23 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm install --no-save pa11y-ci@5.0.0
-      - name: Avvia il sito e controlla ogni pagina
+      - name: Avvia il sito
         run: |
-          python3 -m http.server 8000 > /dev/null 2>&1 &
-          curl --silent --output /dev/null --retry 10 --retry-delay 1 --retry-connrefused http://localhost:8000/
-          npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8000/%s ' html/*.html)
+          docker compose up -d --build --wait db web
+          curl --fail --silent --output /dev/null --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8080/index.php
+      - name: HTML valido (validatore W3C)
+        run: docker run --rm --network locanda_default "$VALIDATORE" vnu --errors-only $(printf 'http://web/%s.php ' $PAGINE)
+      # Pagine, immagini e ancore (#id) inesistenti. Eccezioni in .lycheeignore
+      - name: Link e ancore
+        if: always()
+        run: docker run --rm --network locanda_default -v "$PWD/.lycheeignore:/.lycheeignore:ro" -w / "$LYCHEE" --no-progress --include-fragments $(printf 'http://web/%s.php ' $PAGINE)
+      # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema predefinito.
+      # Non sostituisce le prove a mano con tastiera e screen reader
+      - name: Accessibilità
+        if: always()
+        run: |
+          npm install --no-save pa11y-ci@5.0.0
+          npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8080/%s.php ' $PAGINE)
+      - name: Log del sito
+        if: failure()
+        run: docker compose logs web
