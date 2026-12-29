@@ -117,6 +117,7 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Disponibilità, pagamenti e rimborsi: seguire `db/ISTRUZIONI.md`.
 
 ### HTML
+- Un pulsante che apre un menu sta subito prima del menu, con `aria-expanded` e un'etichetta che non cambia.
 - `lang="it"`; parole straniere in `<span lang="en">`.
 - `alt=""` per le immagini decorative; `aria-current="page"` sulla voce di menu corrente, senza link.
 - Ogni campo ha `label`, `name` e, dove serve, `autocomplete`, `required` e un `maxlength` coerente con la colonna.
@@ -131,10 +132,12 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Classi in kebab-case. Colori, font e raggi solo tramite variabili (`--color-*`, `--font-size-*`, `--font-family-*`, `--radius`).
 - Temi con `data-theme="dark|light"` su `<html>`; ogni colore va definito e controllato in entrambi.
 - Rispettare sezioni numerate e ordine delle proprietà descritti in testa ai file.
+- Ciò che funziona solo con JavaScript si mostra o si nasconde con la classe `.js`, che `script.js` aggiunge subito a `<html>`.
+- `scroll-padding-top` di `html` deve restare maggiore dell'altezza dell'header, altrimenti copre i titoli raggiunti con un'ancora.
 - Attenzione: `desktop.css` riporta `box-sizing` a `content-box`.
 
 ### JavaScript
 - Vanilla, `const`/`let`, camelCase, apici singoli, punto e virgola.
-- Una funzione `setupX()` per componente, con uscita anticipata se l'elemento non c'è.
+- Una funzione `setupX()` per componente, con uscita anticipata se l'elemento non c'è. Si chiamano tutte dall'unico `DOMContentLoaded`, in fondo al file.
 - `js/script.js` va nel `<head>` senza `defer`, per applicare il tema prima del disegno della pagina.
 - Testo inserito con `textContent`, non `innerHTML`. Le funzioni essenziali devono restare usabili senza JavaScript.
