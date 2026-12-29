@@ -35,6 +35,8 @@ header('X-Frame-Options: DENY');
 header('Referrer-Policy: same-origin');
 
 require __DIR__ . '/db.php';
+require __DIR__ . '/moduli.php';
+require __DIR__ . '/utenti.php';
 
 const TELEFONO = '+390465123456';
 

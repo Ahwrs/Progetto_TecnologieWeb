@@ -13,6 +13,7 @@
    9. Pagina camere
    10. Pagina attività
    11. Pagine accesso e registrazione
+   12. Pagine di solo testo
 
    Gli stili desktop (da 1024px) sono in desktop.css, caricato dopo questo file.
 
@@ -164,7 +165,9 @@ a:visited:not(.btn-attivita) {
 .esito-ricerca a,
 #nota-prenotazione a,
 #nota-itinerario a,
-#nota-tavolo a {
+#nota-tavolo a,
+.form-scelta a,
+.pagina-testo a {
     text-decoration: underline;
     color: var(--color-accent);
 }
@@ -536,22 +539,29 @@ a:has(> .logo) {
 }
 
 /* menu utente: voci a tutta larghezza */
-#user-menu li a {
+#user-menu li a,
+#user-menu .btn-uscita {
     display: block;
+    width: 100%;
     padding: 0.4em 1em;
     font-size: var(--font-size-sm);
+    text-align: start;
     text-decoration: none;
     color: var(--color-text);
     transition: background-color 0.2s ease;
 }
 
 #user-menu li a:hover,
-#user-menu li a:focus {
+#user-menu li a:focus,
+#user-menu .btn-uscita:hover,
+#user-menu .btn-uscita:focus {
     background-color: var(--color-border);
 }
 
-/* pagina corrente: non è un link, quindi riprende le misure delle altre voci */
-#user-menu .current-link {
+/* pagina corrente e nome dell'utente: non sono link, quindi riprendono le misure delle altre voci */
+#user-menu .current-link,
+#user-menu .nome-utente {
+    overflow-wrap: anywhere;
     padding: 0.4em 1em;
     font-size: var(--font-size-sm);
     font-weight: 600;
@@ -560,6 +570,17 @@ a:has(> .logo) {
 #user-menu li:nth-child(3) {
     margin-top: 3em;
     border-top: 1px solid var(--color-accent);
+}
+
+/* uscita: è un pulsante, ma si presenta come le altre voci */
+.btn-uscita {
+    padding: 0;
+    font: inherit;
+    line-height: inherit;
+    color: var(--color-text);
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 /* menu di navigazione: voci in colonna */
@@ -1278,13 +1299,14 @@ footer a {
     color: var(--color-text);
 }
 
-footer a:hover {
+footer a:hover,
+footer .btn-uscita:hover {
     text-decoration: underline;
     text-decoration-thickness: 10%;
     text-underline-offset: 0.5em;
 }
 
-.nav-footer .current-footer {
+footer .current-footer {
     font-weight: 600;
     text-decoration: underline;
     text-decoration-color: var(--color-accent);
@@ -2040,6 +2062,29 @@ a.btn-attivita {
     color: var(--color-error);
 }
 
+.form-campo .form-errore,
+.form-scelta .form-errore,
+.form-nota {
+    margin-top: 0.3em;
+    font-size: var(--font-size-sm);
+}
+
+.form-nota {
+    color: var(--color-text-secondary);
+}
+
+.form-scelta {
+    font-size: var(--font-size-sm);
+}
+
+.form-scelta input {
+    width: 1.2em;
+    height: 1.2em;
+    margin-right: 0.4em;
+    vertical-align: middle;
+    accent-color: var(--color-accent);
+}
+
 /* campi con l'etichetta sul bordo e lo sfondo più scuro del riquadro,
    come quelli della pagina camere */
 .form-campo {
@@ -2116,4 +2161,37 @@ a.btn-attivita {
 .pagina-form > p a:hover,
 .pagina-form > p a:focus-visible {
     text-decoration: underline;
+}
+
+/* ==========================================================================
+   12. PAGINE DI SOLO TESTO (privacy, accessibilità)
+   ========================================================================== */
+
+.pagina-testo {
+    max-width: 45em;
+    margin: 0 auto;
+    padding: 5em 1em 3em; /* in alto: spazio per la breadcrumb, che è absolute */
+}
+
+.pagina-testo h1 {
+    margin-bottom: 0.5em;
+    font-size: var(--font-size-xxl);
+    line-height: 1.1;
+}
+
+.pagina-testo h2 {
+    margin: 1.5em 0 0.5em;
+    font-size: var(--font-size-md);
+}
+
+.pagina-testo p {
+    margin-bottom: 1em;
+}
+
+.pagina-testo ul {
+    padding-left: 1.2em;
+}
+
+.pagina-testo li {
+    margin-bottom: 0.5em;
 }

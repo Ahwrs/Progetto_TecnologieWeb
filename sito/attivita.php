@@ -128,8 +128,10 @@ require __DIR__ . '/php/header.php';
                         <h2 id="itinerario-title">Il tuo itinerario</h2>
                         <p class="descrizione">Per prenotare le attività servono un account e un soggiorno confermato: la data deve cadere nei giorni del soggiorno.</p>
                         <p class="avviso" id="nota-itinerario">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
-                        <a class="btn-attivita" href="accesso.php">Accedi</a>
-                        <a class="btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
+                        <?php if (utenteCorrente() === null): ?>
+                            <a class="btn-attivita" href="accesso.php?ritorno=attivita">Accedi</a>
+                            <a class="btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
+                        <?php endif; ?>
                     </div>
                 </section>
             </div>

@@ -42,20 +42,7 @@ const CATEGORIE_MENU = [
 
 const NOTTI_MASSIME = 30;
 
-// ---------- Valori ricevuti dai moduli ----------
-
-// Testo di un campo, senza spazi ai lati. Vuoto se manca o se arriva un elenco.
-function campo(array $valori, string $nome): string
-{
-    $valore = $valori[$nome] ?? '';
-    return is_string($valore) ? trim($valore) : '';
-}
-
-// Il valore, se è una chiave di $ammessi; altrimenti null.
-function scelta(string $valore, array $ammessi): ?string
-{
-    return array_key_exists($valore, $ammessi) ? $valore : null;
-}
+// ---------- Date dei moduli ----------
 
 // Data nel formato dei campi type="date"; null se non esiste.
 function dataDaCampo(string $valore): ?DateTimeImmutable
