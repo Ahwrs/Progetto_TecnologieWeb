@@ -1,1 +1,27 @@
+# Segreti e file solo locali
+.env
+.mcp.json
+sito/php/config.php
+db/init/91_claude_reader.sql
+.claude/
+AUDIT.md
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
 *.code-workspace
+*.swp
+
+# Strumenti
+node_modules/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+*.tmp
+*.bak

@@ -1,8 +1,4 @@
-# Usa il branch 8.4 ufficiale (copre la versione 8.4.27 del server universitario)
-FROM php:8.4-apache
-
-# Installa le estensioni PDO e MySQLi necessarie per comunicare con MariaDB
-RUN docker-php-ext-install mysqli pdo pdo_mysql
-
-# Imposta la cartella di lavoro predefinita per i successivi comandi
-WORKDIR /var/www/html
+FROM php:8.4.27-apache-trixie
+RUN docker-php-ext-install pdo_mysql && a2enmod rewrite
+COPY docker/php.ini /usr/local/etc/php/conf.d/locanda.ini
+COPY docker/apache.conf /etc/apache2/conf-enabled/zz-locanda.conf

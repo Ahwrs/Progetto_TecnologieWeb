@@ -54,6 +54,7 @@ jobs:
         image: mariadb:11.8.6
         env:
           MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: locanda
         options: >-
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s
@@ -61,10 +62,12 @@ jobs:
           --health-retries=20
     steps:
       - uses: actions/checkout@v7
-      - name: Tabelle (migration.sql)
-        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 < database/migration.sql
-      - name: Dati di prova (seed.sql)
-        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 < database/seed.sql
+      - name: Tabelle
+        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 locanda < db/init/01_schema.sql
+      - name: Dati di base
+        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 locanda < db/init/02_dati_base.sql
+      - name: Camere
+        run: docker exec -i ${{ job.services.db.id }} mariadb -uroot -proot --default-character-set=utf8mb4 locanda < db/init/03_camere.sql
 
   # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema predefinito.
   # Non sostituisce le prove a mano con tastiera e screen reader
