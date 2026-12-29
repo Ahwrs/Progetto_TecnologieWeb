@@ -92,10 +92,10 @@ $home = $pagina === 'index';
         <nav aria-label="Percorso" id="breadcrumb">
             <ol>
                 <?php if ($home): ?>
-                    <li><span lang="en">Home</span></li>
+                    <li aria-current="page"><span lang="en">Home</span></li>
                 <?php else: ?>
                     <li><a href="index.php"><span lang="en">Home</span></a></li>
-                    <li><?= htmlspecialchars($titolo) ?></li>
+                    <li aria-current="page"><?= htmlspecialchars($titolo) ?></li>
                 <?php endif; ?>
             </ol>
         </nav>

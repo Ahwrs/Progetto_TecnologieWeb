@@ -96,6 +96,7 @@ footer {
 /* ----- Elenchi: menu del ristorante, news, camere, attività ----- */
 .categoria ul,
 .attivita-grid,
+.summary-elenco,
 .meta {
     padding: 0;
     list-style: none;

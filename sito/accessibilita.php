@@ -16,6 +16,7 @@ require __DIR__ . '/php/header.php';
                 <li>Un collegamento all'inizio di ogni pagina porta subito al contenuto.</li>
                 <li>Menu, ricerche e moduli funzionano da tastiera.</li>
                 <li>Ogni campo ha un'etichetta, e gli errori sono scritti accanto al campo a cui si riferiscono.</li>
+                <li>Durata, difficoltà, ingredienti e altri dati brevi hanno un'etichetta letta dagli <span lang="en">screen reader</span>.</li>
                 <li>I colori hanno un contrasto sufficiente sia nel tema scuro sia in quello chiaro.</li>
                 <li>Le pagine si adattano allo schermo e al testo ingrandito.</li>
                 <li>La ricerca delle camere, i filtri delle attività e il menu del ristorante funzionano anche senza JavaScript.</li>

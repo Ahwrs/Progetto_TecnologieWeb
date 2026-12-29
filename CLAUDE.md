@@ -30,7 +30,7 @@ sito/                 l'unica cartella visibile dal web
                       privacy, accessibilita; sicurezza (da collegati), verifica (secondo passaggio);
                       uscita (solo POST, senza pagina)
   php/                file inclusi, non raggiungibili dal browser
-    avvio.php         errori, intestazioni HTTP, vociMenu(), immagine(); incluso per primo da ogni pagina
+    avvio.php         errori, intestazioni HTTP, vociMenu(), risorsa(), immagine(); incluso per primo da ogni pagina
     db.php            configurazione(), db(), transazione()
     moduli.php        campo(), scelta(), campoCsrf(), csrfValido(), attributiCampo(), erroreCampo(), reindirizza()
     utenti.php        sessione, utenteCorrente(), accedi(), esci(), limite ai tentativi
@@ -121,8 +121,11 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Un pulsante che apre un menu sta subito prima del menu, con `aria-expanded` e un'etichetta che non cambia.
 - `lang="it"`; parole straniere in `<span lang="en">`.
 - `alt=""` per le immagini decorative; `aria-current="page"` sulla voce di menu corrente, senza link.
+- Dati brevi (durata, difficoltà, ingredienti) con un'etichetta in `.sr-only`. Le unità abbreviate vanno in `aria-hidden="true"`, con accanto la forma estesa in `.sr-only`.
+- In una scheda il titolo viene prima di tipo e data; l'ordine a schermo si cambia con `order` nel CSS.
 - Ogni campo ha `label`, `name` e, dove serve, `autocomplete`, `required` e un `maxlength` coerente con la colonna.
 - Percorsi relativi senza `/` iniziale: il sito può stare in una sottocartella.
+- CSS e script si collegano con `risorsa()`, che aggiunge la data di modifica: senza, il browser può usare la copia vecchia.
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
 - In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`.
 - Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.

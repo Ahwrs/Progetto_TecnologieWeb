@@ -48,6 +48,12 @@ require __DIR__ . '/php/header.php';
                             <polyline points="15 5 8 12 15 19"></polyline>
                         </svg>
                     </button>
+                    <!-- Freccia successivo -->
+                    <button type="button" class="menu-freccia menu-next" aria-label="Categoria successiva">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 5 16 12 9 19"></polyline>
+                        </svg>
+                    </button>
                     <!-- Varie sezioni del menu -->
                     <div class="menu-categorie">
                         <?php foreach ($menu as $categoria => $voci): ?>
@@ -58,7 +64,13 @@ require __DIR__ . '/php/header.php';
                                         <li>
                                             <p class="piatto"><span class="nome-piatto"><?= htmlspecialchars($voce['nome']) ?></span><span class="prezzo"><?= numeroPrezzo($voce['prezzo']) ?>€</span></p>
                                             <?php if ($voce['descrizione'] !== null): ?>
-                                                <p class="descrizione"><?= htmlspecialchars($voce['descrizione']) ?></p>
+                                                <?php if ($categoria !== 'bevande'): ?>
+                                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span><?= htmlspecialchars($voce['descrizione']) ?></p>
+                                                <?php elseif (str_ends_with($voce['descrizione'], ' cl')): ?>
+                                                    <p class="descrizione"><span class="sr-only"><?= htmlspecialchars(substr($voce['descrizione'], 0, -2)) ?>centilitri</span><span aria-hidden="true"><?= htmlspecialchars($voce['descrizione']) ?></span></p>
+                                                <?php else: ?>
+                                                    <p class="descrizione"><?= htmlspecialchars($voce['descrizione']) ?></p>
+                                                <?php endif; ?>
                                             <?php endif; ?>
                                         </li>
                                     <?php endforeach; ?>
@@ -66,13 +78,6 @@ require __DIR__ . '/php/header.php';
                             </section>
                         <?php endforeach; ?>
                     </div>
-                    <!-- Freccia successivo -->
-                    <button type="button" class="menu-freccia menu-next" aria-label="Categoria successiva">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="9 5 16 12 9 19"></polyline>
-                        </svg>
-                    </button>
-                    <p class="sr-only" id="menu-stato" aria-live="polite"></p>
                 </div>
 
                 <!-- Riquadro sotto il menu -->
@@ -89,6 +94,7 @@ require __DIR__ . '/php/header.php';
                         <div class="news-lista" tabindex="0" role="region" aria-labelledby="titolo-news">
                             <?php foreach ($notizie as $n): ?>
                                 <article class="news-item">
+                                    <h3><?= htmlspecialchars($n['titolo']) ?></h3>
                                     <?php if ($n['data_dal'] !== null): ?>
                                         <p class="news-date">
                                             <time datetime="<?= $n['data_dal'] ?>"><?= dataItaliana(new DateTimeImmutable($n['data_dal'])) ?></time>
@@ -97,7 +103,6 @@ require __DIR__ . '/php/header.php';
                                             <?php endif; ?>
                                         </p>
                                     <?php endif; ?>
-                                    <h3><?= htmlspecialchars($n['titolo']) ?></h3>
                                     <p><?= htmlspecialchars($n['testo']) ?></p>
                                 </article>
                             <?php endforeach; ?>
