@@ -2,7 +2,7 @@
 
 Sito di una locanda (camere, ristorante, attività) per il corso di Tecnologie Web. Contano validità W3C e accessibilità WCAG 2 AA.
 
-Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
+Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database, registrazione e accesso funzionanti. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
 
 ## Stack
 
@@ -26,11 +26,14 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 
 ```
 sito/                 l'unica cartella visibile dal web
-  *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione
+  *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione,
+                      privacy, accessibilita; uscita (solo POST, senza pagina)
   php/                file inclusi, non raggiungibili dal browser
     avvio.php         errori, intestazioni HTTP, vociMenu(), immagine(); incluso per primo da ogni pagina
     db.php            configurazione(), db(), transazione()
-    dati.php          letture di camere, attività, menu e news; formati; etichette degli ENUM; campo(), scelta()
+    moduli.php        campo(), scelta(), campoCsrf(), csrfValido(), attributiCampo(), erroreCampo(), reindirizza()
+    utenti.php        sessione, utenteCorrente(), accedi(), esci(), limite ai tentativi
+    dati.php          letture di camere, attività, menu e news; formati; etichette degli ENUM
     header.php        dal doctype alla breadcrumb; vuole $pagina, $titolo, $descrizione
     footer.php        footer e chiusura della pagina
     config.esempio.php  modello di config.php per il server universitario
@@ -96,13 +99,15 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 ### PHP
 - `declare(strict_types=1);` in testa, tipi su parametri e valori di ritorno, array `[]`.
 - Prima la logica, poi l'HTML. Nei template `foreach (...): ... endforeach;`.
-- Ogni pagina inizia con `require __DIR__ . '/php/avvio.php';`, che carica anche `db()`. Avvisi e notice diventano eccezioni.
+- Ogni pagina inizia con `require __DIR__ . '/php/avvio.php';`, che carica anche `db.php`, `moduli.php` e `utenti.php`; `dati.php` si include a parte. Avvisi e notice diventano eccezioni.
 - Ogni file nuovo in `sito/` è pubblico; i file da includere vanno in `sito/php/`. Nessuno script, stile o font esterno: la CSP li blocca, come gli attributi `style`.
 - Query con dati variabili solo con prepared statement. Non ripetere lo stesso segnaposto in una query: con `EMULATE_PREPARES=false` dà errore HY093. Usare `:a1`, `:a2`.
 - Scritture multiple in `transazione(fn (PDO $pdo) => ...)`, mai annidata.
 - Output sempre con `htmlspecialchars()`; numeri con cast.
-- Ogni POST: token CSRF confrontato con `hash_equals`, validazione lato server, redirect dopo il successo.
-- Password con `password_hash` e `password_verify`; `session_regenerate_id(true)` al login.
+- Ogni POST: `campoCsrf()` nel modulo e `csrfValido()` prima di agire, validazione lato server, `reindirizza()` dopo il successo.
+- Errori accanto ai campi con `attributiCampo()` ed `erroreCampo()`.
+- Utente collegato solo da `utenteCorrente()`, che rilegge ruolo e stato dal DB. La sessione si apre solo dove serve: chi visita e basta non riceve cookie.
+- Password con `password_hash` e `password_verify`; login solo tramite `accedi()`, che rigenera la sessione. Prima di verificare una password o un codice chiamare `nuovoTentativo()`.
 - Ruolo admin e proprietario della risorsa verificati lato server a ogni richiesta.
 - Disponibilità, pagamenti e rimborsi: seguire `db/ISTRUZIONI.md`.
 

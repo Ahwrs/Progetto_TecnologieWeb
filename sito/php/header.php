@@ -15,7 +15,8 @@ $menuPrincipale = [
     'ristorante' => 'Ristorante',
     'attivita' => 'Attività',
 ];
-$menuUtente = [
+$utente = utenteCorrente();
+$menuUtente = $utente !== null ? [] : [
     'accesso' => 'Accedi',
     'registrazione' => 'Registrati',
 ];
@@ -78,7 +79,13 @@ $home = $pagina === 'index';
 
             <nav class="header-menu" id="user-menu" aria-label="Menù utente">
                 <ul>
+                    <?php if ($utente !== null): ?>
+                        <li class="nome-utente"><?= htmlspecialchars($utente['nome']) ?></li>
+                    <?php endif; ?>
                     <?= vociMenu($menuUtente, $pagina, 'current-link') ?>
+                    <?php if ($utente !== null): ?>
+                        <li><?= pulsanteUscita() ?></li>
+                    <?php endif; ?>
                 </ul>
             </nav>
         </header>

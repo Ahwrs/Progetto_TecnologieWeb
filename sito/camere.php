@@ -29,15 +29,6 @@ if ($errori !== []) {
     $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per vedere quali sono liberi.';
 }
 
-// Attributi di un campo data, con il suo eventuale errore
-$attributiData = function (string $nome, string $valore) use ($errori): string {
-    $html = ' value="' . htmlspecialchars($valore) . '"';
-    if (isset($errori[$nome])) {
-        $html .= " aria-invalid=\"true\" aria-describedby=\"errore-$nome\"";
-    }
-    return $html;
-};
-
 $pagina = 'camere';
 $titolo = 'Camere';
 $descrizione = 'Le camere della Locanda di Montagna: scegli la luce che preferisci, le date e il numero di ospiti.';
@@ -114,17 +105,15 @@ require __DIR__ . '/php/header.php';
                         <div class="date-inputs">
                             <div class="field">
                                 <label for="arrivo">Arrivo</label>
-                                <input type="date" id="arrivo" name="arrivo" form="ricerca-camere" min="<?= date('Y-m-d') ?>"<?= $attributiData('arrivo', $arrivoCampo) ?>>
-                                <?php if (isset($errori['arrivo'])): ?>
-                                    <p class="form-errore" id="errore-arrivo"><?= htmlspecialchars($errori['arrivo']) ?></p>
-                                <?php endif; ?>
+                                <input type="date" id="arrivo" name="arrivo" form="ricerca-camere" min="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($arrivoCampo) ?>"<?= attributiCampo($errori, 'arrivo') ?>>
+                                <?= erroreCampo($errori, 'arrivo') ?>
+
                             </div>
                             <div class="field">
                                 <label for="partenza">Partenza</label>
-                                <input type="date" id="partenza" name="partenza" form="ricerca-camere" min="<?= date('Y-m-d', strtotime('tomorrow')) ?>"<?= $attributiData('partenza', $partenzaCampo) ?>>
-                                <?php if (isset($errori['partenza'])): ?>
-                                    <p class="form-errore" id="errore-partenza"><?= htmlspecialchars($errori['partenza']) ?></p>
-                                <?php endif; ?>
+                                <input type="date" id="partenza" name="partenza" form="ricerca-camere" min="<?= date('Y-m-d', strtotime('tomorrow')) ?>" value="<?= htmlspecialchars($partenzaCampo) ?>"<?= attributiCampo($errori, 'partenza') ?>>
+                                <?= erroreCampo($errori, 'partenza') ?>
+
                             </div>
                             <div class="field">
                                 <label for="ospiti">Ospiti</label>

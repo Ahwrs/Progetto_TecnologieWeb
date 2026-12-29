@@ -60,7 +60,7 @@ jobs:
     name: HTML, link e accessibilità
     runs-on: ubuntu-latest
     env:
-      PAGINE: index camere ristorante attivita accesso registrazione
+      PAGINE: index camere ristorante attivita accesso registrazione privacy accessibilita
       VALIDATORE: ghcr.io/validator/validator@sha256:4bf1a4d1f44dc2cd5efc1ac7c411c701e7dc60f44d6bb36f2e05162128cddc3a
       LYCHEE: lycheeverse/lychee@sha256:8ee9f98d9812310c5b20b14b8f805df0360acce988ea3cb50fcb3a6a8505643f
       # usa il Chrome già installato sul server di GitHub
