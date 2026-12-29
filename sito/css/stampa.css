@@ -1,0 +1,131 @@
+/* ==========================================================================
+   LA LOCANDA DI MONTAGNA - stili per la stampa
+
+   Caricato con media="print": a schermo non ha effetto. Gli altri due fogli
+   valgono solo a schermo, quindi qui si parte dagli stili del browser.
+   ========================================================================== */
+
+@page {
+    margin: 2cm;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.4;
+    color: #000;
+    background-color: #FFF;
+}
+
+h1, h2, h3 {
+    margin: 1em 0 0.3em;
+    line-height: 1.2;
+    break-after: avoid;
+}
+
+h1 {
+    font-size: 20pt;
+}
+
+h2 {
+    font-size: 15pt;
+}
+
+h3 {
+    font-size: 12pt;
+}
+
+p,
+ul,
+ol,
+dl {
+    margin: 0.3em 0;
+}
+
+a {
+    color: #000;
+}
+
+/* ----- Ciò che sulla carta non serve: menu, comandi, immagini decorative ----- */
+.jump-to-content,
+.header-menu,
+.header-button,
+#breadcrumb,
+.menu-nav,
+.menu-freccia,
+.sr-only,
+.nav-footer nav,
+.disclaimers nav,
+main img,
+main svg:not(#qr-totp svg),
+.filtri,
+#sezione-luci,
+#ricerca-camere,
+fieldset:has(.date-inputs),
+.room-card input,
+#prenotazione form,
+#itinerario .btn-attivita,
+.attivita-grid .azione,
+main button {
+    display: none;
+}
+
+fieldset {
+    padding: 0;
+    border: none;
+}
+
+/* ----- Intestazione e piè di pagina ----- */
+header {
+    font-size: 13pt;
+    font-weight: bold;
+    border-bottom: 1pt solid #000;
+}
+
+header a {
+    text-decoration: none;
+}
+
+footer {
+    margin-top: 2em;
+    font-size: 9pt;
+    border-top: 1pt solid #000;
+}
+
+/* ----- Elenchi: menu del ristorante, news, camere, attività ----- */
+.categoria ul,
+.attivita-grid,
+.meta {
+    padding: 0;
+    list-style: none;
+}
+
+.categoria li,
+.news-item,
+.room-card,
+.attivita-grid > li,
+.codici-recupero {
+    margin-bottom: 0.6em;
+    break-inside: avoid;
+}
+
+.piatto {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5em;
+}
+
+#qr-totp svg {
+    width: 5cm;
+}
+
+.codici-recupero {
+    font-size: 13pt;
+}

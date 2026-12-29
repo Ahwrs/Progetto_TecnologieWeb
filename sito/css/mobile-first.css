@@ -99,10 +99,7 @@
         --font-size-sm: clamp(0.8rem, 0.17vi + 0.76rem, 0.89rem);
         --font-size-base: clamp(1rem, 0.34vi + 0.91rem, 1.19rem);
         --font-size-md: clamp(1.25rem, 0.61vi + 1.1rem, 1.58rem);
-        --font-size-lg: clamp(1.56rem, 1vi + 1.31rem, 2.11rem);
-        --font-size-xl: clamp(1.95rem, 1.56vi + 1.56rem, 2.81rem);
         --font-size-xxl: clamp(2.44rem, 2.38vi + 1.85rem, 3.75rem);
-        --font-size-xxxl: clamp(3.05rem, 3.54vi + 2.17rem, 5rem);
     }
 }
 
@@ -111,10 +108,7 @@
         --font-size-sm: 0.8rem;
         --font-size-base: 1rem;
         --font-size-md: 1.25rem;
-        --font-size-lg: 1.56rem;
-        --font-size-xl: 1.95rem;
         --font-size-xxl: 2.44rem;
-        --font-size-xxxl: 3.05rem;
     }
 
     @media screen and (min-width: 1280px) {
@@ -122,10 +116,7 @@
             --font-size-sm: 0.89rem;
             --font-size-base: 1.19rem;
             --font-size-md: 1.58rem;
-            --font-size-lg: 2.11rem;
-            --font-size-xl: 2.81rem;
             --font-size-xxl: 3.75rem;
-            --font-size-xxxl: 5rem;
         }
     }
 }
@@ -157,7 +148,7 @@ img {
     height: auto; /* ignora l'attributo height, che serve solo a riservare lo spazio */
 }
 
-a:visited:not(.btn-attivita) {
+a:visited:not(.btn-accento) {
     color: var(--color-highlight);
 }
 
@@ -330,18 +321,49 @@ a:visited:not(.btn-attivita) {
     text-underline-offset: 0.8em;
 }
 
-/* ----- Pulsanti: stati comuni ----- */
-#prenotazione button[type="submit"]:hover,
-#aggiorna-disponibilita:hover,
-#prenota-button:hover {
+/* ----- Pulsanti con lo sfondo accento: ogni pagina aggiunge solo ciò che cambia ----- */
+.btn-accento {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-on-accent);
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.btn-accento:hover {
     opacity: 0.85;
 }
 
-#prenotazione button:disabled,
-#prenota-button:disabled,
-.btn-attivita:disabled {
+.btn-accento:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+
+/* ----- Etichette sul bordo del campo ----- */
+.date-inputs label,
+.filtri label,
+.form-campo label,
+#itinerario .field label {
+    position: absolute;
+    top: 0;
+    left: 1.2em;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+/* lo sfondo copre il bordo del campo dietro il testo: sopra ha il colore del riquadro,
+   sotto quello del campo */
+.date-inputs label,
+.form-campo label {
+    background: linear-gradient(
+        to bottom,
+        var(--color-surface) 50%,
+        var(--color-bg) 50%
+    );
 }
 
 /* ----- Elenchi che scorrono: la barra indica che c'è altro da vedere ----- */
@@ -828,21 +850,6 @@ html:not(.js) .menu-freccia {
     font-weight: 600;
 }
 
-#sezione-pianifica .content a {
-    display: inline-block;
-    margin-top: 1em;
-    padding: 0.5em 2em;
-    font-size: var(--font-size-sm);
-    text-decoration: none;
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
-    border-radius: var(--radius);
-}
-
-#sezione-pianifica > .content > a:hover {
-    opacity: 0.7;
-}
-
 /* ==========================================================================
    7. PAGINA RISTORANTE
    ========================================================================== */
@@ -1003,7 +1010,6 @@ html:not(.js) .menu-freccia {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
     width: 2.5em;
     height: 2.5em;
     padding: 0;
@@ -1145,7 +1151,6 @@ html:not(.js) .menu-freccia {
 
 #prenotazione input,
 #prenotazione textarea {
-    box-sizing: border-box;
     padding: 0.6em 0.8em;
     font: inherit;
     font-size: var(--font-size-base);
@@ -1245,14 +1250,8 @@ html:not(.js) .menu-freccia {
     align-self: stretch;
     display: inline-block;
     padding: 0.5em 2em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
+    font-family: inherit;
+    line-height: inherit;
 }
 
 /* ==========================================================================
@@ -1437,22 +1436,9 @@ fieldset .card:has(input:focus-visible) {
     margin-bottom: 0.2em;
 }
 
-/* etichetta sul bordo del campo */
 .date-inputs label {
-    position: absolute;
-    top: 0;
-    left: 1.2em;
     z-index: 10;
     padding: 0.2em 0.5em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    line-height: 1;
-    background: linear-gradient(
-        to bottom,
-        var(--color-surface) 50%,
-        var(--color-bg) 50%
-    );
-    transform: translateY(-50%);
 }
 
 .date-inputs input,
@@ -1477,13 +1463,6 @@ fieldset .card:has(input:focus-visible) {
 #aggiorna-disponibilita,
 #prenota-button {
     padding: 0.75em 2em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
 }
 
 #aggiorna-disponibilita {
@@ -1536,14 +1515,6 @@ fieldset .card:has(input:focus-visible) {
     opacity: 0;
 }
 
-.room-card .card {
-    position: relative; /* già impostato da "fieldset .card": qui serve a ancorare l'etichetta estesa */
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    transition: border-color 0.3s ease;
-}
-
 /* l'etichetta del titolo si estende su tutta la card:
    un clic in un punto qualsiasi seleziona la camera (il radio resta quello nascosto sopra) */
 .room-card .card-text label::after {
@@ -1559,12 +1530,6 @@ fieldset .card:has(input:focus-visible) {
 
 .room-card input:focus-visible + .card {
     outline: 2px solid var(--color-accent);
-}
-
-.room-card .card img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
 }
 
 .room-card .card-text {
@@ -1619,68 +1584,6 @@ fieldset .card:has(input:focus-visible) {
     color: var(--color-text-secondary);
 }
 
-#summary fieldset {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5em;
-    box-sizing: border-box;
-    width: 100%;
-    margin: 0 auto 1.5em;
-    padding: 0;
-    border: none;
-}
-
-#summary legend {
-    float: left; /* così la legend segue il flex e il gap del fieldset */
-    width: 100%;
-    margin-bottom: 1em;
-    font-family: var(--font-family-heading);
-    font-size: var(--font-size-md);
-    font-weight: bold;
-    text-align: center;
-}
-
-#summary .field {
-    position: relative;
-    width: 100%;
-}
-
-#summary .field input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.6em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border: 2px solid var(--color-field-border);
-    border-radius: 0.5em;
-}
-
-/* etichetta sul bordo del campo */
-#summary .field label {
-    position: absolute;
-    top: 0;
-    left: 1.2em;
-    z-index: 10;
-    padding: 0 0.4em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--color-text);
-    background: linear-gradient(
-        to bottom,
-        var(--color-surface) 50%,
-        var(--color-bg) 50%
-    );
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-
-#summary .field input:focus-visible {
-    border-color: var(--color-accent);
-    outline: 1px solid var(--color-accent);
-}
-
 #prenota-button:focus-visible,
 #aggiorna-disponibilita:focus-visible {
     outline: 2px solid var(--color-text);
@@ -1727,19 +1630,11 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .filtri label {
-    position: absolute;
-    top: 0;
-    left: 1.2em;
     padding: 0.3em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    line-height: 1;
     background: var(--color-bg);
-    transform: translateY(-50%);
 }
 
 .filtri select {
-    box-sizing: border-box;
     width: 100%;
     padding: 0.8em;
     font: inherit;
@@ -1822,21 +1717,10 @@ fieldset .card:has(input:focus-visible) {
 
 /* ----- Pulsanti ----- */
 .btn-attivita {
-    box-sizing: border-box;
     padding: 0.6em 1.5em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
+    font-family: inherit;
+    line-height: inherit;
     border: 2px solid var(--color-accent);
-    border-radius: var(--radius);
-    cursor: pointer;
-}
-
-.btn-attivita:hover:enabled,
-a.btn-attivita:hover {
-    opacity: 0.85;
 }
 
 .btn-attivita:focus-visible {
@@ -1910,7 +1794,7 @@ a.btn-attivita {
     color: var(--color-text-secondary);
 }
 
-/* ----- Itinerario: bozza e stati ----- */
+/* ----- Itinerario: bozza e stati (per le prenotazioni, non ancora nelle pagine) ----- */
 #itinerario .stato {
     display: flex;
     flex-wrap: wrap;
@@ -1989,19 +1873,12 @@ a.btn-attivita {
 }
 
 #itinerario .field label {
-    position: absolute;
-    top: 0;
     left: 1em;
     padding: 0.2em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    line-height: 1;
     background: linear-gradient(to bottom, transparent 50%, var(--color-surface) 50%);
-    transform: translateY(-50%);
 }
 
 #itinerario .field select {
-    box-sizing: border-box;
     width: 100%;
     padding: 0.6em;
     font: inherit;
@@ -2041,7 +1918,6 @@ a.btn-attivita {
    sfondo e nessuno spazio in mezzo. Padding in rem, perché il titolo ha un
    font-size diverso e con em avrebbe margini diversi */
 .pagina-form > * {
-    box-sizing: border-box;
     width: 85%;
     max-width: 22rem;
     background-color: var(--color-surface);
@@ -2062,12 +1938,6 @@ a.btn-attivita {
 /* l'ultimo elemento, qualunque sia, chiude il riquadro */
 .pagina-form > :last-child {
     border-radius: 0 0 var(--radius) var(--radius);
-}
-
-/* border-box esplicito: desktop.css reimposta content-box su tutti gli elementi */
-.form-campo input,
-.form-accesso button {
-    box-sizing: border-box;
 }
 
 .form-accesso {
@@ -2114,22 +1984,8 @@ a.btn-attivita {
     flex-direction: column;
 }
 
-.form-campo label{
-    position: absolute;
-    top: 0;
-    left: 1.2em;
+.form-campo label {
     padding: 0.2em;
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-    line-height: 1;
-    /* copre il bordo del campo dietro il testo: sopra il colore del riquadro,
-       sotto quello del campo */
-    background: linear-gradient(
-        to bottom,
-        var(--color-surface) 50%,
-        var(--color-bg) 50%
-    );
-    transform: translateY(-50%);
 }
 
 .form-campo input {
@@ -2147,20 +2003,10 @@ a.btn-attivita {
     padding: 0.6em 1.2em;
     font: inherit;
     font-weight: 600;
-    color: var(--color-on-accent);
-    background-color: var(--color-accent);
-    border: none;
-    border-radius: var(--radius);
-    cursor: pointer;
-}
-
-.form-accesso button:hover {
-    opacity: 0.85;
 }
 
 .form-campo input:focus-visible,
 .form-accesso button:focus-visible {
-    
     border-color: var(--color-accent);
     outline: 1px solid var(--color-accent);
 }

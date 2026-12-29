@@ -72,7 +72,7 @@ require __DIR__ . '/php/header.php';
                                 <?php endforeach; ?>
                             </select>
                         </div>
-                        <button type="submit" class="btn-attivita">Applica filtri</button>
+                        <button type="submit" class="btn-accento btn-attivita">Applica filtri</button>
                     </form>
 
                     <p class="risultati"><?= $trovate === 0 ? 'Nessuna attività con questi filtri' : ($trovate === 1 ? '1 attività trovata' : "$trovate attività trovate") ?></p>
@@ -112,7 +112,7 @@ require __DIR__ . '/php/header.php';
                                                     <?= $liberi === 0 ? 'Posti esauriti' : ($liberi === 1 ? '1 posto libero' : "$liberi posti liberi") ?></p>
                                             <?php endif; ?>
                                             <div class="azione">
-                                                <button type="button" class="btn-attivita" aria-describedby="nota-itinerario" disabled>Aggiungi all'itinerario</button>
+                                                <button type="button" class="btn-accento btn-attivita" aria-describedby="nota-itinerario" disabled>Aggiungi all'itinerario</button>
                                             </div>
                                         </div>
                                     </article>
@@ -129,8 +129,8 @@ require __DIR__ . '/php/header.php';
                         <p class="descrizione">Per prenotare le attività servono un account e un soggiorno confermato: la data deve cadere nei giorni del soggiorno.</p>
                         <p class="avviso" id="nota-itinerario">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                         <?php if (utenteCorrente() === null): ?>
-                            <a class="btn-attivita" href="accesso.php?ritorno=attivita">Accedi</a>
-                            <a class="btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
+                            <a class="btn-accento btn-attivita" href="accesso.php?ritorno=attivita">Accedi</a>
+                            <a class="btn-accento btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
                         <?php endif; ?>
                     </div>
                 </section>

@@ -124,7 +124,7 @@ require __DIR__ . '/php/header.php';
                                 </select>
                             </div>
                         </div>
-                        <button type="submit" id="aggiorna-disponibilita" form="ricerca-camere">Aggiorna</button>
+                        <button type="submit" class="btn-accento" id="aggiorna-disponibilita" form="ricerca-camere">Aggiorna</button>
                     </fieldset>
 
                     <!-- Step 2: Scelta della camera -->
@@ -174,7 +174,7 @@ require __DIR__ . '/php/header.php';
                         <dt>Totale</dt>
                         <dd id="summary-totale">-</dd>
                     </dl>
-                    <button type="button" id="prenota-button" aria-describedby="nota-prenotazione" disabled>Prenota la camera</button>
+                    <button type="button" class="btn-accento" id="prenota-button" aria-describedby="nota-prenotazione" disabled>Prenota la camera</button>
                     <p id="nota-prenotazione">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                 </div>
             </section>

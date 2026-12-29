@@ -68,7 +68,7 @@ require __DIR__ . '/php/header.php';
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" autocomplete="current-password" required<?= $errore === '' ? '' : ' aria-describedby="errore-accesso"' ?>>
                 </div>
-                <button type="submit">Accedi</button>
+                <button type="submit" class="btn-accento">Accedi</button>
             </form>
             <p>Non hai un account? <a href="registrazione.php">Registrati</a></p>
         </main>

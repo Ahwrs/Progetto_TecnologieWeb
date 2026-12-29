@@ -77,7 +77,7 @@ require __DIR__ . '/php/header.php';
                         <p class="form-nota" id="nota-codice">Le <?= TOTP_CIFRE ?> cifre che vedi ora nell'app di autenticazione.</p>
                     <?php endif; ?>
                 </div>
-                <button type="submit">Verifica</button>
+                <button type="submit" class="btn-accento">Verifica</button>
             </form>
             <?php if ($recupero): ?>
                 <p><a href="verifica.php">Usa il codice dell'app</a></p>

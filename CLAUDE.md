@@ -41,6 +41,7 @@ sito/                 l'unica cartella visibile dal web
     config.esempio.php  modello di config.php per il server universitario
   css/mobile-first.css  stili base
   css/desktop.css     solo le differenze da 1024px
+  css/stampa.css      stampa; gli altri due valgono solo a schermo
   js/script.js        tema, menu, menu del ristorante, riepilogo della camera, QR
   js/qrcode.js        libreria qrcode-generator 1.4.4 (MIT), non modificarla; solo in sicurezza.php
   resources/          icone SVG; img/ (WebP), fonts/ (woff2)
@@ -134,7 +135,9 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Rispettare sezioni numerate e ordine delle proprietà descritti in testa ai file.
 - Ciò che funziona solo con JavaScript si mostra o si nasconde con la classe `.js`, che `script.js` aggiunge subito a `<html>`.
 - `scroll-padding-top` di `html` deve restare maggiore dell'altezza dell'header, altrimenti copre i titoli raggiunti con un'ancora.
-- Attenzione: `desktop.css` riporta `box-sizing` a `content-box`.
+- `box-sizing: border-box` ovunque: larghezze e altezze comprendono padding e bordo.
+- Pulsanti con sfondo accento: classe `.btn-accento`, più una regola per ciò che cambia. Un campo con l'etichetta sul bordo va aggiunto al gruppo comune nella sezione 3.
+- Le regole di `#itinerario` senza riscontro nelle pagine servono alle prenotazioni: non toglierle.
 
 ### JavaScript
 - Vanilla, `const`/`let`, camelCase, apici singoli, punto e virgola.
