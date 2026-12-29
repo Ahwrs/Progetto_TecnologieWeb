@@ -70,13 +70,10 @@
             </nav>
         </header>
 
-        <div class="sr-only" id="breadcrumb-label">
-            <span lang="en">breadcrumb</span>
-        </div>
-        <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
+        <nav aria-label="Percorso" id="breadcrumb">
             <ol>
                 <li><a href="../index.html"><span lang="en">Home</span></a></li>
-                <li>Ristorante</li>
+                <li aria-current="page">Ristorante</li>
             </ol>
         </nav>
 
@@ -120,6 +117,12 @@
                             <polyline points="15 5 8 12 15 19"></polyline>
                         </svg>
                     </button>
+                    <!-- Freccia successivo -->
+                    <button type="button" class="menu-freccia menu-next" aria-label="Categoria successiva">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 5 16 12 9 19"></polyline>
+                        </svg>
+                    </button>
                     <!-- Varie sezioni del menu -->
                     <div class="menu-categorie">
                         <section class="categoria attiva" id="antipasti">
@@ -127,19 +130,19 @@
                             <ul>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Tagliere di salumi e formaggi</span><span class="prezzo">14€</span></p>
-                                    <p class="descrizione">Speck, salame, formaggio di malga, miele, pane</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Speck, salame, formaggio di malga, miele, pane</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Polenta e funghi</span><span class="prezzo">10€</span></p>
-                                    <p class="descrizione">Farina di mais, funghi, burro, prezzemolo</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Farina di mais, funghi, burro, prezzemolo</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Carpaccio di manzo</span><span class="prezzo">12€</span></p>
-                                    <p class="descrizione">Manzo, rucola, grana, limone, olio d'oliva</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Manzo, rucola, grana, limone, olio d'oliva</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Bruschette miste</span><span class="prezzo">8€</span></p>
-                                    <p class="descrizione">Pane, pomodoro, basilico, aglio, olio d'oliva</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Pane, pomodoro, basilico, aglio, olio d'oliva</p>
                                 </li>
                             </ul>
                         </section>
@@ -149,23 +152,23 @@
                             <ul>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Canederli in brodo</span><span class="prezzo">12€</span></p>
-                                    <p class="descrizione">Pane, uova, latte, speck, cipolla, farina, prezzemolo, brodo di manzo</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Pane, uova, latte, speck, cipolla, farina, prezzemolo, brodo di manzo</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Tagliatelle ai funghi porcini</span><span class="prezzo">14€</span></p>
-                                    <p class="descrizione">Farina, uova, funghi porcini, burro, aglio, prezzemolo</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Farina, uova, funghi porcini, burro, aglio, prezzemolo</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Gnocchi al ragù</span><span class="prezzo">13€</span></p>
-                                    <p class="descrizione">Patate, farina, uova, carne di manzo, pomodoro, carota, sedano, cipolla</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Patate, farina, uova, carne di manzo, pomodoro, carota, sedano, cipolla</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Lasagne al forno</span><span class="prezzo">13€</span></p>
-                                    <p class="descrizione">Pasta all'uovo, ragù di manzo, besciamella, grana</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Pasta all'uovo, ragù di manzo, besciamella, grana</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Risotto ai funghi</span><span class="prezzo">14€</span></p>
-                                    <p class="descrizione">Riso, funghi, burro, cipolla, brodo vegetale, grana</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Riso, funghi, burro, cipolla, brodo vegetale, grana</p>
                                 </li>
                             </ul>
                         </section>
@@ -175,23 +178,23 @@
                             <ul>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Tagliata di manzo</span><span class="prezzo">20€</span></p>
-                                    <p class="descrizione">Manzo, rosmarino, sale grosso, olio d'oliva</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Manzo, rosmarino, sale grosso, olio d'oliva</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Trota alla griglia</span><span class="prezzo">18€</span></p>
-                                    <p class="descrizione">Trota, limone, prezzemolo, olio d'oliva, sale</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Trota, limone, prezzemolo, olio d'oliva, sale</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Cotoletta alla milanese</span><span class="prezzo">16€</span></p>
-                                    <p class="descrizione">Vitello, uova, pangrattato, burro</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Vitello, uova, pangrattato, burro</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Costine di maiale al forno</span><span class="prezzo">17€</span></p>
-                                    <p class="descrizione">Maiale, rosmarino, aglio, vino bianco</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Maiale, rosmarino, aglio, vino bianco</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Spezzatino con polenta</span><span class="prezzo">16€</span></p>
-                                    <p class="descrizione">Manzo, cipolla, carota, sedano, vino rosso, farina di mais</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Manzo, cipolla, carota, sedano, vino rosso, farina di mais</p>
                                 </li>
                             </ul>
                         </section>
@@ -201,19 +204,19 @@
                             <ul>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Patate al forno</span><span class="prezzo">5€</span></p>
-                                    <p class="descrizione">Patate, rosmarino, sale, olio d'oliva</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Patate, rosmarino, sale, olio d'oliva</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Verdure grigliate</span><span class="prezzo">6€</span></p>
-                                    <p class="descrizione">Zucchine, peperoni, melanzane, olio d'oliva, sale</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Zucchine, peperoni, melanzane, olio d'oliva, sale</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Funghi trifolati</span><span class="prezzo">6€</span></p>
-                                    <p class="descrizione">Funghi, aglio, prezzemolo, olio d'oliva</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Funghi, aglio, prezzemolo, olio d'oliva</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Insalata mista</span><span class="prezzo">5€</span></p>
-                                    <p class="descrizione">Lattuga, pomodoro, carote, olio d'oliva, aceto</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Lattuga, pomodoro, carote, olio d'oliva, aceto</p>
                                 </li>
                             </ul>
                         </section>
@@ -223,19 +226,19 @@
                             <ul>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Strudel di mele</span><span class="prezzo">7€</span></p>
-                                    <p class="descrizione">Mele, farina, burro, uvetta, pinoli, cannella, zucchero</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Mele, farina, burro, uvetta, pinoli, cannella, zucchero</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Tiramisù</span><span class="prezzo">6€</span></p>
-                                    <p class="descrizione">Mascarpone, uova, savoiardi, caffè, zucchero, cacao</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Mascarpone, uova, savoiardi, caffè, zucchero, cacao</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Panna cotta ai frutti di bosco</span><span class="prezzo">6€</span></p>
-                                    <p class="descrizione">Panna, latte, zucchero, gelatina, frutti di bosco</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Panna, latte, zucchero, gelatina, frutti di bosco</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Torta di mele</span><span class="prezzo">6€</span></p>
-                                    <p class="descrizione">Mele, farina, uova, burro, zucchero</p>
+                                    <p class="descrizione"><span class="sr-only">Ingredienti: </span>Mele, farina, uova, burro, zucchero</p>
                                 </li>
                             </ul>
                         </section>
@@ -244,24 +247,24 @@
                             <h3>Bevande</h3>
                             <ul>
                                 <li>
-                                    <p class="piatto"><span class="nome-piatto">Vino rosso</span><span class="prezzo">4€ / 18€</span></p>
-                                    <p class="descrizione">Calice / bottiglia</p>
+                                    <p class="piatto"><span class="nome-piatto">Vino rosso</span><span class="prezzo"><span class="sr-only">Prezzo: 4 euro al calice, 18 euro la bottiglia</span><span aria-hidden="true">4€ / 18€</span></span></p>
+                                    <p class="descrizione" aria-hidden="true">Calice / bottiglia</p>
                                 </li>
                                 <li>
-                                    <p class="piatto"><span class="nome-piatto">Vino bianco</span><span class="prezzo">4€ / 18€</span></p>
-                                    <p class="descrizione">Calice / bottiglia</p>
+                                    <p class="piatto"><span class="nome-piatto">Vino bianco</span><span class="prezzo"><span class="sr-only">Prezzo: 4 euro al calice, 18 euro la bottiglia</span><span aria-hidden="true">4€ / 18€</span></span></p>
+                                    <p class="descrizione" aria-hidden="true">Calice / bottiglia</p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Birra artigianale</span><span class="prezzo">5€</span></p>
-                                    <p class="descrizione">33 cl</p>
+                                    <p class="descrizione"><span class="sr-only">33 centilitri</span><span aria-hidden="true">33 cl</span></p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Bibite in lattina</span><span class="prezzo">3€</span></p>
-                                    <p class="descrizione">33 cl</p>
+                                    <p class="descrizione"><span class="sr-only">33 centilitri</span><span aria-hidden="true">33 cl</span></p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Acqua naturale o frizzante</span><span class="prezzo">2€</span></p>
-                                    <p class="descrizione">50 cl</p>
+                                    <p class="descrizione"><span class="sr-only">50 centilitri</span><span aria-hidden="true">50 cl</span></p>
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Caffè</span><span class="prezzo">1,50€</span></p>
@@ -269,18 +272,11 @@
                                 </li>
                                 <li>
                                     <p class="piatto"><span class="nome-piatto">Grappa</span><span class="prezzo">4€</span></p>
-                                    <p class="descrizione">4 cl</p>
+                                    <p class="descrizione"><span class="sr-only">4 centilitri</span><span aria-hidden="true">4 cl</span></p>
                                 </li>
                             </ul>
                         </section>
                     </div>
-                    <!-- Freccia successivo -->
-                    <button type="button" class="menu-freccia menu-next" aria-label="Categoria successiva">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="9 5 16 12 9 19"></polyline>
-                        </svg>
-                    </button>
-                    <p class="sr-only" id="menu-stato" aria-live="polite"></p>
                 </div>
 
                 <!-- Riquadro sotto il menu -->
@@ -293,26 +289,26 @@
 
                     <div class="news-lista" tabindex="0" role="region" aria-labelledby="titolo-news">
                         <article class="news-item">
-                            <p class="news-date"><time datetime="2026-12-12">12 dicembre 2026</time></p>
                             <h3>Cena d'inverno</h3>
+                            <p class="news-date"><time datetime="2026-12-12">12 dicembre 2026</time></p>
                             <p>Menu di quattro portate con i prodotti della nostra azienda e le ricette della tradizione trentina.</p>
                         </article>
 
                         <article class="news-item">
-                            <p class="news-date"><time datetime="2026-12-20">20 dicembre 2026</time></p>
                             <h3>Mercatino dei prodotti di malga</h3>
+                            <p class="news-date"><time datetime="2026-12-20">20 dicembre 2026</time></p>
                             <p>Formaggi, miele, salumi e confetture della nostra azienda, in vendita in sala dalle 10 alle 17.</p>
                         </article>
 
                         <article class="news-item">
-                            <p class="news-date"><time datetime="2026-12-24">24 dicembre 2026</time></p>
                             <h3>Vigilia di Natale</h3>
+                            <p class="news-date"><time datetime="2026-12-24">24 dicembre 2026</time></p>
                             <p>Menu speciale su prenotazione, fino a esaurimento dei posti.</p>
                         </article>
 
                         <article class="news-item">
-                            <p class="news-date"><time datetime="2026-12-31">31 dicembre 2026</time></p>
                             <h3>Cenone di San Silvestro</h3>
+                            <p class="news-date"><time datetime="2026-12-31">31 dicembre 2026</time></p>
                             <p>Sei portate e brindisi di mezzanotte.</p>
                         </article>
                     </div>
@@ -331,7 +327,7 @@
                             <div class="campo">
                                 <label for="data">Data</label>
                                 <input type="date" id="data" name="data" required aria-describedby="hint-data">
-                                <p class="hint" id="hint-data">Ad esempio: 28/12/2026</p>
+                                <p class="hint" id="hint-data">Ad esempio: <time datetime="2026-12-28">28/12/2026</time></p>
                             </div>
                             <div class="campo">
                                 <label for="ospiti">Numero di persone</label>
@@ -380,7 +376,6 @@
             <div class="sez-logo">
                 <span class="logo-icona logo-footer" aria-hidden="true"></span>
             </div>
-
             <span lang="it">La Locanda di Montagna</span>
 
             <div class="nav-footer">

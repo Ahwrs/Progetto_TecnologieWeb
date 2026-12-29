@@ -70,13 +70,10 @@
             </nav>
         </header>
 
-        <div class="sr-only" id="breadcrumb-label">
-            <span lang="en">breadcrumb</span>
-        </div>
-        <nav aria-labelledby="breadcrumb-label" id="breadcrumb">
+        <nav aria-label="Percorso" id="breadcrumb">
             <ol>
                 <li><a href="../index.html"><span lang="en">Home</span></a></li>
-                <li>Camere</li>
+                <li aria-current="page">Camere</li>
             </ol>
         </nav>
 
@@ -237,20 +234,14 @@
                 <!-- Step 3: Riepilogo e prenotazione -->
                 <div id="summary" class="card" aria-live="polite">
                     <h3>La tua prenotazione</h3>
-                    <dl>
-                        <dt>Camera</dt>
-                        <dd id="summary-camera">-</dd>
-                        <dt>Arrivo</dt>
-                        <dd id="summary-arrivo">-</dd>
-                        <dt>Partenza</dt>
-                        <dd id="summary-partenza">-</dd>
-                        <dt>Notti</dt>
-                        <dd id="summary-notti">-</dd>
-                        <dt>Ospiti</dt>
-                        <dd id="summary-ospiti">-</dd>
-                        <dt>Totale</dt>
-                        <dd id="summary-totale">€ [totale]</dd>
-                    </dl>
+                    <ul class="summary-elenco">
+                        <li><span>Camera:</span> <span id="summary-camera">-</span></li>
+                        <li><span>Arrivo:</span> <span id="summary-arrivo">-</span></li>
+                        <li><span>Partenza:</span> <span id="summary-partenza">-</span></li>
+                        <li><span>Notti:</span> <span id="summary-notti">-</span></li>
+                        <li><span>Ospiti:</span> <span id="summary-ospiti">-</span></li>
+                        <li><span>Totale:</span> <span id="summary-totale">€ [totale]</span></li>
+                    </ul>
                     <fieldset>
                         <legend>Titolare della prenotazione</legend>
                         <div class="field">

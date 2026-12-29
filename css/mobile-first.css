@@ -1339,7 +1339,7 @@ footer a:hover {
 }
 
 /* ==========================================================================
-   9. PAGINA CAMERE
+   9. PAGINA 
    ========================================================================== */
 
 /* sovrascrive il gap comune alle sezioni a tutta larghezza (sezione 3) */
@@ -1559,23 +1559,17 @@ fieldset .card:has(input:focus-visible) {
     margin: 0 auto 1em;
 }
 
-#summary dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.5em 1em;
-    margin-bottom: 1.5em;
+#summary .summary-elenco { list-style: none; margin-bottom: 1.5em; }
+
+#summary .summary-elenco li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin-bottom: 0.5em;
+    font-size: var(--font-size-sm);
 }
 
-#summary dt {
-    font-size: var(--font-size-sm);
-    font-weight: 600;
-}
-
-#summary dd {
-    margin: 0;
-    font-size: var(--font-size-sm);
-    text-align: right;
-}
+#summary .summary-elenco li > span:first-child { font-weight: 600; }
 
 #summary > p:last-of-type {
     margin-top: 1em;
@@ -1776,6 +1770,12 @@ fieldset .card:has(input:focus-visible) {
     border-radius: 999px;
 }
 
+/* nell'HTML il titolo viene prima del tipo (per lo screen reader)
+   questo mette l'etichetta visivamente sopra il titolo */
+.attivita-grid .tipo {
+    order: -1;
+}
+
 .meta {
     display: flex;
     flex-wrap: wrap;
@@ -1818,7 +1818,8 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .btn-attivita[aria-pressed="true"]::before {
-    content: "✓ ";
+    content: "✓ ";      /* per i browser che non capiscono la riga sotto */
+    content: "✓ " / ""; /* dopo la barra: testo alternativo, qui vuoto */
 }
 
 a.btn-attivita {
@@ -1834,6 +1835,8 @@ a.btn-attivita {
 }
 
 .btn-rimuovi {
+    grid-column: 2;
+    grid-row: 1;
     padding: 0.2em 0.6em;
     font: inherit;
     font-size: var(--font-size-sm);
