@@ -161,7 +161,7 @@ require __DIR__ . '/php/header.php';
                                 <p class="hint" id="hint-note">Ad esempio allergie, intolleranze o seggiolone.</p>
                             </div>
                         </fieldset>
-                        <button type="submit" aria-describedby="nota-tavolo" disabled>Prenota il tavolo</button>
+                        <button type="submit" class="btn-accento" aria-describedby="nota-tavolo" disabled>Prenota il tavolo</button>
                         <p class="hint" id="nota-tavolo">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                     </form>
                 </div>

@@ -25,11 +25,6 @@
    1. BASE
    ========================================================================== */
 
-/* su mobile tutti gli elementi usano border-box, il design desktop è pensato con content-box */
-* {
-    box-sizing: content-box;
-}
-
 html {
     scroll-padding-top: 8.5rem;
 }
@@ -74,7 +69,7 @@ header {
     grid-template-columns: 1fr 2fr 1fr;
     gap: 2em;
     width: fit-content;
-    max-width: 75em;
+    max-width: 79em;
     margin: 0 auto; /* centra tra left e right: Safari ignora justify-self sugli elementi fixed */
     padding: 1em 2em;
     background-color: color-mix(in srgb, var(--color-header-bg) 80%, transparent);
@@ -88,13 +83,11 @@ header {
     padding: 0;
 }
 
-/* i pulsanti tornano dentro l'header, nella terza colonna:
-   nell'HTML vengono prima del menu, order li sposta dopo */
+/* i pulsanti tornano dentro l'header, nella terza colonna */
 .header-buttons {
     position: static;
     z-index: auto;
     display: flex;
-    order: 1;
     justify-content: flex-end;
     gap: 2em;
     width: auto;
@@ -170,13 +163,19 @@ header {
     grid-column: 3 / 4;
     grid-row: 1 / 2;
     width: min-content;
-    min-width: 12em;
+    min-width: calc(12em + 2px); /* bordo compreso */
     font-size: var(--font-size-sm);
     transform: translateY(-10px);
 }
 
 #user-menu.active {
     transform: translateY(0);
+}
+
+/* al passaggio del mouse lo sfondo delle voci è più largo del menu */
+#user-menu li a,
+#user-menu .btn-uscita {
+    box-sizing: content-box;
 }
 
 #breadcrumb {
@@ -210,11 +209,10 @@ header {
    4. SEZIONI A DUE COLONNE E CARD
    ========================================================================== */
 
-/* sezioni centrate (scopri, luci, news) */
+/* sezioni centrate (scopri, luci) */
 #sezione-scopri,
-#sezione-luci,
-#news-section {
-    max-width: 60em;
+#sezione-luci {
+    max-width: 64em;
     margin: auto;
     padding: 4em 2em;
 }
@@ -297,21 +295,17 @@ header {
     flex: 2 1 0;
     max-height: 25em;
     padding: 0 0.5em;
-    overflow-y: auto;
 }
 
-#room-list {
-    display: flex;
-    flex-direction: column;
+/* i campi sporgono a destra di padding e bordo */
+.date-inputs input,
+.date-inputs select {
+    width: calc(100% + 1.6em + 4px);
 }
 
 .room-card {
     width: 100%;
     margin: 0;
-}
-
-.room-card .card {
-    flex-direction: row;
 }
 
 .room-card .card img {
@@ -332,17 +326,8 @@ header {
 
 #summary {
     flex-direction: column;
-    width: 60%;
+    width: calc(60% + 3em + 2px); /* padding e bordo compresi */
     margin: auto;
-}
-
-#summary fieldset .field {
-    max-width: 80%;
-    margin: auto;
-}
-
-#summary legend {
-    margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -417,7 +402,6 @@ header {
 #news-section {
     grid-column: 3;
     grid-row: 3 / span 2;
-    box-sizing: border-box;
     height: 0;
     min-height: 100%;
     max-height: none;
@@ -512,7 +496,7 @@ header {
     grid-template-columns: minmax(0, 2fr) minmax(18em, 1fr);
     align-items: start;
     gap: 3em;
-    max-width: 75em;
+    max-width: 79em;
     margin: auto;
     padding: 4em 2em;
 }
@@ -533,6 +517,10 @@ header {
 
 .attivita-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attivita-grid .card {
+    height: calc(100% + 2px); /* più il bordo */
 }
 
 #itinerario {
@@ -558,6 +546,7 @@ header {
    ========================================================================== */
 
 .pagina-testo {
+    max-width: 49em;
     padding: 12em 2em 4em;
 }
 

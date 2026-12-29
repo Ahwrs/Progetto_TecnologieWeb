@@ -106,7 +106,7 @@ require __DIR__ . '/php/header.php';
                         <?= erroreCampo($errori, 'codice') ?>
 
                     </div>
-                    <button type="submit">Disattiva</button>
+                    <button type="submit" class="btn-accento">Disattiva</button>
                 </form>
             <?php elseif ($attivabile): ?>
                 <form action="sicurezza.php" method="post" class="form-accesso">
@@ -132,7 +132,7 @@ require __DIR__ . '/php/header.php';
                         <?= erroreCampo($errori, 'codice') ?>
 
                     </div>
-                    <button type="submit">Attiva</button>
+                    <button type="submit" class="btn-accento">Attiva</button>
                     <script src="js/qrcode.js"></script>
                 </form>
             <?php elseif ($condiviso): ?>

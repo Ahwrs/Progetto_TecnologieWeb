@@ -127,7 +127,7 @@ require __DIR__ . '/php/header.php';
                     <?= erroreCampo($errori, 'informativa') ?>
 
                 </div>
-                <button type="submit">Registrati</button>
+                <button type="submit" class="btn-accento">Registrati</button>
             </form>
             <p>Hai già un account? <a href="accesso.php">Accedi</a></p>
         </main>

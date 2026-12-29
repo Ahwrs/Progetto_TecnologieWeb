@@ -36,6 +36,7 @@ $home = $pagina === 'index';
         <link rel="apple-touch-icon" sizes="180x180" href="resources/logo.svg">
         <link rel="stylesheet" href="css/mobile-first.css" media="screen">
         <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 1024px)">
+        <link rel="stylesheet" href="css/stampa.css" media="print">
         <script src="js/script.js"></script>
     </head>
 
