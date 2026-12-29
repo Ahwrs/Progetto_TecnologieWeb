@@ -11,9 +11,29 @@
     così resta lo stesso anche cambiando pagina.
 */
 
+// il CSS mostra solo con questa classe ciò che senza JavaScript non funzionerebbe
+document.documentElement.classList.add('js');
+
 const THEME_KEY = 'tema';
 
-const savedTheme = localStorage.getItem(THEME_KEY);
+// Il browser può vietare localStorage: in quel caso il tema vale solo per la pagina aperta
+function readTheme() {
+    try {
+        return localStorage.getItem(THEME_KEY);
+    } catch {
+        return null;
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem(THEME_KEY, theme);
+    } catch {
+        // niente da fare: il tema è già cambiato
+    }
+}
+
+const savedTheme = readTheme();
 if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.setAttribute('data-theme', savedTheme);
 }
@@ -28,7 +48,7 @@ function setupThemeToggle() {
     toggle.addEventListener('change', () => {
         const theme = toggle.checked ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem(THEME_KEY, theme);
+        saveTheme(theme);
     });
 }
 
@@ -43,7 +63,7 @@ function setupMenus() {
     const getMenu = (button) => document.getElementById(button.getAttribute('aria-controls'));
     const isOpen = (button) => button.getAttribute('aria-expanded') === 'true';
 
-    const buttons = Array.from(document.querySelectorAll('.header-buttons button[aria-controls]'))
+    const buttons = Array.from(document.querySelectorAll('header button[aria-controls]'))
         .filter((button) => getMenu(button) !== null);
 
     function closeMenu(button) {
@@ -101,11 +121,6 @@ function setupMenus() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    setupThemeToggle();
-    setupMenus();
-});
-
 /*
     MENU DEL RISTORANTE
 */
@@ -148,15 +163,6 @@ function setupMenuRistorante() {
         }
     }
 
-    // da qui in poi il menu mostra una categoria alla volta
-    slider.classList.add('attivo');
-    precedente.hidden = false;
-    successiva.hidden = false;
-    // senza scorrimento interno il contenitore non deve più ricevere il focus
-    contenitore.removeAttribute('tabindex');
-    contenitore.removeAttribute('role');
-    contenitore.removeAttribute('aria-label');
-
     precedente.addEventListener('click', () => mostra(corrente - 1, true));
     successiva.addEventListener('click', () => mostra(corrente + 1, true));
 
@@ -186,7 +192,7 @@ function setupMenuRistorante() {
         });
     });
 
-    // se l'indirizzo contiene già una categoria (es. ristorante.html#dolci) parte da quella
+    // se l'indirizzo contiene già una categoria (es. ristorante.php#dolci) parte da quella
     const iniziale = categorie.findIndex((c) => '#' + c.id === window.location.hash);
     mostra(iniziale === -1 ? 0 : iniziale, false);
 }
@@ -250,6 +256,8 @@ function setupQr() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    setupThemeToggle();
+    setupMenus();
     setupMenuRistorante();
     setupRiepilogoCamera();
     setupQr();
