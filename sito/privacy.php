@@ -15,7 +15,8 @@ require __DIR__ . '/php/header.php';
             <ul>
                 <li><strong>Account:</strong> nome, cognome, email e, se lo inserisci, telefono. Servono a riconoscerti e a gestire le prenotazioni.</li>
                 <li><strong>Password:</strong> non la conserviamo in chiaro, ma solo in una forma da cui non si può risalire all'originale.</li>
-                <li><strong>Tentativi di accesso:</strong> email inserita, indirizzo IP e ora. Servono a bloccare chi prova a indovinare le password e si cancellano al primo accesso al sito dopo 24 ore.</li>
+                <li><strong>Verifica in due passaggi:</strong> solo se la attivi, la chiave condivisa con la tua app, cifrata, e i codici di recupero, in una forma da cui non si può risalire all'originale. Si cancellano quando la disattivi.</li>
+                <li><strong>Tentativi di accesso:</strong> email inserita, indirizzo IP e ora. Servono a bloccare chi prova a indovinare password e codici, e si cancellano al primo accesso al sito dopo 24 ore.</li>
             </ul>
             <p>Si può visitare il sito senza account e senza lasciare dati. Non li cediamo ad altri e non usiamo servizi esterni di statistica o pubblicità.</p>
 

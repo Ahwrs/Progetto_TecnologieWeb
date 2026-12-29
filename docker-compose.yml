@@ -26,6 +26,7 @@ services:
       DB_NAME: locanda
       DB_USER: studente
       DB_PASSWORD: studente_locale
+      CHIAVE_2FA: ${CHIAVE_2FA:-} # dal file .env, vedere .env.example
     volumes:
       - ./sito:/var/www/html:ro
     ports:
