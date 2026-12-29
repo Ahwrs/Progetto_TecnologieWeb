@@ -38,6 +38,7 @@ require __DIR__ . '/db.php';
 require __DIR__ . '/moduli.php';
 require __DIR__ . '/utenti.php';
 
+const NOME_LOCANDA = 'Locanda di Montagna';
 const TELEFONO = '+390465123456';
 
 // Voci di un menu. La pagina corrente non è un link.

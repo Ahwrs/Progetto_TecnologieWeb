@@ -6,6 +6,7 @@ declare(strict_types=1);
 const NOME_COOKIE = 'locanda';
 const TENTATIVI_MASSIMI = 5;
 const MINUTI_BLOCCO = 15;
+const MINUTI_VERIFICA = 10; // tempo per inserire il secondo codice
 
 function avviaSessione(): void
 {
@@ -43,7 +44,7 @@ function utenteCorrente(): ?array
         return null;
     }
     $query = db()->prepare(
-        "SELECT id, email, nome, cognome, telefono, ruolo
+        "SELECT id, email, nome, cognome, telefono, ruolo, metodo_due_fattori
            FROM utenti WHERE id = :id AND stato = 'attivo'"
     );
     $query->execute(['id' => $_SESSION['utente_id']]);
@@ -57,7 +58,7 @@ function utenteCorrente(): ?array
 // Utente con queste credenziali, oppure null. Vale per tutti, compresi user e admin.
 function verificaCredenziali(string $email, string $password): ?array
 {
-    $query = db()->prepare("SELECT id, password_hash FROM utenti WHERE email = :email AND stato = 'attivo'");
+    $query = db()->prepare("SELECT id, password_hash, metodo_due_fattori FROM utenti WHERE email = :email AND stato = 'attivo'");
     $query->execute(['email' => $email]);
     $utente = $query->fetch();
 
@@ -74,6 +75,16 @@ function accedi(int $id): void
     $_SESSION = ['utente_id' => $id];
     db()->prepare('UPDATE utenti SET ultimo_accesso_il = :adesso WHERE id = :id')
         ->execute(['adesso' => date('Y-m-d H:i:s'), 'id' => $id]);
+}
+
+// Password corretta, ma manca il secondo codice: l'utente non è ancora collegato
+function attendiVerifica(int $id, string $ritorno): void
+{
+    avviaSessione();
+    session_regenerate_id(true);
+    $_SESSION = ['attesa_verifica' => [
+        'utente_id' => $id, 'ritorno' => $ritorno, 'scade' => time() + MINUTI_VERIFICA * 60,
+    ]];
 }
 
 function esci(): void
@@ -98,7 +109,8 @@ function pulsanteUscita(): string
 // del controllo impedisce di superare il limite con molte richieste insieme.
 function nuovoTentativo(string $email, string $azione): ?int
 {
-    $ip = $_SERVER['REMOTE_ADDR'];
+    // il secondo codice si limita per account e non per IP: chi arriva qui conosce già la password
+    $ip = $azione === 'due_fattori' ? '' : $_SERVER['REMOTE_ADDR'];
     $pdo = db();
     $pdo->prepare('DELETE FROM tentativi_accesso WHERE creato_il < :limite')
         ->execute(['limite' => date('Y-m-d H:i:s', strtotime('-1 day'))]);

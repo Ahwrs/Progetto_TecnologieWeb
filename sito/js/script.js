@@ -212,7 +212,45 @@ function setupRiepilogoCamera() {
     aggiorna(); // il browser può ripristinare la scelta tornando indietro
 }
 
+/*
+    CODICE QR DELLA VERIFICA IN DUE PASSAGGI
+    Si disegna qui, con la libreria js/qrcode.js: la chiave non esce dal sito.
+    Senza JavaScript resta la chiave da copiare, già scritta nella pagina.
+*/
+
+function setupQr() {
+    const riquadro = document.getElementById('qr-totp');
+    if (!riquadro || typeof qrcode !== 'function') return;
+
+    const qr = qrcode(0, 'M'); // 0: la dimensione dipende dal testo
+    qr.addData(riquadro.dataset.indirizzo);
+    qr.make();
+
+    const lato = qr.getModuleCount();
+    const margine = 4; // bordo chiaro richiesto dai lettori
+    let tracciato = '';
+    for (let riga = 0; riga < lato; riga++) {
+        for (let colonna = 0; colonna < lato; colonna++) {
+            if (qr.isDark(riga, colonna)) {
+                tracciato += `M${colonna + margine} ${riga + margine}h1v1h-1z`;
+            }
+        }
+    }
+
+    const SVG = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${lato + margine * 2} ${lato + margine * 2}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Codice QR da inquadrare con l\'app di autenticazione');
+    const disegno = document.createElementNS(SVG, 'path');
+    disegno.setAttribute('d', tracciato);
+    svg.append(disegno);
+    riquadro.append(svg);
+    riquadro.hidden = false;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     setupMenuRistorante();
     setupRiepilogoCamera();
+    setupQr();
 });

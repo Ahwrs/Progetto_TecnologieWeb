@@ -2,7 +2,7 @@
 
 Sito di una locanda (camere, ristorante, attività) per il corso di Tecnologie Web. Contano validità W3C e accessibilità WCAG 2 AA.
 
-Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database, registrazione e accesso funzionanti. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
+Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database, registrazione, accesso e verifica in due passaggi funzionanti. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
 
 ## Stack
 
@@ -27,19 +27,22 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 ```
 sito/                 l'unica cartella visibile dal web
   *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione,
-                      privacy, accessibilita; uscita (solo POST, senza pagina)
+                      privacy, accessibilita; sicurezza (da collegati), verifica (secondo passaggio);
+                      uscita (solo POST, senza pagina)
   php/                file inclusi, non raggiungibili dal browser
     avvio.php         errori, intestazioni HTTP, vociMenu(), immagine(); incluso per primo da ogni pagina
     db.php            configurazione(), db(), transazione()
     moduli.php        campo(), scelta(), campoCsrf(), csrfValido(), attributiCampo(), erroreCampo(), reindirizza()
     utenti.php        sessione, utenteCorrente(), accedi(), esci(), limite ai tentativi
+    totp.php          verifica in due passaggi: codici TOTP, codici di recupero, cifratura; si include a parte
     dati.php          letture di camere, attività, menu e news; formati; etichette degli ENUM
     header.php        dal doctype alla breadcrumb; vuole $pagina, $titolo, $descrizione
     footer.php        footer e chiusura della pagina
     config.esempio.php  modello di config.php per il server universitario
   css/mobile-first.css  stili base
   css/desktop.css     solo le differenze da 1024px
-  js/script.js        tema, menu, menu del ristorante, riepilogo della camera
+  js/script.js        tema, menu, menu del ristorante, riepilogo della camera, QR
+  js/qrcode.js        libreria qrcode-generator 1.4.4 (MIT), non modificarla; solo in sicurezza.php
   resources/          icone SVG; img/ (WebP), fonts/ (woff2)
 db/init/              script eseguiti in ordine a volume vuoto
 db/ISTRUZIONI.md      regole di prenotazione, pagamento e rimborso
@@ -48,7 +51,9 @@ docker/               apache.conf, php.ini
 ```
 
 - Account per la correzione, obbligatori: `user`/`user` (cliente) e `admin`/`admin`. Sono righe di `utenti`; le regole su email e password valgono solo in registrazione.
-- `.mcp.json` e `db/init/91_claude_reader.sql` contengono una password e sono ignorati da Git.
+- `user` e `admin` non possono attivare la verifica in due passaggi: per provarla registrare un account.
+- `CHIAVE_2FA` cifra i segreti dell'app: sta in `.env` (modello `.env.example`) o in `config.php`, mai nel DB. Senza, la verifica non si può attivare; se cambia, restano validi solo i codici di recupero.
+- `.env`, `.mcp.json` e `db/init/91_claude_reader.sql` contengono segreti e sono ignorati da Git.
 
 ## Database
 
@@ -119,7 +124,7 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
 - In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`.
 - Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.
-- Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`.
+- Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`. Quelle riservate (`sicurezza`, `verifica`) la CI non le vede: validarle a mano dopo l'accesso.
 
 ### CSS
 - Mobile-first con un solo breakpoint a 1024px, applicato con `media` sul `<link>`.

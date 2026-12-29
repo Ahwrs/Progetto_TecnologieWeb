@@ -7,8 +7,6 @@ declare(strict_types=1);
 //   $titolo       titolo breve, usato in <title> e nella breadcrumb
 //   $descrizione  testo per i motori di ricerca
 
-const NOME_LOCANDA = 'Locanda di Montagna';
-
 $menuPrincipale = [
     'index' => '<span lang="en">Home</span>',
     'camere' => 'Camere',
@@ -16,7 +14,7 @@ $menuPrincipale = [
     'attivita' => 'Attività',
 ];
 $utente = utenteCorrente();
-$menuUtente = $utente !== null ? [] : [
+$menuUtente = $utente !== null ? ['sicurezza' => 'Sicurezza'] : [
     'accesso' => 'Accedi',
     'registrazione' => 'Registrati',
 ];

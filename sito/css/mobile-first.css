@@ -166,7 +166,7 @@ a:visited:not(.btn-attivita) {
 #nota-prenotazione a,
 #nota-itinerario a,
 #nota-tavolo a,
-.form-scelta a,
+.form-accesso a,
 .pagina-testo a {
     text-decoration: underline;
     color: var(--color-accent);
@@ -2142,6 +2142,33 @@ a.btn-attivita {
     
     border-color: var(--color-accent);
     outline: 1px solid var(--color-accent);
+}
+
+/* verifica in due passaggi */
+.form-accesso h2 {
+    font-size: var(--font-size-base);
+}
+
+/* fondo chiaro in entrambi i temi: molti lettori non riconoscono un QR a colori invertiti */
+#qr-totp svg {
+    display: block;
+    width: 100%;
+    max-width: 13rem;
+    margin: 0 auto;
+    background-color: #FFF;
+    border-radius: 0.5rem;
+    fill: #000;
+    shape-rendering: crispedges;
+}
+
+.chiave-totp,
+.codici-recupero {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.codici-recupero {
+    list-style: none;
 }
 
 /* link senza sottolineatura: il grassetto lo distingue dal testo anche

@@ -4,7 +4,7 @@ require __DIR__ . '/php/avvio.php';
 
 // Pagina a cui tornare dopo l'accesso: solo quelle previste
 $ritorno = campo(inviato() ? $_POST : $_GET, 'ritorno');
-if (!in_array($ritorno, ['camere', 'ristorante', 'attivita'], true)) {
+if (!in_array($ritorno, ['camere', 'ristorante', 'attivita', 'sicurezza'], true)) {
     $ritorno = 'index';
 }
 
@@ -32,6 +32,10 @@ if (inviato()) {
             $errore = 'Email o password non corretti.';
         } else {
             tentativoRiuscito($tentativo);
+            if ($utente['metodo_due_fattori'] === 'app') {
+                attendiVerifica((int) $utente['id'], $ritorno);
+                reindirizza('verifica.php');
+            }
             accedi((int) $utente['id']);
             reindirizza("$ritorno.php");
         }
@@ -53,6 +57,8 @@ require __DIR__ . '/php/header.php';
                     <p class="form-errore" id="errore-accesso" role="alert"><?= htmlspecialchars($errore) ?></p>
                 <?php elseif (campo($_GET, 'registrato') === '1'): ?>
                     <p role="status">Account creato. Ora puoi accedere.</p>
+                <?php elseif (campo($_GET, 'scaduto') === '1'): ?>
+                    <p role="status">Il tempo per inserire il codice è scaduto. Accedi di nuovo.</p>
                 <?php endif; ?>
                 <div class="form-campo">
                     <label for="email-accesso"><span lang="en">Email</span></label>
