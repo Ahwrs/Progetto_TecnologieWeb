@@ -36,6 +36,8 @@ header('Referrer-Policy: same-origin');
 
 require __DIR__ . '/db.php';
 
+const TELEFONO = '+390465123456';
+
 // Voci di un menu. La pagina corrente non è un link.
 function vociMenu(array $voci, string $pagina, string $classe): string
 {

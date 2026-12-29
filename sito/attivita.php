@@ -1,6 +1,24 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/php/avvio.php';
+require __DIR__ . '/php/dati.php';
+
+// Filtri facoltativi, ricevuti dall'indirizzo
+$tipo = scelta(campo($_GET, 'tipo'), TIPI_ATTIVITA);
+$impegno = scelta(campo($_GET, 'impegno'), LIVELLI_IMPEGNO);
+$stagione = scelta(campo($_GET, 'stagione'), STAGIONI);
+
+$elenco = attivita($tipo, $impegno, $stagione);
+$trovate = count($elenco);
+
+// Icona di ogni tipo: file, id del disegno e area visibile
+$icone = [
+    'a_piedi' => ['standing.svg#icona-piedi', '0 0 24 24'],
+    'bici' => ['bike.svg#icona-bici', '0 0 24 24'],
+    'moto' => ['motorcycle.svg#icona-moto', '0 0 512 512'],
+    'neve' => ['snow.svg#icona-neve', '0 0 24 24'],
+    'sapori_locali' => ['local_dining.svg#icona-sapori', '0 0 24 24'],
+];
 
 $pagina = 'attivita';
 $titolo = 'Attività';
@@ -26,203 +44,93 @@ require __DIR__ . '/php/header.php';
                     <h2 id="catalogo-title">Scegli le tue attività</h2>
                     <p>Filtra per tipo, difficoltà e stagione, poi aggiungi le esperienze al tuo itinerario.</p>
 
-                    <form class="filtri" action="attivita.php" method="get" aria-label="Filtra le attività">
+                    <form class="filtri" action="attivita.php#catalogo" method="get" aria-label="Filtra le attività">
                         <div class="field">
                             <label for="filtro-tipo">Tipo</label>
                             <select id="filtro-tipo" name="tipo">
-                                <option value="" selected>Tutti</option>
-                                <option value="piedi">A piedi</option>
-                                <option value="bici">In bici</option>
-                                <option value="moto">In moto</option>
-                                <option value="neve">Sulla neve</option>
-                                <option value="sapori">Sapori locali</option>
+                                <option value="">Tutti</option>
+                                <?php foreach (TIPI_ATTIVITA as $valore => $testo): ?>
+                                    <option value="<?= $valore ?>"<?= $valore === $tipo ? ' selected' : '' ?>><?= $testo ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-difficolta">Difficoltà</label>
-                            <select id="filtro-difficolta" name="difficolta">
-                                <option value="" selected>Tutte</option>
-                                <option value="facile">Facile</option>
-                                <option value="media">Media</option>
-                                <option value="difficile">Difficile</option>
+                            <select id="filtro-difficolta" name="impegno">
+                                <option value="">Tutte</option>
+                                <?php foreach (LIVELLI_IMPEGNO as $valore => $testo): ?>
+                                    <option value="<?= $valore ?>"<?= $valore === $impegno ? ' selected' : '' ?>><?= $testo ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-stagione">Stagione</label>
                             <select id="filtro-stagione" name="stagione">
-                                <option value="" selected>Tutto l'anno</option>
-                                <option value="primavera">Primavera</option>
-                                <option value="estate">Estate</option>
-                                <option value="autunno">Autunno</option>
-                                <option value="inverno">Inverno</option>
+                                <option value="">Tutto l'anno</option>
+                                <?php foreach (STAGIONI as $valore => $testo): ?>
+                                    <option value="<?= $valore ?>"<?= $valore === $stagione ? ' selected' : '' ?>><?= $testo ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <button type="submit" class="btn-attivita">Applica filtri</button>
                     </form>
 
-                    <p class="risultati" aria-live="polite">6 attività trovate</p>
+                    <p class="risultati"><?= $trovate === 0 ? 'Nessuna attività con questi filtri' : ($trovate === 1 ? '1 attività trovata' : "$trovate attività trovate") ?></p>
 
-                    <ul class="attivita-grid">
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> A piedi</p>
-                                    <h3>Sentiero dei Larici</h3>
-                                    <p>Un anello tra i boschi con vista sulle cime, ideale per chi inizia.</p>
-                                    <ul class="meta">
-                                        <li>3 ore</li>
-                                        <li>Facile</li>
-                                        <li>350 m di dislivello</li>
-                                        <li>Estate · Autunno</li>
-                                    </ul>
-                                    <p class="posti">12 posti disponibili</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="1">
-                                        <button type="submit" name="azione" value="rimuovi" class="btn-attivita" aria-pressed="true">Nell'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-bici"></use></svg> In bici</p>
-                                    <h3>Anello in MTB in Val Prutello</h3>
-                                    <p>Sterrati e single track con rifornimento in malga a metà percorso.</p>
-                                    <ul class="meta">
-                                        <li>4 ore</li>
-                                        <li>Media</li>
-                                        <li>700 m di dislivello</li>
-                                        <li>Primavera · Estate</li>
-                                    </ul>
-                                    <p class="posti">8 posti disponibili</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="2">
-                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-moto"></use></svg> In moto</p>
-                                    <h3>Tour dei passi alpini</h3>
-                                    <p>Tornanti panoramici e soste fotografiche lungo i passi più belli.</p>
-                                    <ul class="meta">
-                                        <li>5 ore</li>
-                                        <li>Media</li>
-                                        <li>90 km</li>
-                                        <li>Estate</li>
-                                    </ul>
-                                    <p class="posti">6 posti disponibili</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="3">
-                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-neve"></use></svg> Sulla neve</p>
-                                    <h3>Ciaspolata all'alba</h3>
-                                    <p>Si parte prima del sole per vedere le cime accendersi, con tè caldo finale.</p>
-                                    <ul class="meta">
-                                        <li>2 ore 30</li>
-                                        <li>Facile</li>
-                                        <li>150 m di dislivello</li>
-                                        <li>Inverno</li>
-                                    </ul>
-                                    <p class="posti">10 posti disponibili</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="4">
-                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-sapori"></use></svg> Sapori locali</p>
-                                    <h3>Degustazione in malga</h3>
-                                    <p>Formaggi, salumi e vini del territorio, raccontati da chi li produce.</p>
-                                    <ul class="meta">
-                                        <li>2 ore</li>
-                                        <li>Facile</li>
-                                        <li>Tutto l'anno</li>
-                                    </ul>
-                                    <p class="posti">Ultimi 3 posti</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="5">
-                                        <button type="submit" name="azione" value="rimuovi" class="btn-attivita" aria-pressed="true">Nell'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                        <li>
-                            <article class="card">
-                                <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
-                                <div class="card-text">
-                                    <p class="tipo"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> A piedi</p>
-                                    <h3>Trekking al lago alpino</h3>
-                                    <p>Una giornata intera fino al lago, per escursionisti allenati.</p>
-                                    <ul class="meta">
-                                        <li>6 ore</li>
-                                        <li>Difficile</li>
-                                        <li>950 m di dislivello</li>
-                                        <li>Estate</li>
-                                    </ul>
-                                    <p class="posti">9 posti disponibili</p>
-                                    <form method="post" action="itinerario-azione.php">
-                                        <!-- PHP: campo nascosto con il token CSRF -->
-                                        <input type="hidden" name="attivita" value="6">
-                                        <button type="submit" name="azione" value="aggiungi" class="btn-attivita" aria-pressed="false">Aggiungi all'itinerario</button>
-                                    </form>
-                                </div>
-                            </article>
-                        </li>
-                    </ul>
+                    <?php if ($trovate > 0): ?>
+                        <ul class="attivita-grid">
+                            <?php foreach ($elenco as $a):
+                                [$file, $area] = $icone[$a['tipo']];
+                                $stagioni = $a['stagioni'] === null ? [] : explode(',', $a['stagioni']);
+                                $nomiStagioni = implode(' · ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
+                                $liberi = (int) $a['posti_liberi'];
+                                ?>
+                                <li>
+                                    <article class="card">
+                                        <?= immagine($a['url_immagine'] ?? 'resources/img/attivita.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
+
+                                        <div class="card-text">
+                                            <p class="tipo"><svg class="icona-attivita" viewBox="<?= $area ?>" aria-hidden="true"><use href="resources/<?= $file ?>"></use></svg> <?= TIPI_ATTIVITA[$a['tipo']] ?></p>
+                                            <h3><?= htmlspecialchars($a['titolo']) ?></h3>
+                                            <p><?= htmlspecialchars($a['descrizione']) ?></p>
+                                            <ul class="meta">
+                                                <li><?= durata((int) $a['durata_minuti']) ?></li>
+                                                <li><?= LIVELLI_IMPEGNO[$a['livello_impegno']] ?></li>
+                                                <?php if ($a['distanza_km'] !== null): ?>
+                                                    <li><?= rtrim(rtrim(number_format((float) $a['distanza_km'], 2, ',', '.'), '0'), ',') ?> km</li>
+                                                <?php endif; ?>
+                                                <?php if ($a['dislivello_m'] !== null): ?>
+                                                    <li><?= (int) $a['dislivello_m'] ?> m di dislivello</li>
+                                                <?php endif; ?>
+                                                <li><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
+                                                <li>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
+                                            </ul>
+                                            <?php if ($a['inizio'] === null): ?>
+                                                <p class="posti">Nessuna data in programma</p>
+                                            <?php else: $inizio = new DateTimeImmutable($a['inizio']); ?>
+                                                <p class="posti">Prossima data: <time datetime="<?= $inizio->format('Y-m-d\TH:i') ?>"><?= dataItaliana($inizio) ?>, ore <?= $inizio->format('H:i') ?></time>.
+                                                    <?= $liberi === 0 ? 'Posti esauriti' : ($liberi === 1 ? '1 posto libero' : "$liberi posti liberi") ?></p>
+                                            <?php endif; ?>
+                                            <div class="azione">
+                                                <button type="button" class="btn-attivita" aria-describedby="nota-itinerario" disabled>Aggiungi all'itinerario</button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
                 </section>
 
-                <!-- Itinerario: PHP sceglie quale dei 4 stati mostrare (vedi stati-itinerario/) -->
+                <!-- Itinerario: la bozza e la prenotazione non sono ancora attive -->
                 <section id="itinerario" aria-labelledby="itinerario-title">
-                    <form class="riquadro" method="post" action="itinerario-azione.php">
-                        <!-- PHP: campo nascosto con il token CSRF -->
+                    <div class="riquadro">
                         <h2 id="itinerario-title">Il tuo itinerario</h2>
-                        <p class="stato"><span class="badge-stato">Bozza</span> <!-- PHP: numero --> 2 attività salvate</p>
-                        <ol class="tappe">
-                            <!-- PHP: un <li> per ogni voce della bozza -->
-                            <li>
-                                <span class="tappa-nome"><svg class="icona-attivita" aria-hidden="true"><use href="#i-piedi"></use></svg> Sentiero dei Larici</span>
-                                <button type="submit" name="rimuovi" value="1" class="btn-rimuovi" aria-label="Rimuovi Sentiero dei Larici">Rimuovi</button>
-                                <span class="durata">3 ore</span>
-                            </li>
-                            <li>
-                                <span class="tappa-nome"><svg class="icona-attivita" aria-hidden="true"><use href="#i-sapori"></use></svg> Degustazione in malga</span>
-                                <button type="submit" name="rimuovi" value="5" class="btn-rimuovi" aria-label="Rimuovi Degustazione in malga">Rimuovi</button>
-                                <span class="durata">2 ore</span>
-                            </li>
-                        </ol>
-                        <div class="avviso" role="note">
-                            <p><strong>Non hai ancora effettuato l'accesso.</strong> Accedi per conservare l'itinerario e ritrovarlo da qualsiasi dispositivo.</p>
-                        </div>
+                        <p class="descrizione">Per prenotare le attività servono un account e un soggiorno confermato: la data deve cadere nei giorni del soggiorno.</p>
+                        <p class="avviso" id="nota-itinerario">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                         <a class="btn-attivita" href="accesso.php">Accedi</a>
                         <a class="btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
-                        <p class="nota">I posti non sono riservati: la disponibilità viene verificata quando confermi.</p>
-                    </form>
+                    </div>
                 </section>
             </div>
         </main>

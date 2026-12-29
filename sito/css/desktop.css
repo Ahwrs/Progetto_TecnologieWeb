@@ -273,6 +273,7 @@ header {
     align-items: stretch;
     justify-content: center;
     gap: 3.5em;
+    width: 100%; /* non deve dipendere dalla lunghezza dei testi delle camere */
     max-width: 75em;
     margin: 0 auto;
 }
