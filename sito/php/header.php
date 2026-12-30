@@ -72,7 +72,8 @@ $indirizzo = isset($base) ? '/' . ltrim($_SERVER['REQUEST_URI'], '/') : '';
 
             <div class="header-buttons">
                 <label class="header-button" id="theme-button">
-                    <input type="checkbox" id="DarkLight" name="DarkLight" aria-label="Tema chiaro">
+                    <span class="sr-only">Tema chiaro</span>
+                    <input type="checkbox" id="DarkLight" name="DarkLight">
                     <span class="slider" aria-hidden="true"></span>
                 </label>
                 <button class="header-button" id="user-button" aria-label="Menù utente" aria-controls="user-menu" aria-expanded="false">
