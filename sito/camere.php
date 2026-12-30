@@ -18,10 +18,10 @@ $notti = $conDate ? $arrivo->diff($partenza)->days : 0;
 // Con date sbagliate non si sa che cosa è libero: nessuna camera
 $tipologie = $errori === [] ? tipologieCamera($luce, $ospiti, $arrivo, $partenza) : [];
 $trovate = count($tipologie);
-$filtrata = $_GET !== [];
+$filtrata = $luce !== null || $ospiti !== 2 || $arrivoCampo !== '' || $partenzaCampo !== '';
 
 if ($errori !== []) {
-    $esito = 'Nessuna camera da mostrare. ' . implode(' ', $errori);
+    $esito = 'Nessuna camera da mostrare: controlla le date.'; // il motivo è accanto al campo
 } elseif ($trovate === 0) {
     $esito = 'Nessuna camera libera con queste scelte. Prova con altre date o un\'altra luce.';
 } elseif ($conDate) {
@@ -130,6 +130,7 @@ require __DIR__ . '/php/header.php';
                                 </select>
                             </div>
                         </div>
+                        <!-- nascosto con JavaScript: la ricerca parte da sola, vedere script.js -->
                         <button type="submit" class="btn-accento" id="aggiorna-disponibilita" form="ricerca-camere">Aggiorna</button>
                         <p class="avviso-ricerca" id="avviso-ricerca" role="status"></p>
                     </fieldset>
@@ -137,7 +138,7 @@ require __DIR__ . '/php/header.php';
                     <!-- Step 2: Scelta della camera -->
                     <fieldset class="rooms">
                         <legend>Camera</legend>
-                        <p class="esito-ricerca"><?= htmlspecialchars($esito) ?><?php if ($filtrata): ?> <a href="camere.php#sezione-prenota">Togli i filtri</a><?php endif; ?></p>
+                        <p class="esito-ricerca" role="status"><?= htmlspecialchars($esito) ?><?php if ($filtrata): ?> <a href="camere.php#sezione-prenota">Togli i filtri</a><?php endif; ?></p>
                         <div id="room-list">
                             <?php foreach ($tipologie as $t):
                                 $id = (int) $t['id'];

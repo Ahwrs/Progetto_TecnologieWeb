@@ -1441,6 +1441,11 @@ fieldset .card:has(input:focus-visible) {
     margin: 0.5em 0;
 }
 
+/* con JavaScript la ricerca parte da sola */
+.js #aggiorna-disponibilita {
+    display: none;
+}
+
 /* Step 2 - Scelta camera (usa .card) */
 .rooms {
     max-height: 30em;

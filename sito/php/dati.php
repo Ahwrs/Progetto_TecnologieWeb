@@ -65,6 +65,7 @@ function ultimaData(): DateTimeImmutable
 }
 
 // Errori sulle date di un soggiorno, con il nome del campo come chiave.
+// Una data impossibile scritta a mano, come il 30 febbraio, arriva dal browser come campo vuoto.
 // Lasciare vuote entrambe le date è ammesso: si cerca senza disponibilità.
 function erroriDate(string $arrivo, string $partenza): array
 {
@@ -76,7 +77,7 @@ function erroriDate(string $arrivo, string $partenza): array
     $al = dataDaCampo($partenza);
 
     if ($dal === null) {
-        $errori['arrivo'] = $arrivo === '' ? 'Inserisci la data di arrivo.' : 'Questa data non esiste.';
+        $errori['arrivo'] = 'Data di arrivo mancante o non valida.';
     } elseif ($dal < new DateTimeImmutable('today')) {
         $errori['arrivo'] = 'La data di arrivo è già passata.';
     } elseif ($dal > ultimaData()) {
@@ -84,7 +85,7 @@ function erroriDate(string $arrivo, string $partenza): array
     }
 
     if ($al === null) {
-        $errori['partenza'] = $partenza === '' ? 'Inserisci la data di partenza.' : 'Questa data non esiste.';
+        $errori['partenza'] = 'Data di partenza mancante o non valida.';
     } elseif ($dal !== null && $al <= $dal) {
         $errori['partenza'] = 'La partenza deve essere dopo l\'arrivo.';
     } elseif ($dal !== null && $dal->diff($al)->days > NOTTI_MASSIME) {

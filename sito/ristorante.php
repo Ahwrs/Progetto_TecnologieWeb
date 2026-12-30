@@ -135,7 +135,7 @@ require __DIR__ . '/php/header.php';
                             <div class="campo">
                                 <label for="ora_arrivo">Ora di arrivo</label>
                                 <select id="ora_arrivo" name="ora_arrivo" required>
-                                    <option value="">Scegli un orario</option>
+                                    <option value="" selected disabled hidden>Scegli un orario</option>
                                     <?php foreach (ORARI_TAVOLO as $servizio => $orari): ?>
                                         <optgroup label="<?= ucfirst($servizio) ?>">
                                             <?php foreach ($orari as $ora): ?>

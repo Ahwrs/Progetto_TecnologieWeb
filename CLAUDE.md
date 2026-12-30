@@ -132,12 +132,13 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Campi telefono: `type="tel"` con `pattern="<?= FORMATO_TELEFONO ?>"`.
 - CSS e script si collegano con `risorsa()`, che aggiunge la data di modifica: senza, il browser può usare la copia vecchia.
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
-- In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`.
+- In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`. Con JavaScript la ricerca parte da sola: `setupCamere()` richiede la pagina e copia i risultati. Il pulsante «Aggiorna» serve solo senza JavaScript: lo nasconde la classe `.js`, ma resta nell'HTML perché un form senza pulsante di invio non passa pa11y.
+- Un messaggio compare in un solo posto: il motivo di un errore accanto al campo, l'esito sopra l'elenco.
 - Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.
 - Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`. Quelle riservate (`sicurezza`, `verifica`) la CI non le vede: validarle a mano dopo l'accesso.
 
 ### CSS
-- Mobile-first con un solo breakpoint a 1024px, applicato con `media` sul `<link>`.
+- Mobile-first con un solo breakpoint a 1024px, applicato con `media` sul `<link>`. Unica eccezione: lo skip link cambia posto a 1700px.
 - Classi in kebab-case. Colori, font e raggi solo tramite variabili (`--color-*`, `--font-size-*`, `--font-family-*`, `--radius`).
 - Temi con `data-theme="dark|light"` su `<html>`; ogni colore va definito e controllato in entrambi.
 - Rispettare sezioni numerate e ordine delle proprietà descritti in testa ai file.

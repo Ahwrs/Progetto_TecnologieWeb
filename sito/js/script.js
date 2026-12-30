@@ -201,29 +201,117 @@ function setupMenuRistorante() {
 
 /*
     RICERCA DELLE CAMERE
-    Disponibilità, date e totali li calcola il server. Qui si aggiungono la camera
-    scelta e il suo totale; se la ricerca cambia, il risultato vecchio si svuota
-    finché non si preme "Aggiorna".
+    Parte da sola quando cambia un filtro. Disponibilità, errori e totali li calcola
+    sempre camere.php: qui si chiede la stessa pagina e se ne copiano i risultati,
+    così campi, focus e posizione restano dove sono.
 */
 
 function setupCamere() {
     const form = document.getElementById('ricerca-camere');
     if (!form) return;
 
+    const ATTESA = 600; // millisecondi dall'ultima modifica, per non cercare a ogni tasto
     const arrivo = document.getElementById('arrivo');
     const partenza = document.getElementById('partenza');
     const avviso = document.getElementById('avviso-ricerca');
-    const campi = Array.from(form.elements).filter((campo) => campo.type !== 'submit');
-    const camere = Array.from(document.querySelectorAll('input[name="tipologia"]'));
+    const esito = document.querySelector('.esito-ricerca');
+    const elenco = document.getElementById('room-list');
     const voci = Array.from(document.querySelectorAll('.summary-elenco [id]'));
-    const testiServer = new Map(voci.map((voce) => [voce.id, voce.textContent]));
-    const limitiServer = [partenza.min, partenza.max];
+    const campi = Array.from(form.elements).filter((campo) => campo.type !== 'submit');
+    let timer = 0;
+    let richiesta = null;
 
-    // confronta con ciò che ha mandato il server, non con ciò che il browser ha ripristinato
-    function modificato(campo) {
-        if (campo.type === 'radio') return campo.checked !== campo.defaultChecked;
-        if (campo.type === 'select-one') return !campo.selectedOptions[0].defaultSelected;
-        return campo.value !== campo.defaultValue;
+    // si scrive solo ciò che cambia: avvisi e riepilogo sono letti dagli screen reader
+    function scrivi(elemento, testo) {
+        if (elemento.textContent !== testo) elemento.textContent = testo;
+    }
+
+    // scrivendo da tastiera l'anno passa da 0002, 0020 e 0202
+    const nonValida = (campo) => campo.validity.badInput || (campo.value !== '' && campo.value < '1000');
+
+    // che cosa manca per poter cercare; vuoto se non manca niente
+    function mancanza() {
+        if (nonValida(arrivo)) return 'La data di arrivo non è completa o non esiste.';
+        if (nonValida(partenza)) return 'La data di partenza non è completa o non esiste.';
+        if (arrivo.value && !partenza.value) return 'Ora scegli la data di partenza.';
+        if (!arrivo.value && partenza.value) return 'Ora scegli la data di arrivo.';
+        return '';
+    }
+
+    function mostraScelta() {
+        const scelta = elenco.querySelector('input:checked');
+        scrivi(document.getElementById('summary-camera'), scelta ? scelta.dataset.camera : '-');
+        scrivi(document.getElementById('summary-totale'), scelta ? scelta.dataset.totale : '-');
+    }
+
+    // le camere mostrate valgono per la ricerca precedente: non si possono più scegliere
+    function sospendi() {
+        elenco.querySelectorAll('input').forEach((camera) => {
+            camera.checked = false;
+            camera.disabled = true;
+        });
+        mostraScelta();
+    }
+
+    function aggiornaErrore(campo, pagina) {
+        const nuovo = pagina ? pagina.getElementById(campo.id) : null;
+        ['aria-invalid', 'aria-describedby'].forEach((nome) => {
+            if (nuovo && nuovo.hasAttribute(nome)) {
+                campo.setAttribute(nome, nuovo.getAttribute(nome));
+            } else {
+                campo.removeAttribute(nome);
+            }
+        });
+
+        const vecchio = document.getElementById('errore-' + campo.id);
+        if (vecchio) vecchio.remove();
+        const errore = pagina ? pagina.getElementById('errore-' + campo.id) : null;
+        if (errore) {
+            errore.setAttribute('role', 'alert');
+            campo.after(errore);
+        }
+    }
+
+    function mostraRisultati(pagina) {
+        esito.replaceChildren(...pagina.querySelector('.esito-ricerca').childNodes);
+        elenco.replaceChildren(...pagina.getElementById('room-list').childNodes);
+        elenco.closest('.rooms').scrollTop = 0;
+        voci.forEach((voce) => scrivi(voce, pagina.getElementById(voce.id).textContent));
+        aggiornaErrore(arrivo, pagina);
+        aggiornaErrore(partenza, pagina);
+    }
+
+    async function cerca() {
+        const messaggio = mancanza();
+        scrivi(avviso, messaggio);
+        if (messaggio) {
+            // un solo messaggio: via gli errori e i dati della ricerca precedente
+            aggiornaErrore(arrivo, null);
+            aggiornaErrore(partenza, null);
+            voci.forEach((voce) => scrivi(voce, '-'));
+            if (elenco.querySelector('input')) scrivi(esito, 'Camere della ricerca precedente.');
+            return;
+        }
+
+        const valori = Array.from(new FormData(form)).filter(([, valore]) => valore !== '');
+        const indirizzo = 'camere.php?' + new URLSearchParams(valori);
+        richiesta = new AbortController();
+        try {
+            const risposta = await fetch(indirizzo, { signal: richiesta.signal });
+            if (!risposta.ok) throw new Error('stato ' + risposta.status);
+            mostraRisultati(new DOMParser().parseFromString(await risposta.text(), 'text/html'));
+            history.replaceState(null, '', indirizzo); // ricaricando la pagina la ricerca resta
+        } catch (errore) {
+            if (errore.name === 'AbortError') return; // nel frattempo i filtri sono cambiati
+            scrivi(avviso, 'Non riesco ad aggiornare le camere. Ricarica la pagina.');
+        }
+    }
+
+    function programmaRicerca(attesa) {
+        if (richiesta) richiesta.abort();
+        clearTimeout(timer);
+        sospendi();
+        timer = setTimeout(cerca, attesa);
     }
 
     function aggiungiGiorni(data, giorni) {
@@ -232,45 +320,48 @@ function setupCamere() {
         return risultato.toISOString().slice(0, 10);
     }
 
-    function aggiorna() {
-        const superata = campi.some(modificato);
-        const messaggio = superata ? 'Hai cambiato la ricerca: premi Aggiorna per vedere le camere libere.' : '';
-        if (avviso.textContent !== messaggio) avviso.textContent = messaggio;
-
-        camere.forEach((camera) => {
-            camera.disabled = superata;
-            if (superata) camera.checked = false;
-        });
-
-        const testi = new Map(testiServer);
-        const scelta = camere.find((camera) => camera.checked);
-        if (superata) {
-            testi.forEach((testo, id) => testi.set(id, '-'));
-        } else if (scelta) {
-            testi.set('summary-camera', scelta.dataset.camera);
-            testi.set('summary-totale', scelta.dataset.totale);
-        }
-        // si tocca solo ciò che cambia: il riepilogo è letto dagli screen reader
-        voci.forEach((voce) => {
-            if (voce.textContent !== testi.get(voce.id)) voce.textContent = testi.get(voce.id);
-        });
-    }
-
+    // solo quando cambia l'arrivo: toccare i limiti di un campo mentre ci si scrive lo svuota
     function limitaPartenza() {
-        const notti = Number(partenza.dataset.nottiMassime);
-        [partenza.min, partenza.max] = arrivo.value
-            ? [aggiungiGiorni(arrivo.value, 1), aggiungiGiorni(arrivo.value, notti)]
-            : limitiServer;
+        if (!arrivo.value || nonValida(arrivo)) return;
+        partenza.min = aggiungiGiorni(arrivo.value, 1);
+        partenza.max = aggiungiGiorni(arrivo.value, Number(partenza.dataset.nottiMassime));
     }
 
-    campi.forEach((campo) => campo.addEventListener('change', aggiorna));
-    camere.forEach((camera) => camera.addEventListener('change', aggiorna));
-    arrivo.addEventListener('change', limitaPartenza);
+    function ripristinato(campo) {
+        if (campo.type === 'radio') return campo.checked !== campo.defaultChecked;
+        if (campo.type === 'select-one') return !campo.selectedOptions[0].defaultSelected;
+        return campo.value !== campo.defaultValue;
+    }
 
-    // tornando indietro il browser può ripristinare campi e scelte
-    window.addEventListener('pageshow', () => {
+    arrivo.addEventListener('input', limitaPartenza);
+    campi.forEach((campo) => campo.addEventListener('input', () => programmaRicerca(ATTESA)));
+    // da vuota a impossibile (30 febbraio) la data vale sempre '' e il browser non manda 'input'
+    [arrivo, partenza].forEach((campo) => {
+        let eraIncompleta = false;
+        const controlla = () => {
+            const incompleta = campo.validity.badInput;
+            if (incompleta || eraIncompleta) programmaRicerca(ATTESA);
+            eraIncompleta = incompleta;
+        };
+        campo.addEventListener('keyup', controlla);
+        campo.addEventListener('blur', controlla);
+    });
+    // con Invio in un campo la ricerca parte subito, senza ricaricare la pagina
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        programmaRicerca(0);
+    });
+    elenco.addEventListener('change', mostraScelta);
+
+    // tornando indietro il browser può rimettere filtri diversi da quelli della pagina
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) return;
         limitaPartenza();
-        aggiorna();
+        if (campi.some(ripristinato)) {
+            programmaRicerca(ATTESA);
+        } else {
+            mostraScelta();
+        }
     });
 }
 

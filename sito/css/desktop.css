@@ -49,11 +49,16 @@ p {
     line-height: 1.6;
 }
 
-/* sotto l'header e alla stessa altezza della breadcrumb, così non copre nulla */
 .jump-to-content:focus {
-    top: 9.5em;
-    left: 1.2em;
     width: fit-content;
+}
+
+/* finché l'header non lascia spazio a destra, il link sta sotto, all'altezza della breadcrumb */
+@media (max-width: 1699px) {
+    .jump-to-content:focus {
+        top: 9.5em;
+        right: 1.2em;
+    }
 }
 
 /* ==========================================================================
@@ -294,7 +299,7 @@ header {
 
 #sezione-prenota .rooms {
     flex: 2 1 0;
-    max-height: 25em;
+    height: 25em; /* fissa: la sezione non cambia misura quando le camere sono poche o nessuna */
     padding: 0 0.5em;
 }
 
