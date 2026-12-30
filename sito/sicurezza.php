@@ -133,7 +133,7 @@ require __DIR__ . '/php/header.php';
 
                     </div>
                     <button type="submit" class="btn-accento">Attiva</button>
-                    <script src="js/qrcode.js"></script>
+                    <script src="<?= risorsa('js/qrcode.js') ?>"></script>
                 </form>
             <?php elseif ($condiviso): ?>
                 <div class="form-accesso">

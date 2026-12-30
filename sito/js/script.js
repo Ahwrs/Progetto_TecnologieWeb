@@ -134,13 +134,12 @@ function setupMenuRistorante() {
     const pulsanti = Array.from(document.querySelectorAll('.menu-nav a'));
     const precedente = slider.querySelector('.menu-prev');
     const successiva = slider.querySelector('.menu-next');
-    const stato = document.getElementById('menu-stato');
 
     if (categorie.length === 0) return;
 
     let corrente = 0;
 
-    function mostra(indice, annuncia) {
+    function mostra(indice) {
         corrente = (indice + categorie.length) % categorie.length; // dopo l'ultima si riparte dalla prima
 
         categorie.forEach((categoria, i) => {
@@ -155,16 +154,19 @@ function setupMenuRistorante() {
                 pulsante.removeAttribute('aria-current');
             }
         });
-
-        // annuncio per gli screen reader (non alla prima visualizzazione)
-        if (annuncia && stato) {
-            const titolo = categorie[corrente].querySelector('h3').textContent;
-            stato.textContent = titolo + ', categoria ' + (corrente + 1) + ' di ' + categorie.length;
-        }
     }
 
-    precedente.addEventListener('click', () => mostra(corrente - 1, true));
-    successiva.addEventListener('click', () => mostra(corrente + 1, true));
+    // Usata da frecce e link: porta il focus sul titolo, così lo screen reader legge la nuova categoria
+    function vaiA(indice) {
+        mostra(indice);
+
+        const titolo = categorie[corrente].querySelector('h3');
+        titolo.setAttribute('tabindex', '-1');
+        setTimeout(() => titolo.focus({ preventScroll: true }), 100); // prima la categoria è ancora nascosta
+    }
+
+    precedente.addEventListener('click', () => vaiA(corrente - 1));
+    successiva.addEventListener('click', () => vaiA(corrente + 1));
 
     // trascinando a sinistra si va alla categoria successiva, a destra alla precedente
     let inizioX = 0;
@@ -180,7 +182,7 @@ function setupMenuRistorante() {
         const dy = event.changedTouches[0].clientY - inizioY;
         // solo gesti chiaramente orizzontali, per non interferire con lo scorrimento della pagina
         if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        mostra(dx < 0 ? corrente + 1 : corrente - 1, true);
+        mostra(dx < 0 ? corrente + 1 : corrente - 1);
     }, { passive: true });
 
     pulsanti.forEach((pulsante) => {
@@ -188,13 +190,13 @@ function setupMenuRistorante() {
             const indice = categorie.findIndex((c) => '#' + c.id === pulsante.getAttribute('href'));
             if (indice === -1) return;
             event.preventDefault();
-            mostra(indice, true);
+            vaiA(indice);
         });
     });
 
     // se l'indirizzo contiene già una categoria (es. ristorante.php#dolci) parte da quella
     const iniziale = categorie.findIndex((c) => '#' + c.id === window.location.hash);
-    mostra(iniziale === -1 ? 0 : iniziale, false);
+    mostra(iniziale === -1 ? 0 : iniziale);
 }
 
 /*

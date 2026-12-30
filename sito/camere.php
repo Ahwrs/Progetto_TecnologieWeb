@@ -160,20 +160,14 @@ require __DIR__ . '/php/header.php';
                 <!-- Step 3: Riepilogo e prenotazione -->
                 <div id="summary" class="card" aria-live="polite">
                     <h3>La tua prenotazione</h3>
-                    <dl>
-                        <dt>Camera</dt>
-                        <dd id="summary-camera">-</dd>
-                        <dt>Arrivo</dt>
-                        <dd id="summary-arrivo"><?= $conDate ? dataItaliana($arrivo) : '-' ?></dd>
-                        <dt>Partenza</dt>
-                        <dd id="summary-partenza"><?= $conDate ? dataItaliana($partenza) : '-' ?></dd>
-                        <dt>Notti</dt>
-                        <dd id="summary-notti"><?= $conDate ? $notti : '-' ?></dd>
-                        <dt>Ospiti</dt>
-                        <dd id="summary-ospiti"><?= $ospiti ?></dd>
-                        <dt>Totale</dt>
-                        <dd id="summary-totale">-</dd>
-                    </dl>
+                    <ul class="summary-elenco">
+                        <li><span>Camera<span class="sr-only">:</span></span> <span id="summary-camera">-</span></li>
+                        <li><span>Arrivo<span class="sr-only">:</span></span> <span id="summary-arrivo"><?= $conDate ? dataItaliana($arrivo) : '-' ?></span></li>
+                        <li><span>Partenza<span class="sr-only">:</span></span> <span id="summary-partenza"><?= $conDate ? dataItaliana($partenza) : '-' ?></span></li>
+                        <li><span>Notti<span class="sr-only">:</span></span> <span id="summary-notti"><?= $conDate ? $notti : '-' ?></span></li>
+                        <li><span>Ospiti<span class="sr-only">:</span></span> <span id="summary-ospiti"><?= $ospiti ?></span></li>
+                        <li><span>Totale<span class="sr-only">:</span></span> <span id="summary-totale">-</span></li>
+                    </ul>
                     <button type="button" class="btn-accento" id="prenota-button" aria-describedby="nota-prenotazione" disabled>Prenota la camera</button>
                     <p id="nota-prenotazione">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
                 </div>

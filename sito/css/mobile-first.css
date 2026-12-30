@@ -878,13 +878,17 @@ html:not(.js) .menu-freccia {
     overflow-y: auto;
 }
 
+/* nell'HTML il titolo viene prima della data, per lo screen reader: a schermo la data resta sopra */
 #news-section .news-item {
+    display: flex;
+    flex-direction: column;
     margin-top: 1em;
     padding-top: 1em;
     border-top: 1px solid var(--color-border);
 }
 
 #news-section .news-date {
+    order: -1;
     margin-bottom: 0.3em;
     font-weight: 600;
     color: var(--color-highlight);
@@ -1560,21 +1564,28 @@ fieldset .card:has(input:focus-visible) {
     margin: 0 auto 1em;
 }
 
-#summary dl {
+#summary .summary-elenco {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.5em 1em;
     margin-bottom: 1.5em;
+    font-size: inherit; /* su desktop gli ul sono più piccoli e cambierebbero gli spazi in em */
+    list-style: none;
 }
 
-#summary dt {
+/* le righe usano le colonne dell'elenco, così i valori restano incolonnati */
+#summary .summary-elenco li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     font-size: var(--font-size-sm);
+}
+
+#summary .summary-elenco li > span:first-child {
     font-weight: 600;
 }
 
-#summary dd {
-    margin: 0;
-    font-size: var(--font-size-sm);
+#summary .summary-elenco li > span:last-child {
     text-align: right;
 }
 
@@ -1703,6 +1714,11 @@ fieldset .card:has(input:focus-visible) {
     border-radius: 999px;
 }
 
+/* nell'HTML il titolo viene prima del tipo, per lo screen reader: a schermo il tipo resta sopra */
+.attivita-grid .tipo {
+    order: -1;
+}
+
 .meta {
     display: flex;
     flex-wrap: wrap;
@@ -1735,7 +1751,8 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .btn-attivita[aria-pressed="true"]::before {
-    content: "✓ ";
+    content: "✓ "; /* per i browser che non capiscono la riga sotto */
+    content: "✓ " / ""; /* dopo la barra il testo per lo screen reader, qui vuoto */
 }
 
 a.btn-attivita {
@@ -1751,6 +1768,8 @@ a.btn-attivita {
 }
 
 .btn-rimuovi {
+    grid-row: 1;
+    grid-column: 2;
     padding: 0.2em 0.6em;
     font: inherit;
     font-size: var(--font-size-sm);

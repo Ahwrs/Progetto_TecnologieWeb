@@ -78,31 +78,32 @@ require __DIR__ . '/php/header.php';
                     <p class="risultati"><?= $trovate === 0 ? 'Nessuna attività con questi filtri' : ($trovate === 1 ? '1 attività trovata' : "$trovate attività trovate") ?></p>
 
                     <?php if ($trovate > 0): ?>
-                        <ul class="attivita-grid">
+                        <ul class="attivita-grid" aria-label="Attività disponibili">
                             <?php foreach ($elenco as $a):
                                 [$file, $area] = $icone[$a['tipo']];
                                 $stagioni = $a['stagioni'] === null ? [] : explode(',', $a['stagioni']);
                                 $nomiStagioni = implode(' · ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
                                 $liberi = (int) $a['posti_liberi'];
+                                $km = $a['distanza_km'] === null ? null : rtrim(rtrim(number_format((float) $a['distanza_km'], 2, ',', '.'), '0'), ',');
                                 ?>
                                 <li>
                                     <article class="card">
                                         <?= immagine($a['url_immagine'] ?? 'resources/img/attivita.webp', '', '(min-width: 1024px) 26em, 100vw') ?>
 
                                         <div class="card-text">
-                                            <p class="tipo"><svg class="icona-attivita" viewBox="<?= $area ?>" aria-hidden="true"><use href="resources/<?= $file ?>"></use></svg> <?= TIPI_ATTIVITA[$a['tipo']] ?></p>
                                             <h3><?= htmlspecialchars($a['titolo']) ?></h3>
+                                            <p class="tipo"><svg class="icona-attivita" viewBox="<?= $area ?>" aria-hidden="true"><use href="resources/<?= $file ?>"></use></svg> <span class="sr-only">Tipo: </span><?= TIPI_ATTIVITA[$a['tipo']] ?></p>
                                             <p><?= htmlspecialchars($a['descrizione']) ?></p>
                                             <ul class="meta">
-                                                <li><?= durata((int) $a['durata_minuti']) ?></li>
-                                                <li><?= LIVELLI_IMPEGNO[$a['livello_impegno']] ?></li>
-                                                <?php if ($a['distanza_km'] !== null): ?>
-                                                    <li><?= rtrim(rtrim(number_format((float) $a['distanza_km'], 2, ',', '.'), '0'), ',') ?> km</li>
+                                                <li><span class="sr-only">Durata: </span><?= durata((int) $a['durata_minuti']) ?></li>
+                                                <li><span class="sr-only">Difficoltà: </span><?= LIVELLI_IMPEGNO[$a['livello_impegno']] ?></li>
+                                                <?php if ($km !== null): ?>
+                                                    <li><span class="sr-only">Distanza: <?= $km ?> chilometri</span><span aria-hidden="true"><?= $km ?> km</span></li>
                                                 <?php endif; ?>
                                                 <?php if ($a['dislivello_m'] !== null): ?>
-                                                    <li><?= (int) $a['dislivello_m'] ?> m di dislivello</li>
+                                                    <li><span class="sr-only">Dislivello: <?= (int) $a['dislivello_m'] ?> metri</span><span aria-hidden="true"><?= (int) $a['dislivello_m'] ?> m di dislivello</span></li>
                                                 <?php endif; ?>
-                                                <li><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
+                                                <li><span class="sr-only">Stagione: </span><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
                                                 <li>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
                                             </ul>
                                             <?php if ($a['inizio'] === null): ?>
@@ -112,7 +113,7 @@ require __DIR__ . '/php/header.php';
                                                     <?= $liberi === 0 ? 'Posti esauriti' : ($liberi === 1 ? '1 posto libero' : "$liberi posti liberi") ?></p>
                                             <?php endif; ?>
                                             <div class="azione">
-                                                <button type="button" class="btn-accento btn-attivita" aria-describedby="nota-itinerario" disabled>Aggiungi all'itinerario</button>
+                                                <button type="button" class="btn-accento btn-attivita" aria-describedby="nota-itinerario" disabled>Aggiungi all'itinerario<span class="sr-only">: <?= htmlspecialchars($a['titolo']) ?></span></button>
                                             </div>
                                         </div>
                                     </article>

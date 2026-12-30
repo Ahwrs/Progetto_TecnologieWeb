@@ -34,10 +34,10 @@ $home = $pagina === 'index';
 
         <link rel="icon" type="image/svg+xml" href="resources/logo.svg">
         <link rel="apple-touch-icon" sizes="180x180" href="resources/logo.svg">
-        <link rel="stylesheet" href="css/mobile-first.css" media="screen">
-        <link rel="stylesheet" href="css/desktop.css" media="screen and (min-width: 1024px)">
-        <link rel="stylesheet" href="css/stampa.css" media="print">
-        <script src="js/script.js"></script>
+        <link rel="stylesheet" href="<?= risorsa('css/mobile-first.css') ?>" media="screen">
+        <link rel="stylesheet" href="<?= risorsa('css/desktop.css') ?>" media="screen and (min-width: 1024px)">
+        <link rel="stylesheet" href="<?= risorsa('css/stampa.css') ?>" media="print">
+        <script src="<?= risorsa('js/script.js') ?>"></script>
     </head>
 
     <body>
@@ -66,7 +66,8 @@ $home = $pagina === 'index';
 
             <div class="header-buttons">
                 <label class="header-button" id="theme-button">
-                    <input type="checkbox" id="DarkLight" name="DarkLight" aria-label="Tema chiaro">
+                    <span class="sr-only">Tema chiaro</span>
+                    <input type="checkbox" id="DarkLight" name="DarkLight">
                     <span class="slider" aria-hidden="true"></span>
                 </label>
                 <button class="header-button" id="user-button" aria-label="Menù utente" aria-controls="user-menu" aria-expanded="false">
@@ -92,10 +93,10 @@ $home = $pagina === 'index';
         <nav aria-label="Percorso" id="breadcrumb">
             <ol>
                 <?php if ($home): ?>
-                    <li><span lang="en">Home</span></li>
+                    <li aria-current="page"><span lang="en">Home</span></li>
                 <?php else: ?>
                     <li><a href="index.php"><span lang="en">Home</span></a></li>
-                    <li><?= htmlspecialchars($titolo) ?></li>
+                    <li aria-current="page"><?= htmlspecialchars($titolo) ?></li>
                 <?php endif; ?>
             </ol>
         </nav>

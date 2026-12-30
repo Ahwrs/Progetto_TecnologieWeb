@@ -29,6 +29,7 @@ set_exception_handler(function (Throwable $e): void {
 
 header_remove('X-Powered-By');
 header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-cache'); // il browser ricontrolla la pagina a ogni visita
 header("Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
@@ -51,6 +52,13 @@ function vociMenu(array $voci, string $pagina, string $classe): string
             : "<li><a href=\"$nome.php\">$testo</a></li>\n";
     }
     return $html;
+}
+
+// Indirizzo di un CSS o di uno script. La data di modifica fa scaricare di nuovo il file quando cambia.
+function risorsa(string $url): string
+{
+    $file = dirname(__DIR__) . '/' . $url;
+    return is_file($file) ? $url . '?v=' . filemtime($file) : $url;
 }
 
 // Tag <img> con dimensioni e versioni ridotte (nome-480.webp, nome-800.webp), se ci sono.
