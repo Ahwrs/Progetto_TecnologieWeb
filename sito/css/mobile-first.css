@@ -1139,6 +1139,11 @@ html:not(.js) .menu-freccia {
     min-width: 0;
 }
 
+/* avviso vuoto: annulla il gap. Con display: none gli screen reader non lo leggerebbero quando compare */
+#avviso-chiusura:empty {
+    margin-top: -0.3em;
+}
+
 #prenotazione .campo-largo {
     grid-column: 1 / -1;
 }
@@ -1154,6 +1159,7 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input,
+#prenotazione select,
 #prenotazione textarea {
     padding: 0.6em 0.8em;
     font: inherit;
@@ -1165,6 +1171,7 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione .campo input,
+#prenotazione .campo select,
 #prenotazione .campo textarea {
     width: 100%;
 }
@@ -1180,6 +1187,7 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input:focus-visible,
+#prenotazione select:focus-visible,
 #prenotazione textarea:focus-visible {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 1px var(--color-accent);
@@ -1201,52 +1209,11 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input,
+#prenotazione select,
 #prenotazione textarea,
 #prenotazione button {
     scroll-margin-top: 3em;
     scroll-margin-bottom: calc(var(--bottom-bar-height) + 2 * var(--bottom-bar-gap) + 1em);
-}
-
-#prenotazione .opzioni {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5em;
-}
-
-#prenotazione .opzioni label {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    min-height: 2.75em;
-    font-weight: 400;
-}
-
-#prenotazione .opzioni input {
-    -webkit-appearance: none;
-    appearance: none;
-    flex-shrink: 0;
-    width: 1.5em;
-    height: 1.5em;
-    padding: 0;
-    background-color: var(--color-bg); /* stesso sfondo degli altri campi */
-    border: 2px solid var(--color-field-border); /* stesso bordo degli altri campi */
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-#prenotazione .opzioni input:focus-visible {
-    border-color: var(--color-accent);
-}
-
-#prenotazione .opzioni input:checked {
-    background-color: var(--color-accent);
-    border-color: var(--color-field-border);
-    box-shadow: inset 0 0 0 0.25em var(--color-bg);
-}
-
-#prenotazione .opzioni input:checked:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 0.25em var(--color-bg), 0 0 0 1px var(--color-accent);
 }
 
 /* pulsante di invio del modulo */
@@ -1492,6 +1459,17 @@ fieldset .card:has(input:focus-visible) {
 .esito-ricerca {
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
+}
+
+.avviso-ricerca {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* ricerca cambiata: le camere mostrate non valgono più */
+.room-card:has(input:disabled) {
+    opacity: 0.5;
 }
 
 .date-inputs .form-errore {

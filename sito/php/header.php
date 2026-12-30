@@ -6,6 +6,7 @@ declare(strict_types=1);
 //   $pagina       nome del file senza .php
 //   $titolo       titolo breve, usato in <title> e nella breadcrumb
 //   $descrizione  testo per i motori di ricerca
+// Solo errore.php definisce $base, la cartella del sito da cui partono i percorsi relativi.
 
 $menuPrincipale = [
     'index' => '<span lang="en">Home</span>',
@@ -19,12 +20,17 @@ $menuUtente = $utente !== null ? ['sicurezza' => 'Sicurezza'] : [
     'registrazione' => 'Registrati',
 ];
 $home = $pagina === 'index';
+// con <base> anche le ancore partirebbero da lì: serve l'indirizzo aperto
+$indirizzo = isset($base) ? '/' . ltrim($_SERVER['REQUEST_URI'], '/') : '';
 ?>
 <!DOCTYPE html>
 
 <html lang="it" data-theme="dark">
     <head>
         <meta charset="utf-8">
+        <?php if (isset($base)): ?>
+            <base href="<?= htmlspecialchars($base) ?>">
+        <?php endif; ?>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title><?= $home ? NOME_LOCANDA : htmlspecialchars($titolo) . ' - ' . NOME_LOCANDA ?></title>
@@ -41,7 +47,7 @@ $home = $pagina === 'index';
     </head>
 
     <body>
-        <a class="jump-to-content" href="#contenuto">Salta al contenuto</a>
+        <a class="jump-to-content" href="<?= htmlspecialchars($indirizzo) ?>#contenuto">Salta al contenuto</a>
 
         <header>
             <?php if (!$home): ?><a href="index.php"><?php endif; ?>

@@ -200,24 +200,98 @@ function setupMenuRistorante() {
 }
 
 /*
-    RIEPILOGO DELLA CAMERA SCELTA
-    Date, notti e ospiti li scrive il server dopo la ricerca. Qui si aggiungono
-    solo la camera e il totale, letti dagli attributi data- del radio.
+    RICERCA DELLE CAMERE
+    Disponibilità, date e totali li calcola il server. Qui si aggiungono la camera
+    scelta e il suo totale; se la ricerca cambia, il risultato vecchio si svuota
+    finché non si preme "Aggiorna".
 */
 
-function setupRiepilogoCamera() {
-    const elenco = document.getElementById('room-list');
-    if (!elenco) return;
+function setupCamere() {
+    const form = document.getElementById('ricerca-camere');
+    if (!form) return;
 
-    function aggiorna() {
-        const scelta = elenco.querySelector('input[name="tipologia"]:checked');
-        if (!scelta) return;
-        document.getElementById('summary-camera').textContent = scelta.dataset.camera;
-        document.getElementById('summary-totale').textContent = scelta.dataset.totale || 'Scegli le date';
+    const arrivo = document.getElementById('arrivo');
+    const partenza = document.getElementById('partenza');
+    const avviso = document.getElementById('avviso-ricerca');
+    const campi = Array.from(form.elements).filter((campo) => campo.type !== 'submit');
+    const camere = Array.from(document.querySelectorAll('input[name="tipologia"]'));
+    const voci = Array.from(document.querySelectorAll('.summary-elenco [id]'));
+    const testiServer = new Map(voci.map((voce) => [voce.id, voce.textContent]));
+    const limitiServer = [partenza.min, partenza.max];
+
+    // confronta con ciò che ha mandato il server, non con ciò che il browser ha ripristinato
+    function modificato(campo) {
+        if (campo.type === 'radio') return campo.checked !== campo.defaultChecked;
+        if (campo.type === 'select-one') return !campo.selectedOptions[0].defaultSelected;
+        return campo.value !== campo.defaultValue;
     }
 
-    elenco.addEventListener('change', aggiorna);
-    aggiorna(); // il browser può ripristinare la scelta tornando indietro
+    function aggiungiGiorni(data, giorni) {
+        const risultato = new Date(data + 'T00:00:00Z');
+        risultato.setUTCDate(risultato.getUTCDate() + giorni);
+        return risultato.toISOString().slice(0, 10);
+    }
+
+    function aggiorna() {
+        const superata = campi.some(modificato);
+        const messaggio = superata ? 'Hai cambiato la ricerca: premi Aggiorna per vedere le camere libere.' : '';
+        if (avviso.textContent !== messaggio) avviso.textContent = messaggio;
+
+        camere.forEach((camera) => {
+            camera.disabled = superata;
+            if (superata) camera.checked = false;
+        });
+
+        const testi = new Map(testiServer);
+        const scelta = camere.find((camera) => camera.checked);
+        if (superata) {
+            testi.forEach((testo, id) => testi.set(id, '-'));
+        } else if (scelta) {
+            testi.set('summary-camera', scelta.dataset.camera);
+            testi.set('summary-totale', scelta.dataset.totale);
+        }
+        // si tocca solo ciò che cambia: il riepilogo è letto dagli screen reader
+        voci.forEach((voce) => {
+            if (voce.textContent !== testi.get(voce.id)) voce.textContent = testi.get(voce.id);
+        });
+    }
+
+    function limitaPartenza() {
+        const notti = Number(partenza.dataset.nottiMassime);
+        [partenza.min, partenza.max] = arrivo.value
+            ? [aggiungiGiorni(arrivo.value, 1), aggiungiGiorni(arrivo.value, notti)]
+            : limitiServer;
+    }
+
+    campi.forEach((campo) => campo.addEventListener('change', aggiorna));
+    camere.forEach((camera) => camera.addEventListener('change', aggiorna));
+    arrivo.addEventListener('change', limitaPartenza);
+
+    // tornando indietro il browser può ripristinare campi e scelte
+    window.addEventListener('pageshow', () => {
+        limitaPartenza();
+        aggiorna();
+    });
+}
+
+/*
+    GIORNI DI CHIUSURA DEL RISTORANTE
+    Il calendario non può escludere singoli giorni: l'avviso compare dopo la scelta.
+*/
+
+function setupChiusure() {
+    const data = document.querySelector('input[data-chiusure]');
+    if (!data) return;
+
+    const avviso = document.getElementById('avviso-chiusura');
+    const chiusure = data.dataset.chiusure.split(' ');
+
+    data.addEventListener('change', () => {
+        const chiuso = data.value !== '' && chiusure.includes(data.value);
+        const messaggio = chiuso ? 'In questo giorno il ristorante è chiuso.' : '';
+        avviso.textContent = messaggio;
+        data.setCustomValidity(messaggio); // blocca anche l'invio del modulo
+    });
 }
 
 /*
@@ -261,6 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupThemeToggle();
     setupMenus();
     setupMenuRistorante();
-    setupRiepilogoCamera();
+    setupCamere();
+    setupChiusure();
     setupQr();
 });

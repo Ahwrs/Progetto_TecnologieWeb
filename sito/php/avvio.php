@@ -90,3 +90,9 @@ function immagine(string $url, string $alt, string $sizes): string
     }
     return $html . '>';
 }
+
+// Un indirizzo come index.php/abc aprirebbe la pagina senza stili: vale come inesistente
+if (($_SERVER['PATH_INFO'] ?? '') !== '') {
+    require dirname(__DIR__) . '/errore.php';
+    exit;
+}

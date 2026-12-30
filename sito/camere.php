@@ -15,19 +15,24 @@ $arrivo = $conDate ? dataDaCampo($arrivoCampo) : null;
 $partenza = $conDate ? dataDaCampo($partenzaCampo) : null;
 $notti = $conDate ? $arrivo->diff($partenza)->days : 0;
 
-$tipologie = tipologieCamera($luce, $ospiti, $arrivo, $partenza);
+// Con date sbagliate non si sa che cosa è libero: nessuna camera
+$tipologie = $errori === [] ? tipologieCamera($luce, $ospiti, $arrivo, $partenza) : [];
 $trovate = count($tipologie);
 $filtrata = $_GET !== [];
 
 if ($errori !== []) {
-    $esito = 'Controlla le date: per ora vedi tutte le camere adatte, anche occupate.';
+    $esito = 'Nessuna camera da mostrare. ' . implode(' ', $errori);
 } elseif ($trovate === 0) {
     $esito = 'Nessuna camera libera con queste scelte. Prova con altre date o un\'altra luce.';
 } elseif ($conDate) {
     $esito = $trovate === 1 ? '1 tipo di camera libero' : "$trovate tipi di camera liberi";
 } else {
-    $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per vedere quali sono liberi.';
+    $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per vedere le camere libere e prenotare.';
 }
+
+// Limiti dei calendari: la partenza dipende dall'arrivo, script.js li aggiorna quando cambia
+$minPartenza = ($arrivo ?? new DateTimeImmutable('today'))->modify('+1 day');
+$maxPartenza = ($arrivo ?? ultimaData())->modify('+' . NOTTI_MASSIME . ' days');
 
 $pagina = 'camere';
 $titolo = 'Camere';
@@ -49,7 +54,8 @@ require __DIR__ . '/php/header.php';
             </section>
 
             <!-- I campi della ricerca stanno in due sezioni e si collegano qui con l'attributo form -->
-            <form id="ricerca-camere" action="camere.php#sezione-prenota" method="get"></form>
+            <!-- novalidate: gli errori sulle date li spiega il server, accanto ai campi -->
+            <form id="ricerca-camere" action="camere.php#sezione-prenota" method="get" novalidate></form>
 
             <!-- Sezione "Scegli la luce che preferisci" -->
             <section id="sezione-luci">
@@ -105,13 +111,13 @@ require __DIR__ . '/php/header.php';
                         <div class="date-inputs">
                             <div class="field">
                                 <label for="arrivo">Arrivo</label>
-                                <input type="date" id="arrivo" name="arrivo" form="ricerca-camere" min="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($arrivoCampo) ?>"<?= attributiCampo($errori, 'arrivo') ?>>
+                                <input type="date" id="arrivo" name="arrivo" form="ricerca-camere" min="<?= date('Y-m-d') ?>" max="<?= ultimaData()->format('Y-m-d') ?>" value="<?= htmlspecialchars($arrivoCampo) ?>"<?= attributiCampo($errori, 'arrivo') ?>>
                                 <?= erroreCampo($errori, 'arrivo') ?>
 
                             </div>
                             <div class="field">
                                 <label for="partenza">Partenza</label>
-                                <input type="date" id="partenza" name="partenza" form="ricerca-camere" min="<?= date('Y-m-d', strtotime('tomorrow')) ?>" value="<?= htmlspecialchars($partenzaCampo) ?>"<?= attributiCampo($errori, 'partenza') ?>>
+                                <input type="date" id="partenza" name="partenza" form="ricerca-camere" min="<?= $minPartenza->format('Y-m-d') ?>" max="<?= $maxPartenza->format('Y-m-d') ?>" data-notti-massime="<?= NOTTI_MASSIME ?>" value="<?= htmlspecialchars($partenzaCampo) ?>"<?= attributiCampo($errori, 'partenza') ?>>
                                 <?= erroreCampo($errori, 'partenza') ?>
 
                             </div>
@@ -125,6 +131,7 @@ require __DIR__ . '/php/header.php';
                             </div>
                         </div>
                         <button type="submit" class="btn-accento" id="aggiorna-disponibilita" form="ricerca-camere">Aggiorna</button>
+                        <p class="avviso-ricerca" id="avviso-ricerca" role="status"></p>
                     </fieldset>
 
                     <!-- Step 2: Scelta della camera -->
@@ -138,12 +145,14 @@ require __DIR__ . '/php/header.php';
                                 $totale = $t['totale'] === null ? null : '€ ' . numeroPrezzo($t['totale']);
                                 ?>
                                 <article class="room-card">
-                                    <input type="radio" name="tipologia" id="camera-<?= $id ?>" value="<?= $id ?>" aria-describedby="desc-camera-<?= $id ?>" data-camera="<?= htmlspecialchars($t['nome'] . ', ' . $t['esposizione']) ?>"<?= $totale === null ? '' : ' data-totale="' . htmlspecialchars($totale) . '"' ?>>
+                                    <?php if ($conDate): ?>
+                                        <input type="radio" name="tipologia" id="camera-<?= $id ?>" value="<?= $id ?>" aria-describedby="desc-camera-<?= $id ?>" data-camera="<?= htmlspecialchars($t['nome'] . ', ' . $t['esposizione']) ?>"<?= $totale === null ? '' : ' data-totale="' . htmlspecialchars($totale) . '"' ?>>
+                                    <?php endif; ?>
                                     <div class="card">
                                         <?= immagine($t['foto'] ?? 'resources/img/camere.webp', '', '(min-width: 1024px) 16em, 90vw') ?>
 
                                         <div class="card-text">
-                                            <h3><label for="camera-<?= $id ?>"><?= htmlspecialchars($t['nome']) ?></label></h3>
+                                            <h3><?= $conDate ? "<label for=\"camera-$id\">" . htmlspecialchars($t['nome']) . '</label>' : htmlspecialchars($t['nome']) ?></h3>
                                             <div id="desc-camera-<?= $id ?>">
                                                 <p><?= htmlspecialchars(LUCI[$t['esposizione']] . ' · ' . $t['esposizione']) ?></p>
                                                 <p>Fino a <?= (int) $t['numero_ospiti'] ?> ospiti · <?= numeroPrezzo($t['superficie_mq']) ?> m² · <?= htmlspecialchars((string) $t['servizi']) ?></p>

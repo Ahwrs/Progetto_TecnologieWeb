@@ -88,6 +88,17 @@ jobs:
         run: |
           npm install --no-save pa11y-ci@5.0.0
           npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8080/%s.php ' $PAGINE)
+      # Un indirizzo inesistente e un file vietato devono dare 404 con la pagina del sito
+      - name: Pagina di errore
+        if: always()
+        run: |
+          for indirizzo in cartella/inesistente php/db.php; do
+            stato=$(curl --silent --output errore.html --write-out '%{http_code}' "http://localhost:8080/$indirizzo")
+            test "$stato" = 404
+            grep --quiet '<h1>Pagina non trovata</h1>' errore.html
+          done
+          docker run --rm --interactive "$VALIDATORE" vnu --errors-only - < errore.html
+          npx pa11y-ci --config .pa11yci.json http://localhost:8080/cartella/inesistente
       - name: Log del sito
         if: failure()
         run: docker compose logs web

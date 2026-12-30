@@ -41,6 +41,13 @@ const CATEGORIE_MENU = [
 ];
 
 const NOTTI_MASSIME = 30;
+const MESI_PRENOTABILI = 12; // vale per camere e tavoli
+
+// Orari di arrivo al ristorante. Il turno si ricava dall'ora, così non possono contraddirsi.
+const ORARI_TAVOLO = [
+    'pranzo' => ['12:00', '12:30', '13:00', '13:30', '14:00'],
+    'cena' => ['19:00', '19:30', '20:00', '20:30', '21:00', '21:30'],
+];
 
 // ---------- Date dei moduli ----------
 
@@ -49,6 +56,12 @@ function dataDaCampo(string $valore): ?DateTimeImmutable
 {
     $data = DateTimeImmutable::createFromFormat('!Y-m-d', $valore);
     return $data !== false && $data->format('Y-m-d') === $valore ? $data : null;
+}
+
+// Ultimo giorno che si può prenotare
+function ultimaData(): DateTimeImmutable
+{
+    return new DateTimeImmutable('today +' . MESI_PRENOTABILI . ' months');
 }
 
 // Errori sulle date di un soggiorno, con il nome del campo come chiave.
@@ -63,13 +76,15 @@ function erroriDate(string $arrivo, string $partenza): array
     $al = dataDaCampo($partenza);
 
     if ($dal === null) {
-        $errori['arrivo'] = 'Inserisci la data di arrivo.';
+        $errori['arrivo'] = $arrivo === '' ? 'Inserisci la data di arrivo.' : 'Questa data non esiste.';
     } elseif ($dal < new DateTimeImmutable('today')) {
         $errori['arrivo'] = 'La data di arrivo è già passata.';
+    } elseif ($dal > ultimaData()) {
+        $errori['arrivo'] = 'Si può prenotare con arrivo fino al ' . dataItaliana(ultimaData()) . '.';
     }
 
     if ($al === null) {
-        $errori['partenza'] = 'Inserisci la data di partenza.';
+        $errori['partenza'] = $partenza === '' ? 'Inserisci la data di partenza.' : 'Questa data non esiste.';
     } elseif ($dal !== null && $al <= $dal) {
         $errori['partenza'] = 'La partenza deve essere dopo l\'arrivo.';
     } elseif ($dal !== null && $dal->diff($al)->days > NOTTI_MASSIME) {
@@ -210,6 +225,17 @@ function menuRistorante(): array
         $menu[$voce['categoria']][] = $voce;
     }
     return $menu;
+}
+
+// Giorni in cui il ristorante è chiuso sia a pranzo sia a cena, da oggi in poi
+function giorniChiusura(): array
+{
+    $query = db()->prepare(
+        'SELECT data FROM turni WHERE data >= :oggi
+          GROUP BY data HAVING COUNT(*) = 2 AND MAX(coperti_massimi) = 0 ORDER BY data'
+    );
+    $query->execute(['oggi' => date('Y-m-d')]);
+    return $query->fetchAll(PDO::FETCH_COLUMN);
 }
 
 // News pubblicate, senza quelle già finite

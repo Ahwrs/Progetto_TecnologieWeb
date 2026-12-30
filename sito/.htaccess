@@ -1,0 +1,11 @@
+# Indirizzi inesistenti, cartelle e file vietati mostrano errore.php.
+# Se il sito sta in una sottocartella scrivere il percorso completo in entrambe le righe,
+# ad esempio /gruppo/locanda/errore.php. Senza, i file restano vietati ma l'errore è quello del server.
+ErrorDocument 403 /errore.php
+ErrorDocument 404 /errore.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^.+ errore.php [L]
+</IfModule>

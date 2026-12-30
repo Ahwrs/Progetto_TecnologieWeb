@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 // Moduli: lettura dei campi, token CSRF, errori accanto ai campi.
 
+// Numero di telefono: vale sia per preg_match sia per l'attributo pattern
+const FORMATO_TELEFONO = '\+?[0-9][0-9 .\/\-]{4,28}';
+
 // Testo di un campo, senza spazi ai lati. Vuoto se manca o se non è un testo valido.
 function campo(array $valori, string $nome): string
 {

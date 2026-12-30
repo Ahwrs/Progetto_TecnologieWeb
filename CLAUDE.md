@@ -2,7 +2,7 @@
 
 Sito di una locanda (camere, ristorante, attività) per il corso di Tecnologie Web. Contano validità W3C e accessibilità WCAG 2 AA.
 
-Stato al 29/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database, registrazione, accesso e verifica in due passaggi funzionanti. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
+Stato al 30/12/2026: pagine in PHP con header e footer comuni, contenuti letti dal database, registrazione, accesso e verifica in due passaggi funzionanti. Prenotazioni, pagamenti e area admin da scrivere: i pulsanti di prenotazione sono disattivati.
 
 ## Stack
 
@@ -28,21 +28,23 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 sito/                 l'unica cartella visibile dal web
   *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione,
                       privacy, accessibilita; sicurezza (da collegati), verifica (secondo passaggio);
-                      uscita (solo POST, senza pagina)
+                      uscita (solo POST, senza pagina); errore (indirizzi inesistenti o vietati)
+  .htaccess           manda gli errori a errore.php
   php/                file inclusi, non raggiungibili dal browser
     avvio.php         errori, intestazioni HTTP, vociMenu(), risorsa(), immagine(); incluso per primo da ogni pagina
     db.php            configurazione(), db(), transazione()
     moduli.php        campo(), scelta(), campoCsrf(), csrfValido(), attributiCampo(), erroreCampo(), reindirizza()
     utenti.php        sessione, utenteCorrente(), accedi(), esci(), limite ai tentativi
     totp.php          verifica in due passaggi: codici TOTP, codici di recupero, cifratura; si include a parte
-    dati.php          letture di camere, attività, menu e news; formati; etichette degli ENUM
+    dati.php          letture di camere, attività, menu, news e chiusure; regole sulle date; ORARI_TAVOLO; formati;
+                      etichette degli ENUM
     header.php        dal doctype alla breadcrumb; vuole $pagina, $titolo, $descrizione
     footer.php        footer e chiusura della pagina
     config.esempio.php  modello di config.php per il server universitario
   css/mobile-first.css  stili base
   css/desktop.css     solo le differenze da 1024px
   css/stampa.css      stampa; gli altri due valgono solo a schermo
-  js/script.js        tema, menu, menu del ristorante, riepilogo della camera, QR
+  js/script.js        tema, menu, menu del ristorante, ricerca delle camere, chiusure, QR
   js/qrcode.js        libreria qrcode-generator 1.4.4 (MIT), non modificarla; solo in sicurezza.php
   resources/          icone SVG; img/ (WebP), fonts/ (woff2)
 db/init/              script eseguiti in ordine a volume vuoto
@@ -113,6 +115,8 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Ogni POST: `campoCsrf()` nel modulo e `csrfValido()` prima di agire, validazione lato server, `reindirizza()` dopo il successo.
 - Errori accanto ai campi con `attributiCampo()` ed `erroreCampo()`.
 - Utente collegato solo da `utenteCorrente()`, che rilegge ruolo e stato dal DB. La sessione si apre solo dove serve: chi visita e basta non riceve cookie.
+- Date e limiti di prenotazione solo da `erroriDate()`, `ultimaData()`, `NOTTI_MASSIME` e `ORARI_TAVOLO`. Con date sbagliate non si mostrano camere; senza date non si possono scegliere.
+- Chi non è collegato va al login con `ritorno`; chi è collegato ma non ha i permessi riceve `errore.php` (`require` ed `exit`).
 - Password con `password_hash` e `password_verify`; login solo tramite `accedi()`, che rigenera la sessione. Prima di verificare una password o un codice chiamare `nuovoTentativo()`.
 - Ruolo admin e proprietario della risorsa verificati lato server a ogni richiesta.
 - Disponibilità, pagamenti e rimborsi: seguire `db/ISTRUZIONI.md`.
@@ -124,7 +128,8 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Dati brevi (durata, difficoltà, ingredienti) con un'etichetta in `.sr-only`. Le unità abbreviate vanno in `aria-hidden="true"`, con accanto la forma estesa in `.sr-only`.
 - In una scheda il titolo viene prima di tipo e data; l'ordine a schermo si cambia con `order` nel CSS.
 - Ogni campo ha `label`, `name` e, dove serve, `autocomplete`, `required` e un `maxlength` coerente con la colonna.
-- Percorsi relativi senza `/` iniziale: il sito può stare in una sottocartella.
+- Percorsi relativi senza `/` iniziale: il sito può stare in una sottocartella. Solo `errore.php` usa `<base>`, perché risponde a qualsiasi indirizzo.
+- Campi telefono: `type="tel"` con `pattern="<?= FORMATO_TELEFONO ?>"`.
 - CSS e script si collegano con `risorsa()`, che aggiunge la data di modifica: senza, il browser può usare la copia vecchia.
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
 - In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`.

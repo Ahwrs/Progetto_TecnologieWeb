@@ -5,6 +5,7 @@ require __DIR__ . '/php/dati.php';
 
 $menu = menuRistorante();
 $notizie = notizie();
+$chiusure = giorniChiusura();
 
 $pagina = 'ristorante';
 $titolo = 'Ristorante';
@@ -116,31 +117,33 @@ require __DIR__ . '/php/header.php';
                 <div class="content">
                     <p class="pre-title">Prenotazione</p>
                     <h2 id="titolo-prenotazione">Prenota il tuo tavolo</h2>
-                    <p class="description">Scegli giorno, turno e numero di persone. Non serve un account.</p>
+                    <p class="description">Scegli giorno, orario e numero di persone. Non serve un account.</p>
                     <form action="ristorante.php" method="post">
                         <fieldset>
                             <legend>La tua prenotazione</legend>
                             <div class="campo">
                                 <label for="data">Data</label>
-                                <input type="date" id="data" name="data" min="<?= date('Y-m-d') ?>" required aria-describedby="hint-data">
+                                <input type="date" id="data" name="data" min="<?= date('Y-m-d') ?>" max="<?= ultimaData()->format('Y-m-d') ?>" data-chiusure="<?= implode(' ', $chiusure) ?>" required aria-describedby="hint-data">
                                 <p class="hint" id="hint-data">Ad esempio: <?= date('d/m/Y', strtotime('+7 days')) ?></p>
+                                <p class="form-errore" id="avviso-chiusura" role="status"></p>
                             </div>
                             <div class="campo">
                                 <label for="persone">Numero di persone</label>
                                 <input type="number" id="persone" name="persone" min="1" max="12" inputmode="numeric" required aria-describedby="hint-persone">
                                 <p class="hint" id="hint-persone">Per gruppi di più di 12 persone, chiamaci.</p>
                             </div>
-                            <fieldset class="campo-largo">
-                                <legend>Turno</legend>
-                                <div class="opzioni">
-                                    <label for="pranzo"><input type="radio" id="pranzo" name="servizio" value="pranzo" required> Pranzo</label>
-                                    <label for="cena"><input type="radio" id="cena" name="servizio" value="cena"> Cena</label>
-                                </div>
-                            </fieldset>
                             <div class="campo">
                                 <label for="ora_arrivo">Ora di arrivo</label>
-                                <input type="time" id="ora_arrivo" name="ora_arrivo" required aria-describedby="hint-ora">
-                                <p class="hint" id="hint-ora">Ad esempio: 20:00</p>
+                                <select id="ora_arrivo" name="ora_arrivo" required>
+                                    <option value="">Scegli un orario</option>
+                                    <?php foreach (ORARI_TAVOLO as $servizio => $orari): ?>
+                                        <optgroup label="<?= ucfirst($servizio) ?>">
+                                            <?php foreach ($orari as $ora): ?>
+                                                <option value="<?= $ora ?>"><?= $ora ?></option>
+                                            <?php endforeach; ?>
+                                        </optgroup>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
                         </fieldset>
                         <fieldset>
@@ -157,7 +160,7 @@ require __DIR__ . '/php/header.php';
                             </div>
                             <div class="campo campo-telefono">
                                 <label for="telefono">Telefono</label>
-                                <input type="tel" id="telefono" name="telefono" maxlength="30" aria-describedby="hint-telefono" required autocomplete="tel">
+                                <input type="tel" id="telefono" name="telefono" maxlength="30" pattern="<?= FORMATO_TELEFONO ?>" title="Solo cifre, ad esempio +39 333 123 4567" aria-describedby="hint-telefono" required autocomplete="tel">
                                 <p class="hint" id="hint-telefono">Ad esempio +39 333 123 4567</p>
                             </div>
                             <div class="campo campo-largo">
