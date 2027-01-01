@@ -1705,9 +1705,23 @@ fieldset .card:has(input:focus-visible) {
 .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2em 1.2em;
+    gap: 0.2em 0.5em;
     list-style: none;
     color: var(--color-text-secondary);
+}
+
+/* puntino divisore dopo ogni voce tranne l'ultima: si vede ma non viene letto */
+.meta li:not(:last-child)::after {
+    content: "·";      /* per i browser che non capiscono la riga sotto */
+    content: "·" / ""; /* testo alternativo vuoto */
+    margin-left: 0.5em;
+}
+
+/* nelle card delle camere il testo è centrato, anche le voci dell'elenco */
+.room-card .meta {
+    justify-content: center;
+    margin: 0.25em 0;
+    font-size: var(--font-size-sm);
 }
 
 .posti {

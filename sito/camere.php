@@ -155,9 +155,17 @@ require __DIR__ . '/php/header.php';
                                         <div class="card-text">
                                             <h3><?= $conDate ? "<label for=\"camera-$id\">" . htmlspecialchars($t['nome']) . '</label>' : htmlspecialchars($t['nome']) ?></h3>
                                             <div id="desc-camera-<?= $id ?>">
-                                                <p><?= htmlspecialchars(LUCI[$t['esposizione']] . ' · ' . $t['esposizione']) ?></p>
-                                                <p>Fino a <?= (int) $t['numero_ospiti'] ?> ospiti · <?= numeroPrezzo($t['superficie_mq']) ?> m² · <?= htmlspecialchars((string) $t['servizi']) ?></p>
-                                                <p><?= $totale === null ? $prezzo : "$totale per " . ($notti === 1 ? '1 notte' : "$notti notti") ?></p>
+                                                <?php $mq = numeroPrezzo($t['superficie_mq']); ?>
+                                                <ul class="meta">
+                                                    <li><span class="sr-only">Luce: </span><?= LUCI[$t['esposizione']] ?></li>
+                                                    <li><span class="sr-only">Esposizione: </span><?= htmlspecialchars($t['esposizione']) ?></li>
+                                                    <li><span class="sr-only">Capienza: </span>Fino a <?= (int) $t['numero_ospiti'] ?> ospiti</li>
+                                                    <li><span class="sr-only">Superficie: <?= $mq ?> metri quadrati</span><span aria-hidden="true"><?= $mq ?> m²</span></li>
+                                                    <?php if ($t['servizi'] !== null): ?>
+                                                        <li><span class="sr-only">Servizi: <?= htmlspecialchars(str_replace(' · ', ', ', $t['servizi'])) ?></span><span aria-hidden="true"><?= htmlspecialchars($t['servizi']) ?></span></li>
+                                                    <?php endif; ?>
+                                                </ul>
+                                                <p><span class="sr-only">Prezzo: </span><?= $totale === null ? $prezzo : "$totale per " . ($notti === 1 ? '1 notte' : "$notti notti") ?></p>
                                             </div>
                                         </div>
                                     </div>
