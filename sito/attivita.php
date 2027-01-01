@@ -103,13 +103,14 @@ require __DIR__ . '/php/header.php';
                                                 <?php if ($a['dislivello_m'] !== null): ?>
                                                     <li><span class="sr-only">Dislivello: <?= (int) $a['dislivello_m'] ?> metri</span><span aria-hidden="true"><?= (int) $a['dislivello_m'] ?> m di dislivello</span></li>
                                                 <?php endif; ?>
-                                                <li><span class="sr-only">Stagione: </span><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
-                                                <li>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
+                                                <?php $periodo = count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni; ?>
+                                                <li><span class="sr-only">Stagione: <?= str_replace(' · ', ', ', $periodo) ?></span><span aria-hidden="true"><?= $periodo ?></span></li>
+                                                <li><span class="sr-only">Prezzo: </span>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
                                             </ul>
                                             <?php if ($a['inizio'] === null): ?>
                                                 <p class="posti">Nessuna data in programma</p>
                                             <?php else: $inizio = new DateTimeImmutable($a['inizio']); ?>
-                                                <p class="posti">Prossima data: <time datetime="<?= $inizio->format('Y-m-d\TH:i') ?>"><?= dataItaliana($inizio) ?>, ore <?= $inizio->format('H:i') ?></time>.
+                                                <p class="posti">Prossima data: <time datetime="<?= $inizio->format('Y-m-d\TH:i') ?>"><?= dataItaliana($inizio) ?>, ore <?= $inizio->format('H:i') ?></time><span aria-hidden="true">.</span>
                                                     <?= $liberi === 0 ? 'Posti esauriti' : ($liberi === 1 ? '1 posto libero' : "$liberi posti liberi") ?></p>
                                             <?php endif; ?>
                                             <div class="azione">
