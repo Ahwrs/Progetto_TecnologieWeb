@@ -34,6 +34,18 @@ Per attivarla serve una chiave in un file `.env`, che resta solo sul proprio com
 
 Si attiva dal menu utente, voce «Sicurezza», con un account registrato: per `user` e `admin` non è disponibile.
 
+### Prove automatiche
+
+Con il sito avviato e `CHIAVE_2FA` impostata, servono Node.js e Google Chrome:
+
+```
+cd prove
+npm ci
+npm test
+```
+
+Usano il sito come un visitatore, in circa 40 secondi. Creano account che finiscono in `@prova-locale.it` e alla fine cancellano solo quelli. Una parte sola: `npm test -- camere`. Le stesse prove partono su GitHub a ogni push.
+
 ## Account per la correzione
 
 | Email | Password | Ruolo |

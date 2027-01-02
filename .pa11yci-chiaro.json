@@ -1,0 +1,14 @@
+{
+    "defaults": {
+        "standard": "WCAG2AA",
+        "timeout": 60000,
+        "wait": 500,
+        "actions": [
+            "check field #DarkLight",
+            "wait for element html[data-theme=light] to be visible"
+        ],
+        "chromeLaunchConfig": {
+            "args": ["--no-sandbox"]
+        }
+    }
+}

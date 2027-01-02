@@ -81,13 +81,16 @@ jobs:
       - name: Link e ancore
         if: always()
         run: docker run --rm --network locanda_default "$LYCHEE" --no-progress --include-fragments $(printf 'http://web/%s.php ' $PAGINE)
-      # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema predefinito.
+      # Contrasto, etichette e testi alternativi (WCAG 2 AA), nel tema scuro e in quello chiaro.
       # Non sostituisce le prove a mano con tastiera e screen reader
       - name: Accessibilità
         if: always()
         run: |
           npm install --no-save pa11y-ci@5.0.0
-          npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8080/%s.php ' $PAGINE)
+          scuro=0; chiaro=0
+          npx pa11y-ci --config .pa11yci.json $(printf 'http://localhost:8080/%s.php ' $PAGINE) || scuro=$?
+          npx pa11y-ci --config .pa11yci-chiaro.json $(printf 'http://localhost:8080/%s.php ' $PAGINE) || chiaro=$?
+          test "$scuro$chiaro" = 00
       # Un indirizzo inesistente e un file vietato devono dare 404 con la pagina del sito
       - name: Pagina di errore
         if: always()
@@ -110,6 +113,40 @@ jobs:
           grep --quiet 'css/mobile-first.css' guasto.html
           docker run --rm --interactive "$VALIDATORE" vnu --errors-only - < guasto.html
           npx pa11y-ci --config .pa11yci.json http://localhost:8080/camere.php
+      - name: Log del sito
+        if: failure()
+        run: docker compose logs web
+
+  # Usa il sito come un visitatore: ricerca, registrazione, accesso, verifica in due passaggi.
+  # In locale: npm test, dentro prove/
+  prove:
+    name: Prove nel browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # La chiave della verifica in due passaggi vale solo per questa esecuzione
+      - name: Avvia il sito
+        run: |
+          echo "CHIAVE_2FA=$(openssl rand -hex 32)" > .env
+          docker compose up -d --build --wait db web
+          curl --fail --silent --output /dev/null --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8080/index.php
+      - name: Prove
+        working-directory: prove
+        run: |
+          npm ci
+          npm test
+      # Schermate e passaggi delle prove fallite, da scaricare dalla pagina di questo lavoro
+      - name: Rapporto
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: rapporto-prove
+          path: prove/playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Log del sito
         if: failure()
         run: docker compose logs web

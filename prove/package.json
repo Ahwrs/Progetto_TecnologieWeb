@@ -1,0 +1,11 @@
+{
+    "name": "prove-locanda",
+    "private": true,
+    "description": "Prove nel browser del sito. Uso: vedere README.md nella cartella principale",
+    "scripts": {
+        "test": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.66.1"
+    }
+}

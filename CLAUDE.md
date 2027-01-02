@@ -21,6 +21,7 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 - Sintassi PHP: `docker exec locanda-web-1 php -l /var/www/html/php/db.php` (da Git Bash anteporre `MSYS_NO_PATHCONV=1`).
 - Errori PHP: `docker compose logs web`. Il visitatore vede solo un messaggio generico.
 - CSS: `npx stylelint "sito/css/*.css"` (regole in `.stylelintrc.json`).
+- Prove nel browser: `npm ci` la prima volta, poi `npm test` dentro `prove/`, con il sito avviato e `CHIAVE_2FA` in `.env`. Una parte sola: `npm test -- camere`. `INDIRIZZO_SITO` cambia il sito da provare.
 
 ## Cartelle
 
@@ -47,6 +48,7 @@ sito/                 l'unica cartella visibile dal web
   js/script.js        tema, menu, menu del ristorante, ricerca delle camere, chiusure, QR
   js/qrcode.js        libreria qrcode-generator 1.4.4 (MIT), non modificarla; solo in sicurezza.php
   resources/          icone SVG; img/ (WebP), fonts/ (woff2)
+prove/                prove automatiche con Playwright: camere, accesso, due-fattori, pagine; aiuto.js ha le funzioni comuni
 db/init/              script eseguiti in ordine a volume vuoto
 db/ISTRUZIONI.md      regole di prenotazione, pagamento e rimborso
 docker/               apache.conf, php.ini
@@ -136,7 +138,7 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Senza date valide i radio delle camere sono `disabled`, e il CSS rende la scheda semitrasparente. Le schede sono tutte alte uguali (`grid-auto-rows: 1fr`) e mostrano il prezzo base per notte; il totale sta solo nel riepilogo.
 - Un messaggio compare in un solo posto: il motivo di un errore accanto al campo, l'esito sopra l'elenco.
 - Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.
-- Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`. Quelle riservate (`sicurezza`, `verifica`) la CI non le vede: validarle a mano dopo l'accesso.
+- Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`. Quelle riservate (`sicurezza`, `verifica`) il validatore e pa11y non le vedono: validarle a mano dopo l'accesso.
 
 ### CSS
 - Mobile-first con un solo breakpoint a 1024px, applicato con `media` sul `<link>`. Unica eccezione: lo skip link cambia posto a 1700px.
@@ -149,6 +151,11 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - I puntini tra le voci di `.meta` li aggiunge il CSS e spariscono a fine riga: non scriverli nell'HTML. Le stagioni sono una voce sola, separate da virgole.
 - Pulsanti con sfondo accento: classe `.btn-accento`, più una regola per ciò che cambia. Un campo con l'etichetta sul bordo va aggiunto al gruppo comune nella sezione 3.
 - Le regole di `#itinerario` senza riscontro nelle pagine servono alle prenotazioni: non toglierle.
+
+### Prove
+- Date sempre relative a oggi con `tra()`, mai fisse: scadrebbero.
+- Account solo con `datiAccount()`: finiscono in `@prova-locale.it` e `pulizia.js` li cancella. `user` e `admin` non si modificano.
+- Un comportamento nuovo o corretto ha la sua prova. I numeri attesi (18 camere, 6 attività) dipendono da `db/init/`.
 
 ### JavaScript
 - Vanilla, `const`/`let`, camelCase, apici singoli, punto e virgola.

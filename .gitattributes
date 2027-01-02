@@ -1,0 +1,2 @@
+# Stesso formato di fine riga su tutti i computer: evita differenze finte tra Windows e Linux
+* text=auto eol=lf
