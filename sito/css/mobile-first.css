@@ -168,7 +168,7 @@ a:visited:not(.btn-accento) {
 #nota-prenotazione a:hover{
 
     text-decoration: underline;
-    
+
 }
 
 /* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */

@@ -29,7 +29,7 @@ require __DIR__ . '/php/header.php';
             <!-- Sezione Hero -->
             <section class="hero-section">
                 <div class="hero-content">
-                    <p class="eyebrow">LE ATTIVITÀ</p>
+                    <p class="eyebrow">Le attività</p>
                     <h1>Vivi la montagna<br><span>a modo tuo</span></h1>
                     <p class="hero-desc">
                         A piedi, in bici, in moto o con le ciaspole: scegli le esperienze che ti piacciono e costruisci il tuo itinerario giorno per giorno.

@@ -63,7 +63,7 @@ require __DIR__ . '/php/header.php';
                                 <ul>
                                     <?php foreach ($voci as $voce): ?>
                                         <li>
-                                            <p class="piatto"><span class="nome-piatto"><?= htmlspecialchars($voce['nome']) ?></span><span class="prezzo"><?= numeroPrezzo($voce['prezzo']) ?>€</span></p>
+                                            <p class="piatto"><span class="nome-piatto"><?= htmlspecialchars($voce['nome']) ?></span><span class="prezzo">€ <?= numeroPrezzo($voce['prezzo']) ?></span></p>
                                             <?php if ($voce['descrizione'] !== null): ?>
                                                 <?php if ($categoria !== 'bevande'): ?>
                                                     <p class="descrizione"><span class="sr-only">Ingredienti: </span><?= htmlspecialchars($voce['descrizione']) ?></p>

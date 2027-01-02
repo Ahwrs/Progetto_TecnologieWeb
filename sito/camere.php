@@ -43,7 +43,7 @@ require __DIR__ . '/php/header.php';
             <!-- Sezione Hero -->
             <section class="hero-section">
                 <div class="hero-content">
-                    <p class="eyebrow">LE CAMERE</p>
+                    <p class="eyebrow">Le camere</p>
                     <h1>Dormire con la<br><span>vista giusta</span></h1>
                     <p class="hero-desc">
                         Ogni camera della locanda è pensata per farti sentire a casa: ambienti caldi e accoglienti, con vista sulle montagne.

@@ -77,7 +77,7 @@ Se una transazione fallisce con errore 1020 o 1213, fai rollback e ripetila, al 
 
 ### Elenco camere con i filtri
 
-Date obbligatorie per sapere cosa è libero; luce e ospiti facoltativi (`NULL` = tutti). Regole sulle date in `erroriDate()` di `dati.php`: arrivo da oggi a 12 mesi, da 1 a 30 notti. Con date sbagliate non si mostra nessuna camera; senza date si vede il catalogo, ma non si può scegliere. **La prenotazione deve ripetere gli stessi controlli.**
+Date obbligatorie per sapere cosa è libero; luce e ospiti facoltativi (`NULL` = tutti). Regole sulle date in `erroriDate()` di `dati.php`: arrivo da oggi a 12 mesi, da 1 a 30 notti. Con date mancanti o sbagliate si vede il catalogo, ma non si può scegliere. **La prenotazione deve ripetere gli stessi controlli.**
 
 ```sql
 SELECT t.id, t.nome, t.descrizione, t.esposizione, t.numero_ospiti,

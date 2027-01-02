@@ -42,7 +42,7 @@ declare(strict_types=1);
             </div>
 
             <div class="disclaimers">
-                <p>© 2026 La Locanda di Montagna - Tutti i diritti riservati</p>
+                <p>© <?= date('Y') ?> La Locanda di Montagna - Tutti i diritti riservati</p>
                 <nav aria-label="Informazioni sul sito">
                     <ul>
                         <?= vociMenu(['privacy' => '<span lang="en">Privacy</span>', 'accessibilita' => 'Accessibilità'], $pagina, 'current-footer') ?>

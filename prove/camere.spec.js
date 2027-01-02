@@ -89,6 +89,7 @@ test.describe('indirizzi con date sbagliate', () => {
         ['oltre 12 mesi', tra(14, 1), tra(14, 3), 'fino al'],
         ['solo arrivo', ARRIVO, '', 'partenza mancante'],
         ['30 febbraio', `${ANNO}-02-30`, `${ANNO}-03-02`, 'arrivo mancante o non valida'],
+        ['carattere nullo nell\'indirizzo', ARRIVO.replace(/-(\d\d)$/, '%00-$1'), PARTENZA, 'arrivo mancante o non valida'],
     ];
     for (const javaScriptEnabled of [true, false]) {
         test.describe(javaScriptEnabled ? 'con JavaScript' : 'senza JavaScript', () => {

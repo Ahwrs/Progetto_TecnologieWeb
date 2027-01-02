@@ -7,10 +7,12 @@ declare(strict_types=1);
 const FORMATO_TELEFONO = '\+?[0-9][0-9 .\/\-]{4,28}';
 
 // Testo di un campo, senza spazi ai lati. Vuoto se manca o se non è un testo valido.
+// Il carattere nullo non si può scrivere in un campo, ma si può mettere nell'indirizzo.
 function campo(array $valori, string $nome): string
 {
     $valore = $valori[$nome] ?? '';
-    return is_string($valore) && mb_check_encoding($valore, 'UTF-8') ? trim($valore) : '';
+    $valido = is_string($valore) && mb_check_encoding($valore, 'UTF-8') && !str_contains($valore, "\0");
+    return $valido ? trim($valore) : '';
 }
 
 // Password: come campo(), ma gli spazi contano

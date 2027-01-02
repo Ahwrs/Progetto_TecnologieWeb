@@ -10,7 +10,7 @@ require __DIR__ . '/php/header.php';
         <main id="contenuto" tabindex="-1">
             <section class="hero-section">
                 <div class="hero-content">
-                    <p class="eyebrow">LOCANDA DI MONTAGNA</p>
+                    <p class="eyebrow">Locanda di Montagna</p>
                     <h1>La montagna,<br><span>al tuo ritmo</span></h1>
                     <p class="hero-desc">
                         La nostra locanda ti accoglie tra natura, buon cibo e esperienze autentiche.
@@ -52,7 +52,7 @@ require __DIR__ . '/php/header.php';
 
             <section id="sezione-pianifica">
                 <div class="content">
-                    <h2>itinerari personalizzati</h2>
+                    <h2>Itinerari personalizzati</h2>
                     <p class="sub-title">Pianifica il tuo soggiorno in modo unico</p>
                     <p class="description">Crea la tua esperienza in modo personalizzato, scegliendo tra le attività, le escursioni e i luoghi più suggestivi della nostra zona.</p>
                     <ol>
