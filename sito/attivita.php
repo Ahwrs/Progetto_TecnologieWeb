@@ -29,7 +29,7 @@ require __DIR__ . '/php/header.php';
             <!-- Sezione Hero -->
             <section class="hero-section">
                 <div class="hero-content">
-                    <p class="eyebrow">LE ATTIVITÀ</p>
+                    <p class="eyebrow">Le attività</p>
                     <h1>Vivi la montagna<br><span>a modo tuo</span></h1>
                     <p class="hero-desc">
                         A piedi, in bici, in moto o con le ciaspole: scegli le esperienze che ti piacciono e costruisci il tuo itinerario giorno per giorno.
@@ -49,27 +49,21 @@ require __DIR__ . '/php/header.php';
                             <label for="filtro-tipo">Tipo</label>
                             <select id="filtro-tipo" name="tipo">
                                 <option value="">Tutti</option>
-                                <?php foreach (TIPI_ATTIVITA as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $tipo ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(TIPI_ATTIVITA, $tipo ?? '') ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-difficolta">Difficoltà</label>
                             <select id="filtro-difficolta" name="impegno">
                                 <option value="">Tutte</option>
-                                <?php foreach (LIVELLI_IMPEGNO as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $impegno ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(LIVELLI_IMPEGNO, $impegno ?? '') ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-stagione">Stagione</label>
                             <select id="filtro-stagione" name="stagione">
                                 <option value="">Tutto l'anno</option>
-                                <?php foreach (STAGIONI as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $stagione ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(STAGIONI, $stagione ?? '') ?>
                             </select>
                         </div>
                         <button type="submit" class="btn-accento btn-attivita">Applica filtri</button>
@@ -82,7 +76,7 @@ require __DIR__ . '/php/header.php';
                             <?php foreach ($elenco as $a):
                                 [$file, $area] = $icone[$a['tipo']];
                                 $stagioni = $a['stagioni'] === null ? [] : explode(',', $a['stagioni']);
-                                $nomiStagioni = implode(' · ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
+                                $nomiStagioni = implode(', ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
                                 $liberi = (int) $a['posti_liberi'];
                                 $km = $a['distanza_km'] === null ? null : rtrim(rtrim(number_format((float) $a['distanza_km'], 2, ',', '.'), '0'), ',');
                                 ?>
@@ -104,12 +98,12 @@ require __DIR__ . '/php/header.php';
                                                     <li><span class="sr-only">Dislivello: <?= (int) $a['dislivello_m'] ?> metri</span><span aria-hidden="true"><?= (int) $a['dislivello_m'] ?> m di dislivello</span></li>
                                                 <?php endif; ?>
                                                 <li><span class="sr-only">Stagione: </span><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
-                                                <li>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
+                                                <li><span class="sr-only">Prezzo: </span>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
                                             </ul>
                                             <?php if ($a['inizio'] === null): ?>
                                                 <p class="posti">Nessuna data in programma</p>
                                             <?php else: $inizio = new DateTimeImmutable($a['inizio']); ?>
-                                                <p class="posti">Prossima data: <time datetime="<?= $inizio->format('Y-m-d\TH:i') ?>"><?= dataItaliana($inizio) ?>, ore <?= $inizio->format('H:i') ?></time>.
+                                                <p class="posti">Prossima data: <time datetime="<?= $inizio->format('Y-m-d\TH:i') ?>"><?= dataItaliana($inizio) ?>, ore <?= $inizio->format('H:i') ?></time><span aria-hidden="true">.</span>
                                                     <?= $liberi === 0 ? 'Posti esauriti' : ($liberi === 1 ? '1 posto libero' : "$liberi posti liberi") ?></p>
                                             <?php endif; ?>
                                             <div class="azione">
@@ -128,7 +122,7 @@ require __DIR__ . '/php/header.php';
                     <div class="riquadro">
                         <h2 id="itinerario-title">Il tuo itinerario</h2>
                         <p class="descrizione">Per prenotare le attività servono un account e un soggiorno confermato: la data deve cadere nei giorni del soggiorno.</p>
-                        <p class="avviso" id="nota-itinerario">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
+                        <p class="avviso" id="nota-itinerario"><?= notaPrenotazione() ?></p>
                         <?php if (utenteCorrente() === null): ?>
                             <a class="btn-accento btn-attivita" href="accesso.php?ritorno=attivita">Accedi</a>
                             <a class="btn-accento btn-attivita btn-secondario" href="registrazione.php">Registrati</a>

@@ -6,6 +6,7 @@ declare(strict_types=1);
 const NOME_COOKIE = 'locanda';
 const TENTATIVI_MASSIMI = 5;
 const MINUTI_BLOCCO = 15;
+const ERRORE_TENTATIVI = 'Troppi tentativi. Riprova tra ' . MINUTI_BLOCCO . ' minuti.';
 const MINUTI_VERIFICA = 10; // tempo per inserire il secondo codice
 
 function avviaSessione(): void

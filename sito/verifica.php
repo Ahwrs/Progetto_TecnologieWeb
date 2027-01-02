@@ -32,15 +32,15 @@ if (inviato()) {
         reindirizza('accesso.php');
     }
     if (!csrfValido()) {
-        $errore = 'La pagina era aperta da troppo tempo. Riprova.';
+        $errore = ERRORE_CSRF;
     } elseif ($codice === '') {
         $errore = 'Inserisci il codice.';
     } else {
         $tentativo = nuovoTentativo($email, 'due_fattori');
         if ($tentativo === null) {
-            $errore = 'Troppi tentativi. Riprova tra ' . MINUTI_BLOCCO . ' minuti.';
+            $errore = ERRORE_TENTATIVI;
         } elseif (!secondoFattoreValido($attesa['utente_id'], $codice)) {
-            $errore = 'Codice non corretto o già usato.';
+            $errore = ERRORE_CODICE;
         } else {
             tentativoRiuscito($tentativo);
             accedi($attesa['utente_id']);

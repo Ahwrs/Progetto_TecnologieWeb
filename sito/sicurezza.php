@@ -27,7 +27,7 @@ if (inviato()) {
     $codice = campo($_POST, 'codice');
 
     if (!csrfValido()) {
-        $errore = 'La pagina era aperta da troppo tempo. Riprova.';
+        $errore = ERRORE_CSRF;
     } elseif ($azione === 'attiva' && $attivabile) {
         $segreto = $_SESSION['segreto_proposto'];
         $passo = passoDelCodice($segreto, preg_replace('/\s+/', '', $codice), time());
@@ -44,12 +44,12 @@ if (inviato()) {
     } elseif ($azione === 'disattiva' && $attiva) {
         $tentativo = nuovoTentativo($utente['email'], 'due_fattori');
         if ($tentativo === null) {
-            $errore = 'Troppi tentativi. Riprova tra ' . MINUTI_BLOCCO . ' minuti.';
+            $errore = ERRORE_TENTATIVI;
         } elseif (verificaCredenziali($utente['email'], campoPassword($_POST, 'password')) === null) {
             // prima la password, così un errore qui non consuma un codice di recupero
             $errori['password'] = 'Password non corretta.';
         } elseif (!secondoFattoreValido($id, $codice)) {
-            $errori['codice'] = 'Codice non corretto o già usato.';
+            $errori['codice'] = ERRORE_CODICE;
         } else {
             tentativoRiuscito($tentativo);
             disattivaDueFattori($id);

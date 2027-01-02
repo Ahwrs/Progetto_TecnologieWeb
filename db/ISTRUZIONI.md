@@ -77,7 +77,7 @@ Se una transazione fallisce con errore 1020 o 1213, fai rollback e ripetila, al 
 
 ### Elenco camere con i filtri
 
-Date obbligatorie per sapere cosa è libero; luce e ospiti facoltativi (`NULL` = tutti).
+Date obbligatorie per sapere cosa è libero; luce e ospiti facoltativi (`NULL` = tutti). Regole sulle date in `erroriDate()` di `dati.php`: arrivo da oggi a 12 mesi, da 1 a 30 notti. Con date mancanti o sbagliate si vede il catalogo, ma non si può scegliere. **La prenotazione deve ripetere gli stessi controlli.**
 
 ```sql
 SELECT t.id, t.nome, t.descrizione, t.esposizione, t.numero_ospiti,
@@ -184,6 +184,8 @@ Un rimborso di un'attività indica il pagamento riuscito e la prenotazione; quel
 ### Prenotare un tavolo
 
 Anche senza account. Con l'account si salva solo `utente_id`; senza, `utente_id` resta `NULL` e servono `nome`, `cognome` e `telefono`. Il database rifiuta i casi misti. Un ospite senza account annulla con il codice e il telefono, e non può collegare il tavolo a un soggiorno.
+
+Il modulo invia solo l'ora: il turno si ricava da `ORARI_TAVOLO` in `dati.php`, e un'ora che non è nell'elenco va rifiutata. PHP controlla anche che la data sia entro 12 mesi e che, per oggi, l'ora non sia passata. Un giorno di chiusura ha i coperti massimi a 0.
 
 La capienza standard è una costante PHP.
 

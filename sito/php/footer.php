@@ -18,6 +18,7 @@ declare(strict_types=1);
                         <?= vociMenu($menuPrincipale, $pagina, 'current-footer') ?>
                     </ul>
                 </nav>
+                <?php if ($menuUtente !== []): ?>
                 <nav aria-label="Menù dell'area personale">
                     <h2>Area personale</h2>
                     <ul>
@@ -27,6 +28,7 @@ declare(strict_types=1);
                         <?php endif; ?>
                     </ul>
                 </nav>
+                <?php endif; ?>
 
                 <section id="contatti" aria-label="Contatti">
                     <h2>Contatti</h2>
@@ -34,13 +36,13 @@ declare(strict_types=1);
                         <p>Via della Montagna, 12</p>
                         <p>Pratello (TN)</p>
                         <p><a href="tel:<?= TELEFONO ?>">Tel: <?= TELEFONO ?></a></p>
-                        <p><a href="mailto:info@lalocanda.it"><span lang="en">Email</span>: info@lalocanda.it</a></p>
+                        <p><a href="mailto:<?= EMAIL ?>"><span lang="en">Email</span>: <?= EMAIL ?></a></p>
                     </address>
                 </section>
             </div>
 
             <div class="disclaimers">
-                <p>© 2026 La Locanda di Montagna - Tutti i diritti riservati</p>
+                <p>© <?= date('Y') ?> La Locanda di Montagna - Tutti i diritti riservati</p>
                 <nav aria-label="Informazioni sul sito">
                     <ul>
                         <?= vociMenu(['privacy' => '<span lang="en">Privacy</span>', 'accessibilita' => 'Accessibilità'], $pagina, 'current-footer') ?>

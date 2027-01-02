@@ -60,6 +60,8 @@
 
     /* colore dell'hero: lo sfondo è sempre scuro, quindi è uguale nei due temi */
     --color-hero-accent: #F2B25C;
+    --hero-velatura: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%);
+    --hero-ombra-testo: 0 1px 5px rgba(0, 0, 0, 0.7);
 }
 
 [data-theme='light'] {
@@ -96,6 +98,7 @@
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
     :root {
+        --font-size-xs: 0.8rem;
         --font-size-sm: clamp(0.8rem, 0.17vi + 0.76rem, 0.89rem);
         --font-size-base: clamp(1rem, 0.34vi + 0.91rem, 1.19rem);
         --font-size-md: clamp(1.25rem, 0.61vi + 1.1rem, 1.58rem);
@@ -105,6 +108,7 @@
 
 @supports not (font-size: clamp(1rem, 1vi, 1rem)) {
     :root {
+        --font-size-xs: 0.8rem;
         --font-size-sm: 0.8rem;
         --font-size-base: 1rem;
         --font-size-md: 1.25rem;
@@ -154,13 +158,17 @@ a:visited:not(.btn-accento) {
 
 /* link dentro un testo */
 .esito-ricerca a,
-#nota-prenotazione a,
 #nota-itinerario a,
 #nota-tavolo a,
 .form-accesso a,
 .pagina-testo a {
     text-decoration: underline;
     color: var(--color-accent);
+}
+
+#nota-prenotazione a:focus,
+#nota-prenotazione a:hover {
+    text-decoration: underline;
 }
 
 /* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */
@@ -224,8 +232,6 @@ a:visited:not(.btn-accento) {
 
 #sezione-pianifica img,
 #prenotazione img {
-    width: 100%;
-    height: auto;
     object-fit: cover;
     border-radius: var(--radius);
 }
@@ -294,7 +300,6 @@ a:visited:not(.btn-accento) {
 /* immagine decorativa (alt=""): spostarla sopra non cambia l'ordine di lettura */
 .card img {
     order: -1;
-    width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
 }
@@ -364,6 +369,42 @@ a:visited:not(.btn-accento) {
         var(--color-surface) 50%,
         var(--color-bg) 50%
     );
+}
+
+/* ----- Campi con l'etichetta sul bordo: ogni pagina aggiunge solo ciò che cambia ----- */
+.date-inputs input,
+.date-inputs select,
+.filtri select,
+#itinerario .field select {
+    width: 100%;
+    padding: 0.8em;
+    font: inherit;
+}
+
+.date-inputs input,
+.date-inputs select,
+.filtri select,
+.form-campo input,
+#itinerario .field select {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-field-border);
+    border-radius: 0.75em;
+}
+
+/* ----- Pulsanti tondi: menu, utente, frecce del ristorante ----- */
+#user-button,
+#nav-button,
+.menu-freccia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    background: none;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    cursor: pointer;
 }
 
 /* ----- Elenchi che scorrono: la barra indica che c'è altro da vedere ----- */
@@ -511,18 +552,9 @@ a:has(> .logo) {
 /* stessa altezza del toggle tema (2.25rem + bordo da 2px), forma tonda */
 #user-button,
 #nav-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     box-sizing: content-box;
     width: 2.25rem;
     height: 2.25rem;
-    padding: 0;
-    color: var(--color-text);
-    background: none;
-    border: 2px solid var(--color-accent);
-    border-radius: 50%;
-    cursor: pointer;
     transition: background-color 0.3s ease;
 }
 
@@ -555,7 +587,6 @@ html:not(.js) .menu-freccia {
 #nav-button .nav-icon {
     width: 1.4rem;
     height: 1.4rem;
-    color: var(--color-text);
 }
 
 /* ----- Menu a tendina (si aprono sopra la barra in basso) ----- */
@@ -616,16 +647,14 @@ html:not(.js) .menu-freccia {
     font-weight: 600;
 }
 
-#user-menu li:nth-child(3) {
+#user-menu li:has(.btn-uscita) {
     margin-top: 3em;
     border-top: 1px solid var(--color-accent);
 }
 
 /* uscita: è un pulsante, ma si presenta come le altre voci */
 .btn-uscita {
-    padding: 0;
     font: inherit;
-    line-height: inherit;
     color: var(--color-text);
     background: none;
     border: none;
@@ -681,7 +710,6 @@ html:not(.js) .menu-freccia {
     top: 8.5em;
     left: 50%;
     z-index: 10;
-    padding: 0;
     font-size: var(--font-size-sm);
     text-align: center;
     background-color: var(--color-surface);
@@ -691,7 +719,6 @@ html:not(.js) .menu-freccia {
 
 #breadcrumb > ol {
     display: flex;
-    flex-wrap: nowrap;
     margin-inline: 1em;
     padding: 0.2em;
     list-style-type: none;
@@ -736,7 +763,7 @@ html:not(.js) .menu-freccia {
     z-index: 1;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%);
+    background: var(--hero-velatura);
 }
 
 .hero-content {
@@ -750,18 +777,16 @@ html:not(.js) .menu-freccia {
     align-items: center;
     gap: 1em;
     margin-bottom: 1.5em;
-    font-family: var(--font-family-body);
     font-size: var(--font-size-sm);
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--hero-ombra-testo);
     color: var(--color-hero-accent);
 }
 
 .eyebrow::before {
     content: "";
-    display: block;
     width: 3em;
     height: 1px;
     background-color: var(--color-hero-accent);
@@ -769,7 +794,6 @@ html:not(.js) .menu-freccia {
 
 .hero-content h1 {
     margin-bottom: 0.5em;
-    font-family: var(--font-family-heading);
     font-size: var(--font-size-xxl);
     font-weight: 500;
     line-height: 1.1;
@@ -783,10 +807,8 @@ html:not(.js) .menu-freccia {
 
 .hero-desc {
     margin-bottom: 2.5em;
-    font-family: var(--font-family-body);
     font-size: var(--font-size-base);
-    line-height: 1.6;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--hero-ombra-testo);
     color: #F6EEDD;
 }
 
@@ -794,7 +816,7 @@ html:not(.js) .menu-freccia {
     font-family: var(--font-family-heading);
     font-size: var(--font-size-base);
     font-style: italic;
-    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+    text-shadow: var(--hero-ombra-testo);
     color: var(--color-hero-accent);
 }
 
@@ -818,7 +840,6 @@ html:not(.js) .menu-freccia {
 }
 
 #sezione-pianifica ol {
-    padding-left: 0;
     list-style-type: none;
     counter-reset: step-counter;
 }
@@ -901,7 +922,6 @@ html:not(.js) .menu-freccia {
 /* ----- Menu ----- */
 #menu-ristorante {
     margin: 2.5em 1em;
-    padding: 0;
 }
 
 /* titolo e paragrafo del menu: testo libero, senza riquadro */
@@ -956,12 +976,6 @@ html:not(.js) .menu-freccia {
     background-color: var(--color-accent);
 }
 
-.menu-categorie {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(max(16em, (100% - 4em) / 3), 100%), 1fr));
-    gap: 2em;
-}
-
 .categoria {
     padding: 1.5em;
 }
@@ -976,10 +990,10 @@ html:not(.js) .menu-freccia {
     grid-template-areas: "card";
 }
 
-.menu-slider .menu-categorie {
+.menu-categorie {
+    display: grid;
     grid-area: card;
     grid-template-columns: 1fr;
-    gap: 0;
 }
 
 /* le categorie stanno tutte nella stessa cella: il contenitore ha l'altezza della più alta,
@@ -1011,18 +1025,9 @@ html:not(.js) .menu-freccia {
 }
 
 .menu-freccia {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 2.5em;
     height: 2.5em;
-    padding: 0;
     font-size: var(--font-size-base);
-    color: var(--color-text);
-    background: none;
-    border: 2px solid var(--color-accent);
-    border-radius: 50%;
-    cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -1139,6 +1144,11 @@ html:not(.js) .menu-freccia {
     min-width: 0;
 }
 
+/* avviso vuoto: annulla il gap. Con display: none gli screen reader non lo leggerebbero quando compare */
+#avviso-chiusura:empty {
+    margin-top: -0.3em;
+}
+
 #prenotazione .campo-largo {
     grid-column: 1 / -1;
 }
@@ -1154,6 +1164,7 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input,
+#prenotazione select,
 #prenotazione textarea {
     padding: 0.6em 0.8em;
     font: inherit;
@@ -1162,11 +1173,6 @@ html:not(.js) .menu-freccia {
     background-color: var(--color-bg);
     border: 2px solid var(--color-field-border);
     border-radius: 0.5em;
-}
-
-#prenotazione .campo input,
-#prenotazione .campo textarea {
-    width: 100%;
 }
 
 #prenotazione textarea {
@@ -1180,6 +1186,7 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input:focus-visible,
+#prenotazione select:focus-visible,
 #prenotazione textarea:focus-visible {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 1px var(--color-accent);
@@ -1201,58 +1208,16 @@ html:not(.js) .menu-freccia {
 }
 
 #prenotazione input,
+#prenotazione select,
 #prenotazione textarea,
 #prenotazione button {
     scroll-margin-top: 3em;
     scroll-margin-bottom: calc(var(--bottom-bar-height) + 2 * var(--bottom-bar-gap) + 1em);
 }
 
-#prenotazione .opzioni {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5em;
-}
-
-#prenotazione .opzioni label {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    min-height: 2.75em;
-    font-weight: 400;
-}
-
-#prenotazione .opzioni input {
-    -webkit-appearance: none;
-    appearance: none;
-    flex-shrink: 0;
-    width: 1.5em;
-    height: 1.5em;
-    padding: 0;
-    background-color: var(--color-bg); /* stesso sfondo degli altri campi */
-    border: 2px solid var(--color-field-border); /* stesso bordo degli altri campi */
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-#prenotazione .opzioni input:focus-visible {
-    border-color: var(--color-accent);
-}
-
-#prenotazione .opzioni input:checked {
-    background-color: var(--color-accent);
-    border-color: var(--color-field-border);
-    box-shadow: inset 0 0 0 0.25em var(--color-bg);
-}
-
-#prenotazione .opzioni input:checked:focus-visible {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 0.25em var(--color-bg), 0 0 0 1px var(--color-accent);
-}
-
 /* pulsante di invio del modulo */
 #prenotazione button[type="submit"] {
     align-self: stretch;
-    display: inline-block;
     padding: 0.5em 2em;
     font-family: inherit;
     line-height: inherit;
@@ -1263,7 +1228,6 @@ html:not(.js) .menu-freccia {
    ========================================================================== */
 
 .sez-logo {
-    display: block;
     margin-top: 2em;
     text-align: center;
 }
@@ -1310,7 +1274,6 @@ footer > span {
     font-family: var(--font-family-body);
     font-size: var(--font-size-sm);
     font-style: normal;
-    line-height: 1.6;
 }
 
 .nav-footer ul {
@@ -1418,7 +1381,6 @@ fieldset .card:has(input:focus-visible) {
 }
 
 .card .sun-icon {
-    display: block;
     width: 100%;
     max-width: 280px;
     max-height: 70px;
@@ -1445,18 +1407,6 @@ fieldset .card:has(input:focus-visible) {
     padding: 0.2em 0.5em;
 }
 
-.date-inputs input,
-.date-inputs select {
-    width: 100%;
-    padding: 0.8em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border: 2px solid var(--color-field-border);
-    border-radius: 0.75em;
-}
-
 .date-inputs input:focus-visible,
 .date-inputs select:focus-visible {
     border-color: var(--color-accent);
@@ -1470,8 +1420,12 @@ fieldset .card:has(input:focus-visible) {
 }
 
 #aggiorna-disponibilita {
-    display: inline-block;
     margin: 0.5em 0;
+}
+
+/* con JavaScript la ricerca parte da sola */
+.js #aggiorna-disponibilita {
+    display: none;
 }
 
 /* Step 2 - Scelta camera (usa .card) */
@@ -1494,22 +1448,37 @@ fieldset .card:has(input:focus-visible) {
     color: var(--color-text-secondary);
 }
 
+.avviso-ricerca {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* date mancanti o appena cambiate: le camere non si possono scegliere */
+.room-card:has(input:disabled) {
+    opacity: 0.5;
+}
+
 .date-inputs .form-errore {
     margin-top: 0.3em;
     font-size: var(--font-size-sm);
 }
 
+/* righe tutte alte come la più alta: le card sono uguali qualunque sia il contenuto */
 #room-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    margin-top: 1em;
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 3em;
+    margin: 1em 0;
 }
 
 .room-card {
     position: relative;
-    width: 90%;
-    margin: auto;
+}
+
+.room-card .card {
+    height: 100%;
+    margin-bottom: 0;
 }
 
 .room-card input[type="radio"] {
@@ -1536,18 +1505,27 @@ fieldset .card:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
 }
 
+/* titolo e dati partono dall'alto e il prezzo sta in fondo, così sono allineati in ogni card */
+.room-card .card-text,
+.room-card .card-text > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
 .room-card .card-text {
-    padding: 1em;
+    padding: 1em 0.75em;
 }
 
+.room-card .card-text > div {
+    width: 100%;
+}
+
+/* prezzo per notte; il totale sta nel riepilogo */
 .room-card .card-text p {
-    margin: 0.25em 0;
+    margin-top: auto;
     font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-}
-
-.room-card .card-text p:last-of-type {
-    margin-bottom: 0;
     font-weight: 600;
     color: var(--color-accent);
 }
@@ -1555,9 +1533,7 @@ fieldset .card:has(input:focus-visible) {
 /* Step 3 - Riepilogo */
 #summary {
     padding: 1.5em;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-field-border);
-    border-radius: var(--radius);
+    border-color: var(--color-field-border);
 }
 
 #summary h3 {
@@ -1645,17 +1621,6 @@ fieldset .card:has(input:focus-visible) {
     background: var(--color-bg);
 }
 
-.filtri select {
-    width: 100%;
-    padding: 0.8em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border: 2px solid var(--color-field-border);
-    border-radius: 0.75em;
-}
-
 .filtri select:focus-visible {
     outline: 2px solid var(--color-field-border);
 }
@@ -1695,6 +1660,10 @@ fieldset .card:has(input:focus-visible) {
 
 .attivita-grid .card-text p,
 .attivita-grid .card-text ul {
+    font-size: var(--font-size-xs);
+}
+
+.attivita-grid .card-text .tipo {
     font-size: var(--font-size-sm);
 }
 
@@ -1719,12 +1688,38 @@ fieldset .card:has(input:focus-visible) {
     order: -1;
 }
 
+/* dati brevi di camere e attività, uno di seguito all'altro */
 .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2em 1.2em;
     list-style: none;
     color: var(--color-text-secondary);
+}
+
+.meta li {
+    display: inline;
+    white-space: nowrap;
+}
+
+/* il puntino è lo sfondo dello spazio tra due voci: a fine riga il browser
+   toglie lo spazio e quindi anche il puntino. Lo screen reader non lo legge */
+.meta li:not(:last-child)::after {
+    content: " ";
+    white-space: normal;
+    word-spacing: 0.9em;
+    background: radial-gradient(circle, currentColor 0.06em, transparent 0.09em) center / 100% 1em no-repeat;
+}
+
+.meta .riga-intera {
+    display: block;
+}
+
+/* stacco dai testi di colore diverso, sopra e sotto */
+.attivita-grid .meta {
+    margin: 1em 0;
+}
+
+.room-card .meta {
+    margin: 0.5em 0;
+    font-size: var(--font-size-sm);
 }
 
 .posti {
@@ -1898,14 +1893,8 @@ a.btn-attivita {
 }
 
 #itinerario .field select {
-    width: 100%;
     padding: 0.6em;
-    font: inherit;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
     background-color: var(--color-surface);
-    border: 2px solid var(--color-field-border);
-    border-radius: 0.75em;
 }
 
 .avviso {
@@ -1928,7 +1917,7 @@ a.btn-attivita {
     padding: 4.5em 0 3em; /* in alto: spazio per la breadcrumb, che è absolute */
     /* stessa velatura scura della hero, sopra la foto */
     background-image:
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(30, 23, 13, 0.6) 100%),
+        var(--hero-velatura),
         url("../resources/img/sfondo-1280.webp");
     background-size: cover;
 }
@@ -2010,11 +1999,6 @@ a.btn-attivita {
 .form-campo input {
     min-height: 2.75rem;
     padding: 0.4em 0.8em;
-    font-size: var(--font-size-sm);
-    color: var(--color-text);
-    background-color: var(--color-bg);
-    border: 2px solid var(--color-field-border);
-    border-radius: 0.75em;
 }
 
 .form-accesso button {

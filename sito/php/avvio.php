@@ -15,12 +15,22 @@ set_error_handler(function (int $livello, string $messaggio, string $file, int $
     throw new ErrorException($messaggio, 0, $livello, $file, $riga);
 });
 
-// Il dettaglio va nel log del server, a chi visita il sito solo un messaggio semplice
+// Il dettaglio va nel log del server, a chi visita il sito solo la pagina di errore
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
+    ob_start();
+    try {
+        $guasto = true;
+        require dirname(__DIR__) . '/errore.php';
+        return;
+    } catch (Throwable $altro) {
+        error_log((string) $altro);
+        ob_end_clean();
+    }
+    // riserva, se non funziona nemmeno errore.php
     http_response_code(500);
     echo '<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Errore - Locanda di Montagna</title></head>',
         '<body><main><h1>Qualcosa non ha funzionato</h1><p>Riprova tra qualche minuto oppure ',
@@ -41,6 +51,18 @@ require __DIR__ . '/utenti.php';
 
 const NOME_LOCANDA = 'Locanda di Montagna';
 const TELEFONO = '+390465123456';
+const EMAIL = 'info@lalocanda.it';
+
+function linkTelefono(): string
+{
+    return '<a href="tel:' . TELEFONO . '">' . TELEFONO . '</a>';
+}
+
+// Accanto ai pulsanti di prenotazione, finché restano disattivati
+function notaPrenotazione(): string
+{
+    return 'La prenotazione online non è ancora attiva. Per prenotare chiama il ' . linkTelefono() . '.';
+}
 
 // Voci di un menu. La pagina corrente non è un link.
 function vociMenu(array $voci, string $pagina, string $classe): string
@@ -89,4 +111,10 @@ function immagine(string $url, string $alt, string $sizes): string
         $html .= " $nome=\"" . htmlspecialchars($valore) . '"';
     }
     return $html . '>';
+}
+
+// Un indirizzo come index.php/abc aprirebbe la pagina senza stili: vale come inesistente
+if (($_SERVER['PATH_INFO'] ?? '') !== '') {
+    require dirname(__DIR__) . '/errore.php';
+    exit;
 }

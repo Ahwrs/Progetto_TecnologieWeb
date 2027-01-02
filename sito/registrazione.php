@@ -18,7 +18,7 @@ $errori = [];
 $errore = '';
 
 if (inviato() && !csrfValido()) {
-    $errore = 'La pagina era aperta da troppo tempo. Riprova.';
+    $errore = ERRORE_CSRF;
 } elseif (inviato()) {
     $password = campoPassword($_POST, 'password');
 
@@ -32,7 +32,7 @@ if (inviato() && !csrfValido()) {
     if (filter_var($dati['email'], FILTER_VALIDATE_EMAIL) === false) {
         $errori['email'] = 'Inserisci un\'email valida, ad esempio nome@esempio.it.';
     }
-    if ($dati['telefono'] !== '' && preg_match('/^\+?[0-9][0-9 .\/-]{4,28}$/', $dati['telefono']) !== 1) {
+    if ($dati['telefono'] !== '' && preg_match('/^' . FORMATO_TELEFONO . '$/', $dati['telefono']) !== 1) {
         $errori['telefono'] = 'Inserisci un numero valido, ad esempio +39 333 123 4567.';
     }
     if (mb_strlen($password) < PASSWORD_MINIMA) {
@@ -104,7 +104,7 @@ require __DIR__ . '/php/header.php';
                 </div>
                 <div class="form-campo">
                     <label for="telefono">Telefono (facoltativo)</label>
-                    <input type="tel" id="telefono" name="telefono" value="<?= htmlspecialchars($dati['telefono']) ?>" autocomplete="tel" maxlength="30"<?= attributiCampo($errori, 'telefono') ?>>
+                    <input type="tel" id="telefono" name="telefono" value="<?= htmlspecialchars($dati['telefono']) ?>" autocomplete="tel" maxlength="30" pattern="<?= FORMATO_TELEFONO ?>" title="Solo cifre, ad esempio +39 333 123 4567"<?= attributiCampo($errori, 'telefono') ?>>
                     <?= erroreCampo($errori, 'telefono') ?>
 
                 </div>
