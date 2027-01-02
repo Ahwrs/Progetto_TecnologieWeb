@@ -5,7 +5,8 @@ require __DIR__ . '/php/dati.php';
 
 // Ricerca: luce, date e ospiti arrivano dall'indirizzo e sono tutti facoltativi
 $luce = scelta(campo($_GET, 'luce'), LUCI);
-$ospiti = in_array(campo($_GET, 'ospiti'), ['1', '2', '3', '4'], true) ? (int) campo($_GET, 'ospiti') : 2;
+$vociOspiti = [1 => '1 ospite', 2 => '2 ospiti', 3 => '3 ospiti', 4 => '4 ospiti'];
+$ospiti = (int) (scelta(campo($_GET, 'ospiti'), $vociOspiti) ?? 2);
 $arrivoCampo = campo($_GET, 'arrivo');
 $partenzaCampo = campo($_GET, 'partenza');
 
@@ -33,6 +34,13 @@ if ($errori !== []) {
 // Limiti dei calendari: la partenza dipende dall'arrivo, script.js li aggiorna quando cambia
 $minPartenza = ($arrivo ?? new DateTimeImmutable('today'))->modify('+1 day');
 $maxPartenza = ($arrivo ?? ultimaData())->modify('+' . NOTTI_MASSIME . ' days');
+
+// Una scheda per ogni luce: id del titolo, disegno, foto e testo
+$schedeLuce = [
+    'est' => ['sunrise', 'sunrise.svg#icona-alba', 'alba.webp', 'Il sole entra presto: ideale per chi si sveglia con la montagna.'],
+    'sud' => ['midday', 'noon.svg#icona-mezzogiorno', 'mezzogiorno.webp', 'Camera luminosa, anche nelle giornate corte d\'inverno.'],
+    'ovest' => ['sunset', 'sunset.svg#icona-tramonto', 'tramonto.webp', 'La luce arriva la sera, con i colori più caldi della giornata.'],
+];
 
 $pagina = 'camere';
 $titolo = 'Camere';
@@ -63,39 +71,20 @@ require __DIR__ . '/php/header.php';
                 <p>Ogni camera ha la sua esposizione, quindi cambia il momento in cui il sole entra dalla finestra.</p>
                 <fieldset>
                     <legend id="exposure" class="sr-only">Seleziona l'esposizione preferita</legend>
-                    <article class="card">
-                        <input type="radio" name="luce" value="est" form="ricerca-camere"<?= $luce === 'est' ? ' checked' : '' ?> aria-labelledby="sunrise">
-                        <div class="card-text">
-                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
-                                <use href="resources/sunrise.svg#icona-alba"></use>
-                            </svg>
-                            <h3 id="sunrise">Alba sulle cime</h3>
-                            <p>Il sole entra presto: ideale per chi si sveglia con la montagna.</p>
-                        </div>
-                        <?= immagine('resources/img/alba.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                    </article>
-                    <article class="card">
-                        <input type="radio" name="luce" value="sud" form="ricerca-camere"<?= $luce === 'sud' ? ' checked' : '' ?> aria-labelledby="midday">
-                        <div class="card-text">
-                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
-                                <use href="resources/noon.svg#icona-mezzogiorno"></use>
-                            </svg>
-                            <h3 id="midday">Luce tutto il giorno</h3>
-                            <p>Camera luminosa, anche nelle giornate corte d'inverno.</p>
-                        </div>
-                        <?= immagine('resources/img/mezzogiorno.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                    </article>
-                    <article class="card">
-                        <input type="radio" name="luce" value="ovest" form="ricerca-camere"<?= $luce === 'ovest' ? ' checked' : '' ?> aria-labelledby="sunset">
-                        <div class="card-text">
-                            <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
-                                <use href="resources/sunset.svg#icona-tramonto"></use>
-                            </svg>
-                            <h3 id="sunset">Tramonto sui monti</h3>
-                            <p>La luce arriva la sera, con i colori più caldi della giornata.</p>
-                        </div>
-                        <?= immagine('resources/img/tramonto.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                    </article>
+                    <?php foreach ($schedeLuce as $valore => [$idTitolo, $disegno, $foto, $testo]): ?>
+                        <article class="card">
+                            <input type="radio" name="luce" value="<?= $valore ?>" form="ricerca-camere"<?= $luce === $valore ? ' checked' : '' ?> aria-labelledby="<?= $idTitolo ?>">
+                            <div class="card-text">
+                                <svg class="sun-icon" viewBox="0 0 1230 220" aria-hidden="true">
+                                    <use href="resources/<?= $disegno ?>"></use>
+                                </svg>
+                                <h3 id="<?= $idTitolo ?>"><?= LUCI[$valore] ?></h3>
+                                <p><?= $testo ?></p>
+                            </div>
+                            <?= immagine("resources/img/$foto", '', '(min-width: 1024px) 36em, 100vw') ?>
+
+                        </article>
+                    <?php endforeach; ?>
                 </fieldset>
             </section>
 
@@ -124,9 +113,7 @@ require __DIR__ . '/php/header.php';
                             <div class="field">
                                 <label for="ospiti">Ospiti</label>
                                 <select id="ospiti" name="ospiti" form="ricerca-camere">
-                                    <?php foreach ([1, 2, 3, 4] as $numero): ?>
-                                        <option value="<?= $numero ?>"<?= $numero === $ospiti ? ' selected' : '' ?>><?= $numero === 1 ? '1 ospite' : "$numero ospiti" ?></option>
-                                    <?php endforeach; ?>
+                                    <?= opzioni($vociOspiti, (string) $ospiti) ?>
                                 </select>
                             </div>
                         </div>
@@ -184,7 +171,7 @@ require __DIR__ . '/php/header.php';
                         <li><span>Totale<span class="sr-only">:</span></span> <span id="summary-totale">-</span></li>
                     </ul>
                     <button type="button" class="btn-accento" id="prenota-button" aria-describedby="nota-prenotazione" disabled>Prenota la camera</button>
-                    <p id="nota-prenotazione">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
+                    <p id="nota-prenotazione"><?= notaPrenotazione() ?></p>
                 </div>
             </section>
         </main>

@@ -18,7 +18,7 @@ $errori = [];
 $errore = '';
 
 if (inviato() && !csrfValido()) {
-    $errore = 'La pagina era aperta da troppo tempo. Riprova.';
+    $errore = ERRORE_CSRF;
 } elseif (inviato()) {
     $password = campoPassword($_POST, 'password');
 

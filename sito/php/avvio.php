@@ -51,6 +51,18 @@ require __DIR__ . '/utenti.php';
 
 const NOME_LOCANDA = 'Locanda di Montagna';
 const TELEFONO = '+390465123456';
+const EMAIL = 'info@lalocanda.it';
+
+function linkTelefono(): string
+{
+    return '<a href="tel:' . TELEFONO . '">' . TELEFONO . '</a>';
+}
+
+// Accanto ai pulsanti di prenotazione, finché restano disattivati
+function notaPrenotazione(): string
+{
+    return 'La prenotazione online non è ancora attiva. Per prenotare chiama il ' . linkTelefono() . '.';
+}
 
 // Voci di un menu. La pagina corrente non è un link.
 function vociMenu(array $voci, string $pagina, string $classe): string

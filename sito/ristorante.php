@@ -170,7 +170,7 @@ require __DIR__ . '/php/header.php';
                             </div>
                         </fieldset>
                         <button type="submit" class="btn-accento" aria-describedby="nota-tavolo" disabled>Prenota il tavolo</button>
-                        <p class="hint" id="nota-tavolo">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
+                        <p class="hint" id="nota-tavolo"><?= notaPrenotazione() ?></p>
                     </form>
                 </div>
                 <?= immagine('resources/img/ristorante.webp', '', '(min-width: 1024px) 30vw, 100vw') ?>

@@ -36,7 +36,7 @@ declare(strict_types=1);
                         <p>Via della Montagna, 12</p>
                         <p>Pratello (TN)</p>
                         <p><a href="tel:<?= TELEFONO ?>">Tel: <?= TELEFONO ?></a></p>
-                        <p><a href="mailto:info@lalocanda.it"><span lang="en">Email</span>: info@lalocanda.it</a></p>
+                        <p><a href="mailto:<?= EMAIL ?>"><span lang="en">Email</span>: <?= EMAIL ?></a></p>
                     </address>
                 </section>
             </div>

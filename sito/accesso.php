@@ -20,14 +20,14 @@ if (inviato()) {
     $password = campoPassword($_POST, 'password');
 
     if (!csrfValido()) {
-        $errore = 'La pagina era aperta da troppo tempo. Riprova.';
+        $errore = ERRORE_CSRF;
     } elseif ($email === '' || $password === '' || mb_strlen($email) > 255) {
         $errore = 'Email o password non corretti.';
     } else {
         $tentativo = nuovoTentativo($email, 'accesso');
         $utente = $tentativo === null ? null : verificaCredenziali($email, $password);
         if ($tentativo === null) {
-            $errore = 'Troppi tentativi. Riprova tra ' . MINUTI_BLOCCO . ' minuti.';
+            $errore = ERRORE_TENTATIVI;
         } elseif ($utente === null) {
             $errore = 'Email o password non corretti.';
         } else {

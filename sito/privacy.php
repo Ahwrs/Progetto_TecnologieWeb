@@ -25,6 +25,6 @@ require __DIR__ . '/php/header.php';
             <p>La scelta tra tema chiaro e scuro resta salvata solo nel tuo <span lang="en">browser</span>.</p>
 
             <h2>I tuoi diritti</h2>
-            <p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo a <a href="mailto:info@lalocanda.it">info@lalocanda.it</a>.</p>
+            <p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati scrivendo a <a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>.</p>
         </main>
 <?php require __DIR__ . '/php/footer.php'; ?>

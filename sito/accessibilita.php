@@ -31,6 +31,6 @@ require __DIR__ . '/php/header.php';
             </ul>
 
             <h2>Segnala un problema</h2>
-            <p>Se qualcosa non funziona scrivi a <a href="mailto:info@lalocanda.it">info@lalocanda.it</a>, indicando la pagina e il dispositivo che stai usando.</p>
+            <p>Se qualcosa non funziona scrivi a <a href="mailto:<?= EMAIL ?>"><?= EMAIL ?></a>, indicando la pagina e il dispositivo che stai usando.</p>
         </main>
 <?php require __DIR__ . '/php/footer.php'; ?>

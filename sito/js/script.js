@@ -206,6 +206,74 @@ function setupMenuRistorante() {
     così campi, focus e posizione restano dove sono.
 */
 
+// si scrive solo ciò che cambia: avvisi e riepilogo sono letti dagli screen reader
+function scrivi(elemento, testo) {
+    if (elemento.textContent !== testo) elemento.textContent = testo;
+}
+
+// da "2027-03-01" e 1 a "2027-03-02"
+function aggiungiGiorni(data, giorni) {
+    const risultato = new Date(data + 'T00:00:00Z');
+    risultato.setUTCDate(risultato.getUTCDate() + giorni);
+    return risultato.toISOString().slice(0, 10);
+}
+
+// scrivendo da tastiera l'anno passa da 0002, 0020 e 0202
+function dataNonValida(campo) {
+    return campo.validity.badInput || (campo.value !== '' && campo.value < '1000');
+}
+
+// che cosa manca per poter cercare; vuoto se non manca niente
+function mancanza(arrivo, partenza) {
+    if (dataNonValida(arrivo)) return 'La data di arrivo non è completa o non esiste.';
+    if (dataNonValida(partenza)) return 'La data di partenza non è completa o non esiste.';
+    if (arrivo.value && !partenza.value) return 'Ora scegli la data di partenza.';
+    if (!arrivo.value && partenza.value) return 'Ora scegli la data di arrivo.';
+    return '';
+}
+
+// solo quando cambia l'arrivo: toccare i limiti di un campo mentre ci si scrive lo svuota
+function limitaPartenza(arrivo, partenza) {
+    if (!arrivo.value || dataNonValida(arrivo)) return;
+    partenza.min = aggiungiGiorni(arrivo.value, 1);
+    partenza.max = aggiungiGiorni(arrivo.value, Number(partenza.dataset.nottiMassime));
+}
+
+// vero se il browser ha rimesso un valore diverso da quello scritto nella pagina
+function ripristinato(campo) {
+    if (campo.type === 'radio') return campo.checked !== campo.defaultChecked;
+    if (campo.type === 'select-one') return !campo.selectedOptions[0].defaultSelected;
+    return campo.value !== campo.defaultValue;
+}
+
+/*
+    Segue i campi data, comprese le modifiche che il browser non segnala con 'input'.
+    alCambio(daTastiera): una data è cambiata, scrivendola oppure dal calendario
+    allUscita(): il focus ha lasciato uno dei campi
+*/
+function seguiDate(campiData, alCambio, allUscita) {
+    let daTastiera = false;
+
+    campiData.forEach((campo) => {
+        let eraIncompleta = false;
+        campo.addEventListener('pointerdown', () => { daTastiera = false; });
+        campo.addEventListener('keydown', () => { daTastiera = true; });
+        campo.addEventListener('input', () => alCambio(daTastiera));
+        // da vuota a impossibile (30 febbraio) la data vale sempre '' e il browser non manda 'input'
+        campo.addEventListener('keyup', (event) => {
+            const incompleta = campo.validity.badInput;
+            const modifica = event.key.length === 1 || ['ArrowUp', 'ArrowDown', 'Backspace', 'Delete'].includes(event.key);
+            if (modifica && (incompleta || eraIncompleta)) alCambio(daTastiera);
+            eraIncompleta = incompleta;
+        });
+        campo.addEventListener('blur', () => {
+            if (campo.validity.badInput !== eraIncompleta) alCambio(daTastiera);
+            eraIncompleta = campo.validity.badInput;
+            allUscita();
+        });
+    });
+}
+
 function setupCamere() {
     const form = document.getElementById('ricerca-camere');
     if (!form) return;
@@ -220,26 +288,8 @@ function setupCamere() {
     const campi = Array.from(form.elements).filter((campo) => campo.type !== 'submit');
     let timer = 0;
     let richiesta = null;
-    let daTastiera = false;  // la data si sta scrivendo, non scegliendo dal calendario
     let inSospeso = false;   // data cambiata da tastiera: si cerca all'uscita dal campo
     let daRileggere = false; // date cambiate: un errore va letto di nuovo anche se è uguale a prima
-
-    // si scrive solo ciò che cambia: avvisi e riepilogo sono letti dagli screen reader
-    function scrivi(elemento, testo) {
-        if (elemento.textContent !== testo) elemento.textContent = testo;
-    }
-
-    // scrivendo da tastiera l'anno passa da 0002, 0020 e 0202
-    const nonValida = (campo) => campo.validity.badInput || (campo.value !== '' && campo.value < '1000');
-
-    // che cosa manca per poter cercare; vuoto se non manca niente
-    function mancanza() {
-        if (nonValida(arrivo)) return 'La data di arrivo non è completa o non esiste.';
-        if (nonValida(partenza)) return 'La data di partenza non è completa o non esiste.';
-        if (arrivo.value && !partenza.value) return 'Ora scegli la data di partenza.';
-        if (!arrivo.value && partenza.value) return 'Ora scegli la data di arrivo.';
-        return '';
-    }
 
     function mostraScelta() {
         const scelta = elenco.querySelector('input:checked');
@@ -288,7 +338,7 @@ function setupCamere() {
     }
 
     async function cerca() {
-        const messaggio = mancanza();
+        const messaggio = mancanza(arrivo, partenza);
         if (messaggio && daRileggere && avviso.textContent === messaggio) {
             // lo stesso testo viene riletto solo se prima sparisce
             avviso.textContent = '';
@@ -334,7 +384,7 @@ function setupCamere() {
 
     // da tastiera si aspetta l'uscita dal campo: altrimenti gli errori verrebbero letti
     // a ogni cifra, prima di aver finito di correggere
-    function dataCambiata() {
+    function dataCambiata(daTastiera) {
         daRileggere = true;
         if (daTastiera) {
             fermaRicerca();
@@ -344,46 +394,12 @@ function setupCamere() {
         }
     }
 
-    function aggiungiGiorni(data, giorni) {
-        const risultato = new Date(data + 'T00:00:00Z');
-        risultato.setUTCDate(risultato.getUTCDate() + giorni);
-        return risultato.toISOString().slice(0, 10);
-    }
-
-    // solo quando cambia l'arrivo: toccare i limiti di un campo mentre ci si scrive lo svuota
-    function limitaPartenza() {
-        if (!arrivo.value || nonValida(arrivo)) return;
-        partenza.min = aggiungiGiorni(arrivo.value, 1);
-        partenza.max = aggiungiGiorni(arrivo.value, Number(partenza.dataset.nottiMassime));
-    }
-
-    function ripristinato(campo) {
-        if (campo.type === 'radio') return campo.checked !== campo.defaultChecked;
-        if (campo.type === 'select-one') return !campo.selectedOptions[0].defaultSelected;
-        return campo.value !== campo.defaultValue;
-    }
-
-    arrivo.addEventListener('input', limitaPartenza);
+    arrivo.addEventListener('input', () => limitaPartenza(arrivo, partenza));
     campi.filter((campo) => campo.type !== 'date')
         .forEach((campo) => campo.addEventListener('input', () => programmaRicerca(ATTESA)));
 
-    [arrivo, partenza].forEach((campo) => {
-        let eraIncompleta = false;
-        campo.addEventListener('pointerdown', () => { daTastiera = false; });
-        campo.addEventListener('keydown', () => { daTastiera = true; });
-        campo.addEventListener('input', dataCambiata);
-        // da vuota a impossibile (30 febbraio) la data vale sempre '' e il browser non manda 'input'
-        campo.addEventListener('keyup', (event) => {
-            const incompleta = campo.validity.badInput;
-            const modifica = event.key.length === 1 || ['ArrowUp', 'ArrowDown', 'Backspace', 'Delete'].includes(event.key);
-            if (modifica && (incompleta || eraIncompleta)) dataCambiata();
-            eraIncompleta = incompleta;
-        });
-        campo.addEventListener('blur', () => {
-            if (campo.validity.badInput !== eraIncompleta) dataCambiata();
-            eraIncompleta = campo.validity.badInput;
-            if (inSospeso) programmaRicerca(0);
-        });
+    seguiDate([arrivo, partenza], dataCambiata, () => {
+        if (inSospeso) programmaRicerca(0);
     });
     // con Invio in un campo la ricerca parte subito, senza ricaricare la pagina
     form.addEventListener('submit', (event) => {
@@ -396,7 +412,7 @@ function setupCamere() {
     // tornando indietro il browser può rimettere filtri diversi da quelli della pagina
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) return;
-        limitaPartenza();
+        limitaPartenza(arrivo, partenza);
         if (campi.some(ripristinato)) {
             programmaRicerca(ATTESA);
         } else {

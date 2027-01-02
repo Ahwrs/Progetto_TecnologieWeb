@@ -2,6 +2,13 @@
 declare(strict_types=1);
 require __DIR__ . '/php/avvio.php';
 
+// Schede di «Scopri la nostra locanda»: la chiave è il nome della pagina e della foto
+$schede = [
+    'camere' => ['Camere', '<span lang="en">Comfort</span> e <span lang="en">relax</span> in ambienti caldi e accoglienti, con vista sulle montagne.', 'Scopri le camere'],
+    'ristorante' => ['Ristorante', 'Piatti genuini e prodotti del territorio, per un\'esperienza di gusto autentica.', 'Prenota un tavolo'],
+    'attivita' => ['Attività', 'Escursioni, sport e natura a portata di mano, per vivere la montagna ogni giorno.', 'Vedi le attività'],
+];
+
 $pagina = 'index';
 $titolo = 'Home';
 $descrizione = 'Locanda di montagna a Pratello, in Trentino: camere con vista, cucina del territorio e attività nella natura per ogni stagione.';
@@ -24,30 +31,17 @@ require __DIR__ . '/php/header.php';
             <section id="sezione-scopri">
                 <h2>Scopri la nostra locanda</h2>
                 <p>Un luogo speciale, dove ogni dettaglio è pensato per farti sentire a casa.</p>
-                <article class="card">
-                    <div class="card-text">
-                        <h3>Camere</h3>
-                        <p><span lang="en">Comfort</span> e <span lang="en">relax</span> in ambienti caldi e accoglienti, con vista sulle montagne.</p>
-                        <a href="camere.php">Scopri le camere</a>
-                    </div>
-                    <?= immagine('resources/img/camere.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                </article>
-                <article class="card">
-                    <div class="card-text">
-                        <h3>Ristorante</h3>
-                        <p>Piatti genuini e prodotti del territorio, per un'esperienza di gusto autentica.</p>
-                        <a href="ristorante.php">Prenota un tavolo</a>
-                    </div>
-                    <?= immagine('resources/img/ristorante.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                </article>
-                <article class="card">
-                    <div class="card-text">
-                        <h3>Attività</h3>
-                        <p>Escursioni, sport e natura a portata di mano, per vivere la montagna ogni giorno.</p>
-                        <a href="attivita.php">Vedi le attività</a>
-                    </div>
-                    <?= immagine('resources/img/attivita.webp', '', '(min-width: 1024px) 36em, 100vw') ?>
-                </article>
+                <?php foreach ($schede as $nome => [$titoloScheda, $testo, $link]): ?>
+                    <article class="card">
+                        <div class="card-text">
+                            <h3><?= $titoloScheda ?></h3>
+                            <p><?= $testo ?></p>
+                            <a href="<?= $nome ?>.php"><?= $link ?></a>
+                        </div>
+                        <?= immagine("resources/img/$nome.webp", '', '(min-width: 1024px) 36em, 100vw') ?>
+
+                    </article>
+                <?php endforeach; ?>
             </section>
 
             <section id="sezione-pianifica">

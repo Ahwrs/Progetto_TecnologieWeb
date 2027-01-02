@@ -20,7 +20,7 @@ require __DIR__ . '/php/header.php';
         <main id="contenuto" class="pagina-testo" tabindex="-1">
             <?php if ($guasto): ?>
                 <h1>Qualcosa non ha funzionato</h1>
-                <p>Il sito ha un problema temporaneo. Riprova tra qualche minuto oppure chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
+                <p>Il sito ha un problema temporaneo. Riprova tra qualche minuto oppure chiama il <?= linkTelefono() ?>.</p>
             <?php else: ?>
                 <h1>Pagina non trovata</h1>
                 <p>L'indirizzo che hai aperto non esiste o non è disponibile. Controlla di averlo scritto bene.</p>

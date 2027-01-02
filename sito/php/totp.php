@@ -7,6 +7,7 @@ declare(strict_types=1);
 const TOTP_SECONDI = 30;
 const TOTP_CIFRE = 6;
 const CODICI_RECUPERO = 10;
+const ERRORE_CODICE = 'Codice non corretto o già usato.';
 // Account per la correzione: tutti ne conoscono la password, quindi chiunque
 // potrebbe attivare la verifica e chiudere fuori gli altri
 const ACCOUNT_CONDIVISI = ['user', 'admin'];

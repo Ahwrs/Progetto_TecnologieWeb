@@ -49,27 +49,21 @@ require __DIR__ . '/php/header.php';
                             <label for="filtro-tipo">Tipo</label>
                             <select id="filtro-tipo" name="tipo">
                                 <option value="">Tutti</option>
-                                <?php foreach (TIPI_ATTIVITA as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $tipo ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(TIPI_ATTIVITA, $tipo ?? '') ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-difficolta">Difficoltà</label>
                             <select id="filtro-difficolta" name="impegno">
                                 <option value="">Tutte</option>
-                                <?php foreach (LIVELLI_IMPEGNO as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $impegno ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(LIVELLI_IMPEGNO, $impegno ?? '') ?>
                             </select>
                         </div>
                         <div class="field">
                             <label for="filtro-stagione">Stagione</label>
                             <select id="filtro-stagione" name="stagione">
                                 <option value="">Tutto l'anno</option>
-                                <?php foreach (STAGIONI as $valore => $testo): ?>
-                                    <option value="<?= $valore ?>"<?= $valore === $stagione ? ' selected' : '' ?>><?= $testo ?></option>
-                                <?php endforeach; ?>
+                                <?= opzioni(STAGIONI, $stagione ?? '') ?>
                             </select>
                         </div>
                         <button type="submit" class="btn-accento btn-attivita">Applica filtri</button>
@@ -128,7 +122,7 @@ require __DIR__ . '/php/header.php';
                     <div class="riquadro">
                         <h2 id="itinerario-title">Il tuo itinerario</h2>
                         <p class="descrizione">Per prenotare le attività servono un account e un soggiorno confermato: la data deve cadere nei giorni del soggiorno.</p>
-                        <p class="avviso" id="nota-itinerario">La prenotazione online non è ancora attiva. Per prenotare chiama il <a href="tel:<?= TELEFONO ?>"><?= TELEFONO ?></a>.</p>
+                        <p class="avviso" id="nota-itinerario"><?= notaPrenotazione() ?></p>
                         <?php if (utenteCorrente() === null): ?>
                             <a class="btn-accento btn-attivita" href="accesso.php?ritorno=attivita">Accedi</a>
                             <a class="btn-accento btn-attivita btn-secondario" href="registrazione.php">Registrati</a>
