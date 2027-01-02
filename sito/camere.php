@@ -15,19 +15,19 @@ $arrivo = $conDate ? dataDaCampo($arrivoCampo) : null;
 $partenza = $conDate ? dataDaCampo($partenzaCampo) : null;
 $notti = $conDate ? $arrivo->diff($partenza)->days : 0;
 
-// Con date sbagliate non si sa che cosa è libero: nessuna camera
-$tipologie = $errori === [] ? tipologieCamera($luce, $ospiti, $arrivo, $partenza) : [];
+// Con date mancanti o sbagliate $arrivo e $partenza sono null: si mostra il catalogo, non selezionabile
+$tipologie = tipologieCamera($luce, $ospiti, $arrivo, $partenza);
 $trovate = count($tipologie);
 $filtrata = $luce !== null || $ospiti !== 2 || $arrivoCampo !== '' || $partenzaCampo !== '';
 
 if ($errori !== []) {
-    $esito = 'Nessuna camera da mostrare: controlla le date.'; // il motivo è accanto al campo
+    $esito = 'Controlla le date per selezionare le camere libere.'; // il motivo è accanto al campo
 } elseif ($trovate === 0) {
     $esito = 'Nessuna camera libera con queste scelte. Prova con altre date o un\'altra luce.';
 } elseif ($conDate) {
     $esito = $trovate === 1 ? '1 tipo di camera libero' : "$trovate tipi di camera liberi";
 } else {
-    $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per vedere le camere libere e prenotare.';
+    $esito = ($trovate === 1 ? '1 tipo di camera.' : "$trovate tipi di camera.") . ' Scegli le date per selezionare le camere libere e prenotare.';
 }
 
 // Limiti dei calendari: la partenza dipende dall'arrivo, script.js li aggiorna quando cambia
@@ -142,30 +142,27 @@ require __DIR__ . '/php/header.php';
                         <div id="room-list">
                             <?php foreach ($tipologie as $t):
                                 $id = (int) $t['id'];
-                                $prezzo = '€ ' . numeroPrezzo($t['prezzo_base']) . ' a notte';
+                                // senza date valide non si sa quali camere sono libere: nessuna si può scegliere
                                 $totale = $t['totale'] === null ? null : '€ ' . numeroPrezzo($t['totale']);
                                 ?>
                                 <article class="room-card">
-                                    <?php if ($conDate): ?>
-                                        <input type="radio" name="tipologia" id="camera-<?= $id ?>" value="<?= $id ?>" aria-describedby="desc-camera-<?= $id ?>" data-camera="<?= htmlspecialchars($t['nome'] . ', ' . $t['esposizione']) ?>"<?= $totale === null ? '' : ' data-totale="' . htmlspecialchars($totale) . '"' ?>>
-                                    <?php endif; ?>
+                                    <input type="radio" name="tipologia" id="camera-<?= $id ?>" value="<?= $id ?>" aria-describedby="desc-camera-<?= $id ?>" data-camera="<?= htmlspecialchars($t['nome'] . ', ' . lcfirst(LUCI[$t['esposizione']])) ?>"<?= $totale === null ? ' disabled' : ' data-totale="' . htmlspecialchars($totale) . '"' ?>>
                                     <div class="card">
                                         <?= immagine($t['foto'] ?? 'resources/img/camere.webp', '', '(min-width: 1024px) 16em, 90vw') ?>
 
                                         <div class="card-text">
-                                            <h3><?= $conDate ? "<label for=\"camera-$id\">" . htmlspecialchars($t['nome']) . '</label>' : htmlspecialchars($t['nome']) ?></h3>
+                                            <h3><label for="camera-<?= $id ?>"><?= htmlspecialchars($t['nome']) ?></label></h3>
                                             <div id="desc-camera-<?= $id ?>">
                                                 <?php $mq = numeroPrezzo($t['superficie_mq']); ?>
                                                 <ul class="meta">
-                                                    <li><span class="sr-only">Luce: </span><?= LUCI[$t['esposizione']] ?></li>
-                                                    <li><span class="sr-only">Esposizione: </span><?= htmlspecialchars($t['esposizione']) ?></li>
+                                                    <li class="riga-intera"><span class="sr-only">Esposizione: </span><?= LUCI[$t['esposizione']] ?></li>
                                                     <li><span class="sr-only">Capienza: </span>Fino a <?= (int) $t['numero_ospiti'] ?> ospiti</li>
                                                     <li><span class="sr-only">Superficie: <?= $mq ?> metri quadrati</span><span aria-hidden="true"><?= $mq ?> m²</span></li>
                                                     <?php if ($t['servizi'] !== null): ?>
                                                         <li><span class="sr-only">Servizi: <?= htmlspecialchars(str_replace(' · ', ', ', $t['servizi'])) ?></span><span aria-hidden="true"><?= htmlspecialchars($t['servizi']) ?></span></li>
                                                     <?php endif; ?>
                                                 </ul>
-                                                <p><span class="sr-only">Prezzo: </span><?= $totale === null ? $prezzo : "$totale per " . ($notti === 1 ? '1 notte' : "$notti notti") ?></p>
+                                                <p><span class="sr-only">Prezzo: </span>€ <?= numeroPrezzo($t['prezzo_base']) ?> a notte</p>
                                             </div>
                                         </div>
                                     </div>

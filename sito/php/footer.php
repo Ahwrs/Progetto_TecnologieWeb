@@ -18,6 +18,7 @@ declare(strict_types=1);
                         <?= vociMenu($menuPrincipale, $pagina, 'current-footer') ?>
                     </ul>
                 </nav>
+                <?php if ($menuUtente !== []): ?>
                 <nav aria-label="Menù dell'area personale">
                     <h2>Area personale</h2>
                     <ul>
@@ -27,6 +28,7 @@ declare(strict_types=1);
                         <?php endif; ?>
                     </ul>
                 </nav>
+                <?php endif; ?>
 
                 <section id="contatti" aria-label="Contatti">
                     <h2>Contatti</h2>

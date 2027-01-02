@@ -15,12 +15,22 @@ set_error_handler(function (int $livello, string $messaggio, string $file, int $
     throw new ErrorException($messaggio, 0, $livello, $file, $riga);
 });
 
-// Il dettaglio va nel log del server, a chi visita il sito solo un messaggio semplice
+// Il dettaglio va nel log del server, a chi visita il sito solo la pagina di errore
 set_exception_handler(function (Throwable $e): void {
     error_log((string) $e);
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
+    ob_start();
+    try {
+        $guasto = true;
+        require dirname(__DIR__) . '/errore.php';
+        return;
+    } catch (Throwable $altro) {
+        error_log((string) $altro);
+        ob_end_clean();
+    }
+    // riserva, se non funziona nemmeno errore.php
     http_response_code(500);
     echo '<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Errore - Locanda di Montagna</title></head>',
         '<body><main><h1>Qualcosa non ha funzionato</h1><p>Riprova tra qualche minuto oppure ',

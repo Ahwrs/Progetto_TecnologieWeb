@@ -99,6 +99,17 @@ jobs:
           done
           docker run --rm --interactive "$VALIDATORE" vnu --errors-only - < errore.html
           npx pa11y-ci --config .pa11yci.json http://localhost:8080/cartella/inesistente
+      # Un guasto deve mostrare la pagina di errore con gli stili. Da qui il sito resta senza database
+      - name: Database spento
+        if: always()
+        run: |
+          docker compose stop db
+          stato=$(curl --silent --output guasto.html --write-out '%{http_code}' http://localhost:8080/camere.php)
+          test "$stato" = 500
+          grep --quiet '<h1>Qualcosa non ha funzionato</h1>' guasto.html
+          grep --quiet 'css/mobile-first.css' guasto.html
+          docker run --rm --interactive "$VALIDATORE" vnu --errors-only - < guasto.html
+          npx pa11y-ci --config .pa11yci.json http://localhost:8080/camere.php
       - name: Log del sito
         if: failure()
         run: docker compose logs web

@@ -220,6 +220,9 @@ function setupCamere() {
     const campi = Array.from(form.elements).filter((campo) => campo.type !== 'submit');
     let timer = 0;
     let richiesta = null;
+    let daTastiera = false;  // la data si sta scrivendo, non scegliendo dal calendario
+    let inSospeso = false;   // data cambiata da tastiera: si cerca all'uscita dal campo
+    let daRileggere = false; // date cambiate: un errore va letto di nuovo anche se è uguale a prima
 
     // si scrive solo ciò che cambia: avvisi e riepilogo sono letti dagli screen reader
     function scrivi(elemento, testo) {
@@ -264,8 +267,9 @@ function setupCamere() {
         });
 
         const vecchio = document.getElementById('errore-' + campo.id);
-        if (vecchio) vecchio.remove();
         const errore = pagina ? pagina.getElementById('errore-' + campo.id) : null;
+        if (vecchio && errore && vecchio.textContent === errore.textContent && !daRileggere) return;
+        if (vecchio) vecchio.remove();
         if (errore) {
             errore.setAttribute('role', 'alert');
             campo.after(errore);
@@ -273,23 +277,32 @@ function setupCamere() {
     }
 
     function mostraRisultati(pagina) {
-        esito.replaceChildren(...pagina.querySelector('.esito-ricerca').childNodes);
+        const nuovoEsito = pagina.querySelector('.esito-ricerca');
+        if (esito.textContent !== nuovoEsito.textContent) esito.replaceChildren(...nuovoEsito.childNodes);
         elenco.replaceChildren(...pagina.getElementById('room-list').childNodes);
         elenco.closest('.rooms').scrollTop = 0;
         voci.forEach((voce) => scrivi(voce, pagina.getElementById(voce.id).textContent));
         aggiornaErrore(arrivo, pagina);
         aggiornaErrore(partenza, pagina);
+        daRileggere = false;
     }
 
     async function cerca() {
         const messaggio = mancanza();
-        scrivi(avviso, messaggio);
+        if (messaggio && daRileggere && avviso.textContent === messaggio) {
+            // lo stesso testo viene riletto solo se prima sparisce
+            avviso.textContent = '';
+            timer = setTimeout(() => scrivi(avviso, messaggio), 100);
+        } else {
+            scrivi(avviso, messaggio);
+        }
         if (messaggio) {
+            daRileggere = false;
             // un solo messaggio: via gli errori e i dati della ricerca precedente
             aggiornaErrore(arrivo, null);
             aggiornaErrore(partenza, null);
             voci.forEach((voce) => scrivi(voce, '-'));
-            if (elenco.querySelector('input')) scrivi(esito, 'Camere della ricerca precedente.');
+            if (elenco.querySelector('[data-totale]')) scrivi(esito, 'Camere della ricerca precedente.');
             return;
         }
 
@@ -307,11 +320,28 @@ function setupCamere() {
         }
     }
 
-    function programmaRicerca(attesa) {
+    function fermaRicerca() {
         if (richiesta) richiesta.abort();
         clearTimeout(timer);
         sospendi();
+    }
+
+    function programmaRicerca(attesa) {
+        fermaRicerca();
+        inSospeso = false;
         timer = setTimeout(cerca, attesa);
+    }
+
+    // da tastiera si aspetta l'uscita dal campo: altrimenti gli errori verrebbero letti
+    // a ogni cifra, prima di aver finito di correggere
+    function dataCambiata() {
+        daRileggere = true;
+        if (daTastiera) {
+            fermaRicerca();
+            inSospeso = true;
+        } else {
+            programmaRicerca(ATTESA);
+        }
     }
 
     function aggiungiGiorni(data, giorni) {
@@ -334,21 +364,31 @@ function setupCamere() {
     }
 
     arrivo.addEventListener('input', limitaPartenza);
-    campi.forEach((campo) => campo.addEventListener('input', () => programmaRicerca(ATTESA)));
-    // da vuota a impossibile (30 febbraio) la data vale sempre '' e il browser non manda 'input'
+    campi.filter((campo) => campo.type !== 'date')
+        .forEach((campo) => campo.addEventListener('input', () => programmaRicerca(ATTESA)));
+
     [arrivo, partenza].forEach((campo) => {
         let eraIncompleta = false;
-        const controlla = () => {
+        campo.addEventListener('pointerdown', () => { daTastiera = false; });
+        campo.addEventListener('keydown', () => { daTastiera = true; });
+        campo.addEventListener('input', dataCambiata);
+        // da vuota a impossibile (30 febbraio) la data vale sempre '' e il browser non manda 'input'
+        campo.addEventListener('keyup', (event) => {
             const incompleta = campo.validity.badInput;
-            if (incompleta || eraIncompleta) programmaRicerca(ATTESA);
+            const modifica = event.key.length === 1 || ['ArrowUp', 'ArrowDown', 'Backspace', 'Delete'].includes(event.key);
+            if (modifica && (incompleta || eraIncompleta)) dataCambiata();
             eraIncompleta = incompleta;
-        };
-        campo.addEventListener('keyup', controlla);
-        campo.addEventListener('blur', controlla);
+        });
+        campo.addEventListener('blur', () => {
+            if (campo.validity.badInput !== eraIncompleta) dataCambiata();
+            eraIncompleta = campo.validity.badInput;
+            if (inSospeso) programmaRicerca(0);
+        });
     });
     // con Invio in un campo la ricerca parte subito, senza ricaricare la pagina
     form.addEventListener('submit', (event) => {
         event.preventDefault();
+        daRileggere = true;
         programmaRicerca(0);
     });
     elenco.addEventListener('change', mostraScelta);

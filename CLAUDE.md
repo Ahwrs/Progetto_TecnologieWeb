@@ -28,7 +28,7 @@ HTML, CSS e JavaScript senza framework né build. Dal container web il DB è `db
 sito/                 l'unica cartella visibile dal web
   *.php               pagine, tutte allo stesso livello: index, camere, ristorante, attivita, accesso, registrazione,
                       privacy, accessibilita; sicurezza (da collegati), verifica (secondo passaggio);
-                      uscita (solo POST, senza pagina); errore (indirizzi inesistenti o vietati)
+                      uscita (solo POST, senza pagina); errore (404 per indirizzi inesistenti o vietati, 500 per i guasti)
   .htaccess           manda gli errori a errore.php
   php/                file inclusi, non raggiungibili dal browser
     avvio.php         errori, intestazioni HTTP, vociMenu(), risorsa(), immagine(); incluso per primo da ogni pagina
@@ -115,7 +115,7 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Ogni POST: `campoCsrf()` nel modulo e `csrfValido()` prima di agire, validazione lato server, `reindirizza()` dopo il successo.
 - Errori accanto ai campi con `attributiCampo()` ed `erroreCampo()`.
 - Utente collegato solo da `utenteCorrente()`, che rilegge ruolo e stato dal DB. La sessione si apre solo dove serve: chi visita e basta non riceve cookie.
-- Date e limiti di prenotazione solo da `erroriDate()`, `ultimaData()`, `NOTTI_MASSIME` e `ORARI_TAVOLO`. Con date sbagliate non si mostrano camere; senza date non si possono scegliere.
+- Date e limiti di prenotazione solo da `erroriDate()`, `ultimaData()`, `NOTTI_MASSIME` e `ORARI_TAVOLO`. Con date mancanti o sbagliate si mostra il catalogo, ma le camere non si possono scegliere.
 - Chi non è collegato va al login con `ritorno`; chi è collegato ma non ha i permessi riceve `errore.php` (`require` ed `exit`).
 - Password con `password_hash` e `password_verify`; login solo tramite `accedi()`, che rigenera la sessione. Prima di verificare una password o un codice chiamare `nuovoTentativo()`.
 - Ruolo admin e proprietario della risorsa verificati lato server a ogni richiesta.
@@ -132,7 +132,8 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Campi telefono: `type="tel"` con `pattern="<?= FORMATO_TELEFONO ?>"`.
 - CSS e script si collegano con `risorsa()`, che aggiunge la data di modifica: senza, il browser può usare la copia vecchia.
 - Immagini con `immagine()`; le versioni ridotte si chiamano `nome-480.webp` e `nome-800.webp`.
-- In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`. Con JavaScript la ricerca parte da sola: `setupCamere()` richiede la pagina e copia i risultati. Il pulsante «Aggiorna» serve solo senza JavaScript: lo nasconde la classe `.js`, ma resta nell'HTML perché un form senza pulsante di invio non passa pa11y.
+- In `camere.php` i campi della ricerca stanno in due sezioni e si collegano al form con l'attributo `form`. Con JavaScript la ricerca parte da sola: `setupCamere()` richiede la pagina e copia i risultati. Se la data si scrive da tastiera parte solo all'uscita dal campo o con Invio, così lo screen reader non legge gli errori a ogni cifra. Il pulsante «Aggiorna» serve solo senza JavaScript: lo nasconde la classe `.js`, ma resta nell'HTML perché un form senza pulsante di invio non passa pa11y.
+- Senza date valide i radio delle camere sono `disabled`, e il CSS rende la scheda semitrasparente. Le schede sono tutte alte uguali (`grid-auto-rows: 1fr`) e mostrano il prezzo base per notte; il totale sta solo nel riepilogo.
 - Un messaggio compare in un solo posto: il motivo di un errore accanto al campo, l'esito sopra l'elenco.
 - Icone SVG con `<use href="resources/file.svg#id">` e il `viewBox` sul tag `<svg>`.
 - Una pagina nuova va aggiunta anche a `PAGINE` in `controlli.yml`. Quelle riservate (`sicurezza`, `verifica`) la CI non le vede: validarle a mano dopo l'accesso.
@@ -145,6 +146,7 @@ Gli orari salvati sono in ora italiana. Il server MCP li mostra convertiti in UT
 - Ciò che funziona solo con JavaScript si mostra o si nasconde con la classe `.js`, che `script.js` aggiunge subito a `<html>`.
 - `scroll-padding-top` di `html` deve restare maggiore dell'altezza dell'header, altrimenti copre i titoli raggiunti con un'ancora.
 - `box-sizing: border-box` ovunque: larghezze e altezze comprendono padding e bordo.
+- I puntini tra le voci di `.meta` li aggiunge il CSS e spariscono a fine riga: non scriverli nell'HTML. Le stagioni sono una voce sola, separate da virgole.
 - Pulsanti con sfondo accento: classe `.btn-accento`, più una regola per ciò che cambia. Un campo con l'etichetta sul bordo va aggiunto al gruppo comune nella sezione 3.
 - Le regole di `#itinerario` senza riscontro nelle pagine servono alle prenotazioni: non toglierle.
 

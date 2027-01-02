@@ -96,6 +96,7 @@
 
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
     :root {
+        --font-size-xs: 0.8rem;
         --font-size-sm: clamp(0.8rem, 0.17vi + 0.76rem, 0.89rem);
         --font-size-base: clamp(1rem, 0.34vi + 0.91rem, 1.19rem);
         --font-size-md: clamp(1.25rem, 0.61vi + 1.1rem, 1.58rem);
@@ -105,6 +106,7 @@
 
 @supports not (font-size: clamp(1rem, 1vi, 1rem)) {
     :root {
+        --font-size-xs: 0.8rem;
         --font-size-sm: 0.8rem;
         --font-size-base: 1rem;
         --font-size-md: 1.25rem;
@@ -154,13 +156,19 @@ a:visited:not(.btn-accento) {
 
 /* link dentro un testo */
 .esito-ricerca a,
-#nota-prenotazione a,
 #nota-itinerario a,
 #nota-tavolo a,
 .form-accesso a,
 .pagina-testo a {
     text-decoration: underline;
     color: var(--color-accent);
+}
+
+#nota-prenotazione a:focus,
+#nota-prenotazione a:hover{
+
+    text-decoration: underline;
+    
 }
 
 /* testo solo per screen reader; il link "Salta al contenuto" compare solo col focus */
@@ -1472,7 +1480,7 @@ fieldset .card:has(input:focus-visible) {
     color: var(--color-accent);
 }
 
-/* ricerca cambiata: le camere mostrate non valgono più */
+/* date mancanti o appena cambiate: le camere non si possono scegliere */
 .room-card:has(input:disabled) {
     opacity: 0.5;
 }
@@ -1482,17 +1490,21 @@ fieldset .card:has(input:focus-visible) {
     font-size: var(--font-size-sm);
 }
 
+/* righe tutte alte come la più alta: le card sono uguali qualunque sia il contenuto */
 #room-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1em;
-    margin-top: 1em;
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: 3em;
+    margin: 1em 0;
 }
 
 .room-card {
     position: relative;
-    width: 90%;
-    margin: auto;
+}
+
+.room-card .card {
+    height: 100%;
+    margin-bottom: 0;
 }
 
 .room-card input[type="radio"] {
@@ -1519,18 +1531,27 @@ fieldset .card:has(input:focus-visible) {
     outline: 2px solid var(--color-accent);
 }
 
+/* titolo e dati partono dall'alto e il prezzo sta in fondo, così sono allineati in ogni card */
+.room-card .card-text,
+.room-card .card-text > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
 .room-card .card-text {
-    padding: 1em;
+    padding: 1em 0.75em;
 }
 
+.room-card .card-text > div {
+    width: 100%;
+}
+
+/* prezzo per notte; il totale sta nel riepilogo */
 .room-card .card-text p {
-    margin: 0.25em 0;
+    margin-top: auto;
     font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-}
-
-.room-card .card-text p:last-of-type {
-    margin-bottom: 0;
     font-weight: 600;
     color: var(--color-accent);
 }
@@ -1678,6 +1699,10 @@ fieldset .card:has(input:focus-visible) {
 
 .attivita-grid .card-text p,
 .attivita-grid .card-text ul {
+    font-size: var(--font-size-xs);
+}
+
+.attivita-grid .card-text .tipo {
     font-size: var(--font-size-sm);
 }
 
@@ -1702,26 +1727,43 @@ fieldset .card:has(input:focus-visible) {
     order: -1;
 }
 
+/* dati brevi di camere e attività, uno di seguito all'altro */
 .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2em 0.5em;
     list-style: none;
     color: var(--color-text-secondary);
 }
 
-/* puntino divisore dopo ogni voce tranne l'ultima: si vede ma non viene letto */
-.meta li:not(:last-child)::after {
-    content: "·";      /* per i browser che non capiscono la riga sotto */
-    content: "·" / ""; /* testo alternativo vuoto */
-    margin-left: 0.5em;
+.meta li {
+    display: inline;
+    white-space: nowrap;
 }
 
-/* nelle card delle camere il testo è centrato, anche le voci dell'elenco */
+/* il puntino è lo sfondo dello spazio tra due voci: a fine riga il browser
+   toglie lo spazio e quindi anche il puntino. Lo screen reader non lo legge */
+.meta li:not(:last-child)::after {
+    content: " ";
+    white-space: normal;
+    word-spacing: 0.9em;
+    background: radial-gradient(circle, currentColor 0.06em, transparent 0.09em) center / 100% 1em no-repeat;
+}
+
+.meta .riga-intera {
+    display: block;
+}
+
+.meta .riga-intera::after {
+    content: none;
+}
+
+/* stacco dai testi di colore diverso, sopra e sotto */
+.attivita-grid .meta {
+    margin: 1em 0;
+}
+
 .room-card .meta {
-    justify-content: center;
-    margin: 0.25em 0;
+    margin: 0.5em 0;
     font-size: var(--font-size-sm);
+    text-align: center;
 }
 
 .posti {

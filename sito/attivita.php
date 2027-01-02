@@ -82,7 +82,7 @@ require __DIR__ . '/php/header.php';
                             <?php foreach ($elenco as $a):
                                 [$file, $area] = $icone[$a['tipo']];
                                 $stagioni = $a['stagioni'] === null ? [] : explode(',', $a['stagioni']);
-                                $nomiStagioni = implode(' · ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
+                                $nomiStagioni = implode(', ', array_map(fn (string $s): string => STAGIONI[$s], $stagioni));
                                 $liberi = (int) $a['posti_liberi'];
                                 $km = $a['distanza_km'] === null ? null : rtrim(rtrim(number_format((float) $a['distanza_km'], 2, ',', '.'), '0'), ',');
                                 ?>
@@ -103,8 +103,7 @@ require __DIR__ . '/php/header.php';
                                                 <?php if ($a['dislivello_m'] !== null): ?>
                                                     <li><span class="sr-only">Dislivello: <?= (int) $a['dislivello_m'] ?> metri</span><span aria-hidden="true"><?= (int) $a['dislivello_m'] ?> m di dislivello</span></li>
                                                 <?php endif; ?>
-                                                <?php $periodo = count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni; ?>
-                                                <li><span class="sr-only">Stagione: <?= str_replace(' · ', ', ', $periodo) ?></span><span aria-hidden="true"><?= $periodo ?></span></li>
+                                                <li><span class="sr-only">Stagione: </span><?= count($stagioni) === count(STAGIONI) ? 'Tutto l\'anno' : $nomiStagioni ?></li>
                                                 <li><span class="sr-only">Prezzo: </span>€ <?= numeroPrezzo($a['prezzo_persona']) ?> a persona</li>
                                             </ul>
                                             <?php if ($a['inizio'] === null): ?>

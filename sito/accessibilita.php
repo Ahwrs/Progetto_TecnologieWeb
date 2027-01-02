@@ -26,6 +26,7 @@ require __DIR__ . '/php/header.php';
             <ul>
                 <li>Senza JavaScript non si può cambiare tema e i menu a comparsa non ci sono: gli stessi collegamenti si trovano in fondo a ogni pagina.</li>
                 <li>Le foto di camere e attività sono di esempio, uguali per tutte, e non aggiungono informazioni al testo.</li>
+                <li>Finché non scegli le date le camere non si possono selezionare e sono semitrasparenti: il contrasto dei loro testi è ridotto.</li>
                 <li>La prenotazione online non è ancora attiva: si può prenotare solo per telefono.</li>
             </ul>
 
